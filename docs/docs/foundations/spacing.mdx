@@ -1,0 +1,36 @@
+---
+sidebar_position: 3
+---
+
+# Spacing
+
+A 4px base scale. Every gap, padding, and margin in a Dovetail interface comes from it — which is
+why interfaces feel related even when built by different people.
+
+## The scale
+
+| Token | Value | Typical use |
+| --- | --- | --- |
+| `--dt-space-1` | 4px | Icon-to-label nudges, hairline gaps |
+| `--dt-space-2` | 8px | Inline element gaps, tight padding |
+| `--dt-space-3` | 12px | Control padding, compact rows |
+| `--dt-space-4` | 16px | Default padding, form field gaps |
+| `--dt-space-5` | 20px | Card inner padding |
+| `--dt-space-6` | 24px | Section inner spacing, card grids |
+| `--dt-space-8` | 32px | Between component groups |
+| `--dt-space-10` | 40px | Section padding |
+| `--dt-space-12` | 48px | Large section breaks |
+| `--dt-space-16` | 64px | Page-level rhythm |
+| `--dt-space-20` | 80px | Hero/marketing spacing |
+| `--dt-space-24` | 96px | Maximum section spacing |
+
+## Rules
+
+- **Component padding** lives inside components and uses the scale (usually `space-3`–`space-5`).
+- **Layout spacing** — gaps between sections and regions — uses the same scale. There is no
+  separate "section spacing" system.
+- **8px is the workhorse.** When unsure between two steps, pick the larger one for breathing room
+  in layouts, the smaller one inside dense controls.
+- **Consistency beats precision.** Two cards in one view must share padding and gap values — that
+  is the entire point of the scale.
+- Negative margins and arbitrary values (`mt-[13px]`) are bugs, not styles.

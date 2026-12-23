@@ -1,0 +1,50 @@
+# Dovetail — agent guide
+
+Open-source design system: design tokens (CSS variables), React + Tailwind v4 components,
+blocks/templates, icons, agent skills, and a Docusaurus docs site on GitHub Pages. MIT licensed.
+
+## Repository layout
+
+- `docs/` — Docusaurus site (the documentation). Source markdown lives in `docs/docs/`.
+- `skills/` — agent skills (`SKILL.md` + scripts). Canonical home; consumers install via
+  `npx skills add Thompson-Software/dovetail` or copy into `.devin/skills/` etc.
+- `packages/` — publishable packages (tokens, components). **Not built yet.**
+- `registry/` — shadcn-style registry. **Not built yet.**
+
+## Commands
+
+```bash
+npm run docs:dev     # Docusaurus dev server (localhost:3000)
+npm run docs:build   # production build → docs/build
+npm run docs:serve   # serve the production build
+```
+
+Docs deps install with `npm --prefix docs install` (or `cd docs && npm install`).
+
+## Conventions
+
+- **Skills first.** `skills/` is the knowledge layer — keep SKILL.md files short, prescriptive, and
+  scannable. Topic skills load on demand; do not duplicate their content into core skills.
+- **Tokens are the contract.** Everything visual resolves to `--dt-*` CSS variables (see
+  `skills/dovetail-tokens/SKILL.md`). Components and docs must not hardcode colors, spacing, type
+  sizes, radii, shadows, or durations.
+- **Docs honesty.** Mark planned/unbuilt features as "planned" or "coming soon." Never document
+  behavior that does not exist yet.
+- **One file per component** (when `packages/` lands): named exports, `<Name>Props` interface,
+  `className` merged last, native props via `...rest`. See `skills/dovetail-components/SKILL.md`.
+- **Theming** is `.dark` class + `--dt-*` overrides only. See `skills/dovetail-theming/SKILL.md`.
+
+## Verifying UI work
+
+After building or changing UI, run the page checker:
+
+```bash
+node skills/dovetail-check/scripts/check-page.mjs http://localhost:3000
+```
+
+Requires `playwright` + `chromium` in the project being checked. See `skills/dovetail-check/SKILL.md`.
+
+## Git
+
+- Branch: `main`. Conventional-ish commit messages; keep them short and why-focused.
+- Do not commit `node_modules/`, `docs/build/`, `.docusaurus/`, or `.dovetail-check/` output.

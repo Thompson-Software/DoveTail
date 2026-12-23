@@ -1,0 +1,60 @@
+---
+sidebar_position: 1
+---
+
+# Installation
+
+:::info Planned
+
+The packages below are in active development. This page documents the intended consumption model —
+the `--dt-*` token names shown here are the contract and won't change.
+:::
+
+Dovetail is consumed the way modern component systems are: tokens first, components as files you
+own.
+
+## 1. Install the tokens
+
+The foundation is a single stylesheet of CSS variables plus a Tailwind v4 `@theme` mapping:
+
+```bash
+npm install @dovetail/tokens   # package name TBD
+```
+
+```css
+/* globals.css */
+@import "tailwindcss";
+@import "@dovetail/tokens/tokens.css";
+```
+
+That one import gives you every `--dt-*` variable in light and dark, and utilities like
+`bg-surface`, `text-fg-muted`, `rounded-md`, `shadow-card` that resolve to them.
+
+Requirements: React 19+ and Tailwind CSS v4 for components; the tokens alone work in any CSS
+project.
+
+## 2. Add a component
+
+Components are plain `.tsx` files — TypeScript, Tailwind v4, one file each, reading only tokens.
+Two ways to get them:
+
+- **Registry (planned):** a shadcn-style registry serves each component with its dependencies:
+
+  ```bash
+  npx shadcn@latest init
+  npx shadcn add https://<docs-site>/r/button
+  ```
+
+- **Copy:** open the component's docs page and copy the file into `components/dovetail/` so it
+  stays clearly yours to edit.
+
+## 3. Point Tailwind at the tokens
+
+The tokens package ships an `@theme inline` block so semantic utilities map to the variables —
+`bg-surface` resolves to `var(--dt-surface)`. If you prefer explicit utilities, the mapping table
+lives in the tokens source.
+
+## What's next
+
+- [Theming](./theming) — light/dark, accents, custom themes
+- [Using with AI](./using-with-ai) — give your coding agent the Dovetail skills

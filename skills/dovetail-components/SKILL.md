@@ -1,0 +1,84 @@
+---
+name: dovetail-components
+description: Dovetail component conventions — API design, prop vocabulary, required states, accessibility rules, and file layout for authoring or extending components. Use when building a new Dovetail component, reviewing one, wiring props, or deciding how a component should behave. Read alongside dovetail-tokens for the values components must use.
+---
+
+# Dovetail components
+
+Components are plain React + TypeScript + Tailwind v4, one file each, reading only Dovetail tokens.
+Consumers own the files — they can read, edit, and restyle them. That is the point.
+
+## File anatomy
+
+```text
+components/dovetail/<name>.tsx        # the component (or <name>/<name>.tsx)
+```
+
+Conventions:
+
+- Named exports only: `export function Button(...)`. No default exports.
+- Props interface named `<Name>Props`, exported.
+- `className` is always accepted and merged **last** so consumers can override.
+- Native HTML attributes pass through via `...rest` on the root element.
+- `"use client"` only when the component genuinely needs client interactivity.
+- Icons come from the Dovetail icon set (planned) or `lucide-react` as a stopgap — never inline
+  one-off SVGs.
+
+## Prop vocabulary
+
+Use these names consistently so components feel like one family:
+
+| Prop | Values | Notes |
+| --- | --- | --- |
+| `variant` | `primary` `secondary` `ghost` `danger` (per component) | Visual weight/emphasis |
+| `size` | `sm` `md` `lg` | Control sizing; `md` is default |
+| `tone` | `neutral` `accent` `success` `warning` `danger` `info` | Status-colored surfaces (badges, alerts, toasts) |
+| `disabled` | boolean | Unavailable; also sets `aria-disabled` where needed |
+| `loading` | boolean | Shows spinner, blocks interaction, `aria-busy` |
+| `fullWidth` | boolean | Fills container (inputs, buttons in forms) |
+| `icon` / `iconPosition` | ReactNode / `start` `end` | Leading/trailing icon slots |
+
+If a component needs something outside this vocabulary, name it after what it does
+(`onConfirm`, `defaultOpen`) — never `type2`, `mode1`, or `color`.
+
+## Required states
+
+Every interactive component must visibly handle:
+
+- **default** — resting look
+- **hover** — pointer feedback (pointer devices only where it matters)
+- **focus-visible** — keyboard focus ring using the accent token; never `outline: none` without a
+  replacement
+- **active/pressed** — subtle press feedback
+- **disabled** — reduced emphasis + `disabled`/`aria-disabled`; no hover effects
+- **loading** — where async (buttons, submits): spinner, blocked interaction, `aria-busy`
+- **empty/error** — where data-driven (tables, lists, pickers): designed empty and error states,
+  not blank space
+
+## Accessibility rules
+
+- Use the right element: `<button>` for actions, `<a>` for navigation, never `<div onClick>`.
+- Every form control has a programmatic label (`<label>`, `aria-label`, or `aria-labelledby`).
+- Overlays (dialog, drawer, popover, menu): focus moves in on open, is trapped while open, returns
+  to the trigger on close; `Escape` closes; background is inert.
+- Menus and listboxes: arrow-key navigation, `aria-activedescendant` or roving tabindex,
+  typeahead where the pattern calls for it.
+- Icon-only controls require `aria-label`.
+- Text contrast ≥ 4.5:1 (≥ 3:1 for large text); targets ≥ 24×24px.
+- Respect `prefers-reduced-motion` for every transition/animation.
+
+## Composition
+
+- Build complex components by composing simpler ones (Dialog uses Button; Card composes
+  CardHeader/CardBody only if the split earns its keep — prefer a single flexible component first).
+- Expose `children` for content; use explicit props (`title`, `description`) for chrome the
+  component owns.
+- Do not add features "for later." A component ships when its states and a11y are done.
+
+## When extending vs composing
+
+- Extend a component (add a `size`, a `tone`) when the request is the same component with a
+  different flavor.
+- Compose (new component using existing ones) when the request is a new pattern.
+- If unsure whether something belongs in Dovetail at all: it belongs if three unrelated projects
+  would use it unchanged.

@@ -1,0 +1,35 @@
+---
+sidebar_position: 4
+---
+
+# Contributing
+
+Dovetail is MIT licensed and built in the open. Contributions welcome — especially components,
+tokens, and docs.
+
+## Repo layout
+
+```
+docs/       Docusaurus site (this documentation)
+skills/     Agent skills — SKILL.md files + scripts
+packages/   Publishable packages (tokens, components) — in development
+registry/   shadcn-style component registry — in development
+```
+
+## Ground rules
+
+- **Tokens first.** If a value isn't a token, it probably should be. Propose tokens in the same PR
+  as the component that needs them.
+- **One file per component.** Named exports, `<Name>Props` interface, `className` merged last,
+  native props via `...rest`.
+- **States and a11y are part of done.** A component without hover/focus/disabled/loading and
+  keyboard support isn't finished.
+- **Docs ship with the change.** New tokens get a foundations entry; new components get a docs
+  page with live examples.
+- Read `AGENTS.md` at the repo root — it carries the working conventions for human and agent
+  contributors alike.
+
+## Reporting issues
+
+Open an issue for bugs, missing components worth adding, or token gaps. For design proposals,
+describe the problem the system should solve — consistency arguments beat taste arguments.

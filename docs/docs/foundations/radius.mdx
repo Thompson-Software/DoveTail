@@ -1,0 +1,27 @@
+---
+sidebar_position: 6
+---
+
+# Radius
+
+Corner rounding is a system, not a vibe. Pick the token by component size; don't round by eye.
+
+## Scale
+
+| Token | Value | Typical use |
+| --- | --- | --- |
+| `--dt-radius-xs` | 2px | Tiny chips, inline code |
+| `--dt-radius-sm` | 4px | Inputs, small buttons, badges |
+| `--dt-radius-md` | 6px | Buttons, controls, menus |
+| `--dt-radius-lg` | 8px | Cards, panels, dropdowns |
+| `--dt-radius-xl` | 12px | Large cards, modals |
+| `--dt-radius-full` | 9999px | Pills, avatars, toggles |
+
+## Rules
+
+- **Nested radius shrinks inward.** A `lg` card containing `md` controls keeps the eye calm;
+  inner elements should never be rounder than their container.
+- **Controls share one radius.** If buttons are `md`, inputs and selects are `md` — mixed control
+  radii read as inconsistency, the exact thing Dovetail exists to prevent.
+- Avatars and status dots use `full`; everything else uses the scale.
+- `rounded-none` is reserved for full-bleed surfaces (tables, hero images), not a style choice.

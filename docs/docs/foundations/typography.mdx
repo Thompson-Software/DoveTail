@@ -1,0 +1,54 @@
+---
+sidebar_position: 2
+---
+
+# Typography
+
+Two families and a modular size scale. Components consume the tokens — consumers pick the fonts,
+components pick the sizes.
+
+## Families
+
+| Token | Default stack | Notes |
+| --- | --- | --- |
+| `--dt-font-sans` | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` | The workhorse. Override with Inter or your brand face. |
+| `--dt-font-mono` | `ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace` | Code, IDs, tabular data. |
+
+Components reference `font-sans` / `font-mono` utilities, so a font swap is a one-line token change.
+
+## Size scale
+
+| Token | Size | Line height | Typical use |
+| --- | --- | --- | --- |
+| `--dt-text-xs` | 12px / .75rem | 16px | Captions, badges, meta |
+| `--dt-text-sm` | 14px / .875rem | 20px | Secondary UI text, table cells |
+| `--dt-text-md` | 16px / 1rem | 24px | Body copy, default controls |
+| `--dt-text-lg` | 18px / 1.125rem | 28px | Lead paragraphs, card titles |
+| `--dt-text-xl` | 20px / 1.25rem | 28px | Section headings |
+| `--dt-text-2xl` | 24px / 1.5rem | 32px | Page titles |
+| `--dt-text-3xl` | 30px / 1.875rem | 36px | Marketing headings |
+| `--dt-text-4xl` | 36px / 2.25rem | 40px | Hero display |
+
+Rules:
+
+- Use the scale, not arbitrary sizes. If a size is missing, propose a token — don't write
+  `text-[15px]`.
+- Line height travels with the size token. Override `leading-*` only deliberately.
+- Below 12px is off-limits for readable text; `--dt-text-xs` is the floor.
+
+## Weights & tracking
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--dt-weight-regular` | 400 | Body copy |
+| `--dt-weight-medium` | 500 | Emphasis, labels, active nav |
+| `--dt-weight-semibold` | 600 | Headings, buttons |
+| `--dt-weight-bold` | 700 | Rare — display moments only |
+
+- Headings tighten tracking slightly at large sizes; body copy stays at default tracking.
+- Uppercase labels get `--dt-text-xs` + medium weight + slight positive tracking.
+
+## Prose measure
+
+Long-form text should hold a comfortable measure: `--dt-measure: 65ch`. Docs, articles, and
+descriptions use it; UI labels don't.

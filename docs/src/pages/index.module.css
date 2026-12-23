@@ -1,0 +1,84 @@
+.heroBanner {
+  padding: 5rem 0 4rem;
+}
+
+.heroLogo {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 1.5rem;
+}
+
+.heroLede {
+  font-size: 1.15rem;
+  max-width: 46rem;
+  margin: 0 auto 2rem;
+  opacity: 0.85;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.workflow {
+  padding: 5rem 0;
+}
+
+.stepGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  text-align: left;
+}
+
+.stepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Dark-mode primary is a light orange — dark text keeps contrast. */
+[data-theme='dark'] .stepNum {
+  color: #1c1917;
+}
+
+.step strong {
+  font-size: 1.05rem;
+}
+
+.step span:last-child {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+@media screen and (max-width: 996px) {
+  .stepGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .stepGrid {
+    grid-template-columns: 1fr;
+  }
+}

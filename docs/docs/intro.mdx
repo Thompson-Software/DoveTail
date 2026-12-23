@@ -1,0 +1,46 @@
+---
+sidebar_position: 1
+---
+
+# Introduction
+
+Dovetail is an open-source design system for consistent interfaces. It is named for the woodworking
+joint: two shaped pieces that interlock to form one strong structure. Every part of Dovetail —
+tokens, components, blocks, templates, icons — is cut to fit the same grid, so interfaces stay
+consistent and easy to understand.
+
+## What it is
+
+- **Design tokens** — CSS variables for color, spacing, typography, radius, elevation, and motion.
+  The single source of truth every component reads from. See [Foundations](./foundations/color).
+- **React components** — one file per component, TypeScript + Tailwind CSS v4, owned by you.
+  *Planned.*
+- **Blocks & templates** — assembled sections and full screens built from the components. *Planned.*
+- **Icons** — a consistent icon set. *Planned.*
+- **Agent skills** — Markdown skills that teach coding agents the Dovetail way of working, so
+  generated UI looks like it belongs. **Available now** in [`skills/`](https://github.com/Thompson-Software/dovetail/tree/main/skills).
+- **Docs** — this site, on GitHub Pages.
+
+## Principles
+
+1. **Tokens, not values.** Components and consumer code resolve to `--dt-*` CSS variables. No
+   hardcoded hex, pixels, or durations.
+2. **Own the code.** Components are files you copy into your project and edit — not a dependency
+   you fight.
+3. **Accessible by default.** Keyboard reachable, visible focus, correct roles, ≥4.5:1 contrast.
+4. **Agent-legible.** The same tokens and conventions that make UI consistent also make it easy for
+   AI agents to build with.
+
+## Where to start
+
+- New here? Read [Foundations → Color](./foundations/color) to see how the system thinks.
+- Building with an AI agent? See [Using with AI](./guides/using-with-ai).
+- Want to theme it? See [Theming](./guides/theming).
+- Want to contribute? See [Contributing](./guides/contributing).
+
+:::info Early days
+
+The docs site and agent skills ship first. Tokens, components, and the component registry are in
+active development — foundations pages document the spec they will implement, and may refine
+before v1. Everything is MIT licensed.
+:::

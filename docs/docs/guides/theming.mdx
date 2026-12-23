@@ -1,0 +1,56 @@
+---
+sidebar_position: 2
+---
+
+# Theming
+
+A theme is a set of values for the `--dt-*` variables. Dovetail ships light and dark; accents and
+custom themes are variable overrides — no component changes needed.
+
+## Light and dark
+
+- Light is the default (`:root`); dark redefines the same variables under `.dark`.
+- Toggle by adding/removing the `dark` class on `<html>` (or any ancestor — tokens cascade).
+- Tokens don't read `prefers-color-scheme` themselves — the consumer decides the default and
+  whether to follow the OS:
+
+```ts
+const stored = localStorage.getItem("theme");
+const theme =
+  stored ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+document.documentElement.classList.toggle("dark", theme === "dark");
+```
+
+- **Prevent flash:** run the theme decision in an inline script in `<head>` before first paint.
+
+## Accent
+
+`--dt-accent`, `--dt-accent-soft`, and `--dt-accent-text` carry the theme accent — selected states,
+focus rings, primary actions, first chart series. Override all three together.
+
+## Custom themes
+
+Any scoped override works because everything reads variables:
+
+```css
+[data-theme="brand"] {
+  --dt-accent: #6d28d9;
+  --dt-accent-soft: #6d28d91f;
+  --dt-accent-text: #5b21b6;
+}
+```
+
+Rules:
+
+- Provide both modes for a custom theme.
+- Status colors (`--dt-success` etc.) are semantic — leave them alone unless re-branding the whole
+  system.
+- Verify contrast: `--dt-accent-text` on `--dt-accent-soft` must hold ≥ 4.5:1 in both modes.
+- Retuning `--dt-radius-*` or `--dt-space-*` is possible but should be rare — consistency is the
+  product.
+
+## Never
+
+- Set colors with JS (`el.style.color = …`) — change the class/attribute instead.
+- Add a second theming mechanism alongside tokens.
+- Hardcode a theme color inside a component — that's what `--dt-accent` is for.

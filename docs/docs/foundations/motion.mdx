@@ -1,0 +1,40 @@
+---
+sidebar_position: 7
+---
+
+# Motion
+
+Motion explains change: where things come from, where they go, and that nothing happened
+instantly. Dovetail keeps it fast, subtle, and respectful of `prefers-reduced-motion`.
+
+## Durations
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--dt-dur-1` | 100ms | Hover/press feedback, color shifts |
+| `--dt-dur-2` | 150ms | Tooltips, small popovers, toggles |
+| `--dt-dur-3` | 200ms | Menus, dropdowns, tabs |
+| `--dt-dur-4` | 300ms | Modals, drawers, page transitions |
+| `--dt-dur-5` | 500ms | Rare — large ceremonial moments only |
+
+Micro-interactions live at 100–200ms. If you can't tell whether something animated, it's too
+fast; if you notice the wait, it's too slow.
+
+## Easings
+
+| Token | Curve | Use |
+| --- | --- | --- |
+| `--dt-ease-standard` | `cubic-bezier(0.16, 1, 0.3, 1)` | Default — quick start, smooth settle |
+| `--dt-ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Elements leaving |
+| `--dt-ease-out` | `cubic-bezier(0, 0, 0.2, 1)` | Elements entering |
+| `--dt-ease-in-out` | `cubic-bezier(0.4, 0, 0.2, 1)` | On-screen movement |
+| `--dt-ease-spring` | `cubic-bezier(0.34, 1.4, 0.64, 1)` | Playful pops — badges, toasts; sparingly |
+
+## Rules
+
+- **Animate transform and opacity** (compositor-friendly), not layout properties.
+- **Entrances** fade + small translate (4–8px); **exits** are faster than entrances.
+- **Nothing animates on page load** except above-the-fold hero moments — interfaces should feel
+  instant, not theatrical.
+- **`prefers-reduced-motion` is mandatory.** Every animated component ships an instant or
+  cross-fade fallback. The `dovetail-check` skill verifies this.

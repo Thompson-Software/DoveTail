@@ -1,0 +1,12 @@
+{
+  "name": "dovetail",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dovetail — an open-source design system: tokens, React components, blocks, templates, icons, and agent skills.",
+  "license": "MIT",
+  "scripts": {
+    "docs:dev": "npm --prefix docs run start",
+    "docs:build": "npm --prefix docs run build",
+    "docs:serve": "npm --prefix docs run serve"
+  }
+}

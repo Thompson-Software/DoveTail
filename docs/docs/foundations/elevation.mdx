@@ -1,0 +1,33 @@
+---
+sidebar_position: 5
+---
+
+# Elevation
+
+Shadows communicate layer, not decoration. If two elements sit at the same layer they get the same
+shadow; if a menu floats above a card, the difference is visible.
+
+## Tokens
+
+| Token | Light | Use |
+| --- | --- | --- |
+| `--dt-shadow-xs` | `0 1px 2px rgb(28 25 23 / .05)` | Subtle lift — inputs at rest, chips |
+| `--dt-shadow-sm` | `0 1px 2px rgb(28 25 23 / .06), 0 2px 4px rgb(28 25 23 / .04)` | Cards, raised buttons |
+| `--dt-shadow-md` | `0 1px 2px rgb(28 25 23 / .05), 0 6px 16px rgb(28 25 23 / .07)` | Hovered cards, dropdowns |
+| `--dt-shadow-lg` | `0 2px 4px rgb(28 25 23 / .05), 0 16px 32px rgb(28 25 23 / .10)` | Modals, large overlays |
+| `--dt-shadow-overlay` | `0 0 0 1px var(--dt-edge), 0 8px 16px rgb(28 25 23 / .08), 0 24px 48px rgb(28 25 23 / .12)` | Menus, popovers, dialogs |
+| `--dt-shadow-inset` | `inset 0 1px 2px rgb(28 25 23 / .08)` | Pressed/recessed states |
+
+Dark mode keeps the same layering with deeper, softer shadows and relies more on `--dt-edge`
+hairlines for separation.
+
+## Rules
+
+- **Cards** get `--dt-shadow-sm` (or a `--dt-border` hairline — pick one per theme, don't stack
+  both heavily).
+- **Floating layers** (menus, popovers, dialogs) always use `--dt-shadow-overlay`.
+- **Never** stack shadows manually or invent `shadow-[…]` arbitrary values.
+- Shadows tint with the warm neutral (`rgb(28 25 23 / …)`), not pure black — pure black shadows
+  look dirty on warm surfaces.
+- Elevation pairs with motion: raised elements enter with a small translate + fade on
+  `--dt-dur-2`, not a dramatic scale.

@@ -1,0 +1,49 @@
+---
+sidebar_position: 4
+---
+
+# Layout
+
+Breakpoints, containers, and the z-index scale. Mobile-first: base styles target small screens,
+`min-width` media queries expand upward.
+
+## Breakpoints
+
+| Token | Min width | Target |
+| --- | --- | --- |
+| `--dt-bp-sm` | 640px | Large phones, small tablets |
+| `--dt-bp-md` | 768px | Tablets |
+| `--dt-bp-lg` | 1024px | Laptops, small desktops |
+| `--dt-bp-xl` | 1280px | Desktops |
+| `--dt-bp-2xl` | 1536px | Large displays |
+
+These match Tailwind's defaults so utilities and tokens agree. Compose layouts with container
+queries where a component's behavior depends on *its* width, not the viewport's.
+
+## Containers
+
+Page content sits in a centered container capped at `--dt-container-*` widths
+(640 / 768 / 1024 / 1280 / 1536px, matching the breakpoints). Marketing pages typically cap
+reading width at `--dt-measure` (65ch) inside the container.
+
+## Z-index scale
+
+| Token | Layer | Contents |
+| --- | --- | --- |
+| `--dt-z-base` | 0 | Normal flow |
+| `--dt-z-dropdown` | 10 | Selects, menus, popovers |
+| `--dt-z-sticky` | 20 | Sticky headers, bars |
+| `--dt-z-overlay` | 30 | Scrims, drawers |
+| `--dt-z-modal` | 40 | Dialogs |
+| `--dt-z-toast` | 50 | Toasts, notifications |
+| `--dt-z-tooltip` | 60 | Tooltips (always on top) |
+
+Arbitrary `z-40`/`z-[9999]` values are bugs. If a layer is missing, add a token.
+
+## Grids & rhythm
+
+- Grids use the spacing scale for gutters (`gap-4`–`gap-6` typical).
+- Cards in a grid share row height where content allows; use `items-stretch` deliberately, not by
+  accident.
+- One primary action per view region — secondary actions visually recede (`secondary`/`ghost`
+  variants).

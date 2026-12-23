@@ -1,0 +1,68 @@
+---
+sidebar_position: 3
+---
+
+# Using with AI
+
+Dovetail ships agent skills — small Markdown packages that teach coding agents (Devin, Claude
+Code, Cursor, Codex, Windsurf) the Dovetail way of working. With the skills installed, an agent
+plans a screen, reuses what exists, reads real APIs, wires real data, and verifies before
+handing back — instead of inventing one-off UI.
+
+## Install
+
+```bash
+npx skills add Thompson-Software/dovetail
+```
+
+The CLI asks which agents to install into. To install manually, copy a folder from
+[`skills/`](https://github.com/Thompson-Software/dovetail/tree/main/skills) into your agent's
+skills directory — for Devin that's `.devin/skills/<name>/`.
+
+## The skills
+
+| Skill | What it covers |
+| --- | --- |
+| `dovetail` | The core workflow — sketch → find → install → read → wire → check — and when to use Dovetail vs plain CSS. Start here. |
+| `dovetail-tokens` | Every token: color, spacing, type, radius, elevation, motion, layout — and the rules for using them. |
+| `dovetail-components` | Component API conventions, required states, accessibility rules, file layout. |
+| `dovetail-theming` | Light/dark mode, accent overrides, custom themes, FOUC prevention. |
+| `dovetail-check` | The page checker — a Playwright audit script plus the manual review checklist. |
+
+The core skill stays short; topic skills load only when a task touches them, so they cost little
+context.
+
+## The workflow
+
+For every UI request, the `dovetail` skill walks the agent through six steps:
+
+1. **Sketch** — a short plan: regions, which Dovetail piece fills each, states, what moves.
+2. **Find** — search for an existing component/block/template before writing markup.
+3. **Install** — bring in the real files via the registry or copy; never paste unread code.
+4. **Read the API** — use the component's actual props; never invent prop names.
+5. **Wire** — replace sample data with real data; connect every callback.
+6. **Check** — run the page checker at desktop and mobile widths in light and dark, fix what it
+   reports.
+
+## The page checker
+
+`dovetail-check` ships `scripts/check-page.mjs`, a Playwright audit that opens your running page at
+1440px and 390px in light and dark and reports horizontal overflow, sub-12px text, low-contrast
+text, unnamed controls, sub-24px targets, missing image alts, invisible keyboard focus, and
+console errors — with a screenshot per view.
+
+```bash
+# in a project with playwright installed
+node .devin/skills/dovetail-check/scripts/check-page.mjs http://localhost:3000
+```
+
+It sends nothing anywhere and works on any page, Dovetail or not.
+
+## Asking for a screen
+
+Once installed, describe what you want in plain words:
+
+> Build the billing page with Dovetail: a plan picker, a usage meter, and the invoices table,
+> wired to our API.
+
+The skill takes it from there — including telling you when *not* to force a component.

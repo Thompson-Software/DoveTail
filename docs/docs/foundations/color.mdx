@@ -1,0 +1,75 @@
+---
+sidebar_position: 1
+---
+
+# Color
+
+Every color in Dovetail is a semantic CSS variable. Components never name a hue — they ask for
+`--dt-surface` or `--dt-fg-muted`, and the theme decides what that means. This is what makes a
+theme a single block of CSS and dark mode a single class.
+
+## How it works
+
+- **Primitives** (raw values like `#1c1917`) exist for advanced use, but components and consumer UI
+  consume **semantic tokens** — names that describe intent.
+- **Status colors come in triples**: the base color for icons/fills, `-soft` for tinted
+  backgrounds, and `-text` for accessible text on the soft tint.
+- **Dark mode redefines the same variables** under `.dark`. There are no `-dark` token variants.
+
+## Surfaces & text
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--dt-bg` | `#fafaf9` | `#0c0a09` | Page background |
+| `--dt-canvas` | `#f5f5f4` | `#141110` | Wells, sidebars, inset areas |
+| `--dt-surface` | `#ffffff` | `#1c1917` | Cards, panels, default component background |
+| `--dt-raised` | `#ffffff` | `#292524` | Menus, popovers, anything floating |
+| `--dt-subtle` | `#f5f5f4` | `#211d1a` | Soft fills, hover washes |
+| `--dt-muted` | `#e7e5e4` | `#332e2a` | Chips, tracks, heavier fills |
+| `--dt-track` | `#d6d3d1` | `#453f39` | Progress/skeleton tracks |
+| `--dt-fg` | `#1c1917` | `#fafaf9` | Primary text |
+| `--dt-fg-muted` | `#57534e` | `#d6d3d1` | Secondary text |
+| `--dt-fg-subtle` | `#78716c` | `#a8a29e` | Hints, placeholders, captions |
+| `--dt-border` | `#e7e5e4` | `#ffffff14` | Hairlines, control borders |
+| `--dt-border-soft` | `#0000000f` | `#ffffff0f` | Deeper separation lines |
+| `--dt-edge` | `#00000014` | `#ffffff14` | Outer edges on raised surfaces |
+| `--dt-inverse` | `#1c1917` | `#fafaf9` | Inverted surfaces |
+| `--dt-inverse-fg` | `#fafaf9` | `#1c1917` | Text on inverse surfaces |
+| `--dt-scrim` | `rgb(28 25 23 / .45)` | `rgb(0 0 0 / .6)` | Overlay behind modals/drawers |
+
+## Accent
+
+The accent carries selection, focus, primary actions, and the first chart series. One accent per
+theme — see [Theming](../guides/theming) to change it.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--dt-accent` | `#ea580c` | `#fb923c` | Selected states, focus ring, primary fill |
+| `--dt-accent-soft` | `#ea580c1a` | `#fb923c1f` | Tinted accent backgrounds |
+| `--dt-accent-text` | `#c2410c` | `#fdba74` | Accent-colored text on soft tints |
+
+## Status
+
+| Family | Base | `-soft` | `-text` (light / dark text) |
+| --- | --- | --- | --- |
+| Success | `#16a34a` / `#4ade80` | `#16a34a1a` / `#4ade8024` | `#15803d` / `#86efac` |
+| Warning | `#d97706` / `#fbbf24` | `#d977061a` / `#fbbf241f` | `#b45309` / `#fcd34d` |
+| Danger | `#dc2626` / `#f87171` | `#dc26261a` / `#f871711f` | `#b91c1c` / `#fca5a5` |
+| Info | `#2563eb` / `#60a5fa` | `#2563eb1a` / `#60a5fa24` | `#1d4ed8` / `#93c5fd` |
+
+Rules of thumb:
+
+- Body text is `--dt-fg`; secondary copy `--dt-fg-muted`; placeholders and captions
+  `--dt-fg-subtle`. Never reach for a raw gray.
+- `-text` is the only status color that is safe as text on its `-soft` tint. The base status color
+  is for icons, borders, and fills.
+- For alpha needs, prefer the `-soft` tokens or `color-mix(in srgb, var(--dt-fg) 8%, transparent)`
+  over inventing opacity hexes.
+- All text/background pairings hold WCAG AA (≥ 4.5:1) in both modes — the `dovetail-check` agent
+  skill verifies this on real pages.
+
+:::note Spec status
+
+Values on this page are the v0 spec. They may refine before the tokens package ships — the
+`--dt-*` names are the contract, hex values are the current best answer.
+:::
