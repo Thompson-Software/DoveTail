@@ -30,7 +30,7 @@ Semantic colors (the ones you should reach for):
 | `--dt-subtle` / `--dt-muted` / `--dt-track` | Soft fills, chips, tracks — in increasing emphasis |
 | `--dt-fg` / `--dt-fg-muted` / `--dt-fg-subtle` | Text, from primary to quietest |
 | `--dt-border` / `--dt-border-soft` / `--dt-edge` | Hairlines and edges |
-| `--dt-accent` / `--dt-accent-soft` / `--dt-accent-text` | Selected, focused, primary-action tint (the theme accent) |
+| `--dt-accent` / `--dt-accent-soft` / `--dt-accent-text` / `--dt-accent-fg` | Selected, focused, primary-action tint; `-fg` is text/icons on an accent fill (the theme accent) |
 | `--dt-success` `--dt-warning` `--dt-danger` `--dt-info` (+`-soft`, `-text`) | Status |
 | `--dt-inverse` / `--dt-inverse-fg` | Inverted surfaces (dark buttons on light mode) |
 | `--dt-scrim` | Overlay behind modals/drawers |
@@ -41,7 +41,9 @@ Rules:
   `--dt-fg-subtle`. Do not pick a gray by eye.
 - Status `-text` is the only status color safe for text on `-soft`; the base status color is for
   icons, borders, and fills.
-- `--dt-accent` follows the active theme accent — never hardcode the accent hex.
+- `--dt-accent` follows the active theme accent — never hardcode the accent hex. When overriding
+  the accent, set all four accent tokens together; `--dt-accent-fg` pairs with `--dt-accent` as a
+  fill (dark stone on ember — do not swap in white).
 - For alpha needs use `color-mix(in srgb, var(--dt-fg) 8%, transparent)` or the provided `-soft`
   tokens; do not invent opacity hexes.
 

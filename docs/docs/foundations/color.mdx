@@ -19,7 +19,8 @@ page's light/dark toggle (and `.dt-light` / `.dt-dark` scopes).
   consume **semantic tokens** — names that describe intent.
 - **Status colors come in triples**: the base color for icons/fills, `-soft` for tinted
   backgrounds, and `-text` for accessible text on the soft tint.
-- **Dark mode redefines the same variables** under `.dark`. There are no `-dark` token variants.
+- **Dark mode redefines the same variables** under `.dark` (or `[data-theme="dark"]`). There are
+  no `-dark` token variants.
 
 ## Surfaces & text
 
@@ -66,6 +67,7 @@ theme — see [Theming](../guides/theming) to change it.
   <Swatch token="--dt-accent" label="Accent" />
   <Swatch token="--dt-accent-soft" label="Accent soft" />
   <Swatch token="--dt-accent-text" label="Accent text" />
+  <Swatch token="--dt-accent-fg" label="On accent" />
 </div>
 
 | Token | Light | Dark | Use |
@@ -73,6 +75,7 @@ theme — see [Theming](../guides/theming) to change it.
 | `--dt-accent` | `#ea580c` | `#fb923c` | Selected states, focus ring, primary fill |
 | `--dt-accent-soft` | `#ea580c1a` | `#fb923c1f` | Tinted accent backgrounds |
 | `--dt-accent-text` | `#c2410c` | `#fdba74` | Accent-colored text on soft tints |
+| `--dt-accent-fg` | `#1c1917` | `#1c1917` | Text/icons on an `--dt-accent` fill |
 
 ## Status
 
@@ -108,6 +111,24 @@ Rules of thumb:
   over inventing opacity hexes.
 - All text/background pairings hold WCAG AA (≥ 4.5:1) in both modes — the `dovetail-check` agent
   skill verifies this on real pages.
+
+## Theme scopes
+
+`.dt-light` / `.dt-dark` (or `[data-theme="light"|"dark"]`) re-declare the full set for their
+subtree — the panel below stays dark even when this page is light, and the island inside it flips
+back to light:
+
+<div className="dt-dark" style={{background: 'var(--dt-bg)', color: 'var(--dt-fg)', border: '1px solid var(--dt-border)', borderRadius: 'var(--dt-radius-lg)', padding: 'var(--dt-space-6)', margin: '1.5rem 0'}}>
+  <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(9.5rem, 1fr))', gap: '1rem', marginBottom: 'var(--dt-space-4)'}}>
+    <Swatch token="--dt-bg" label="Scoped bg" />
+    <Swatch token="--dt-surface" label="Scoped surface" />
+    <Swatch token="--dt-accent" label="Scoped accent" />
+    <Swatch token="--dt-fg" label="Scoped text" />
+  </div>
+  <div className="dt-light" style={{background: 'var(--dt-bg)', color: 'var(--dt-fg)', border: '1px solid var(--dt-border)', borderRadius: 'var(--dt-radius-md)', padding: 'var(--dt-space-4)', display: 'inline-block'}}>
+    <Swatch token="--dt-surface" label="Light island" />
+  </div>
+</div>
 
 :::note Spec status
 

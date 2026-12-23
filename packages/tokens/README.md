@@ -35,11 +35,13 @@ ignored without Tailwind):
 
 ## Theming
 
-- **Light/dark:** light values live on `:root`, dark on `.dark`. Toggle with
-  `document.documentElement.classList.toggle('dark', …)`.
-- **Scoped themes:** `.dt-light` and `.dt-dark` re-declare the full set for their subtree —
-  render a light island inside a dark page or vice versa.
-- **Accent:** override `--dt-accent`, `--dt-accent-soft`, and `--dt-accent-text` together.
+- **Light/dark:** light values live on `:root`, dark on `.dark`, `.dt-dark`, or
+  `[data-theme="dark"]` — class- and attribute-based consumers both work. Toggle with
+  `document.documentElement.classList.toggle('dark', …)` or `data-theme`.
+- **Scoped themes:** `.dt-light` / `.dt-dark` / `[data-theme="light"|"dark"]` re-declare the full
+  set for their subtree — render a light island inside a dark page or vice versa.
+- **Accent:** override `--dt-accent`, `--dt-accent-soft`, `--dt-accent-text`, and
+  `--dt-accent-fg` together (`-fg` is the foreground on accent fills).
 
 Full reference: [foundations docs](https://thompson-software.github.io/dovetail/docs/foundations/color)
 (color, type, spacing, radius, elevation, motion, layout) and the `dovetail-tokens` agent skill.

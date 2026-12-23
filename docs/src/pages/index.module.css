@@ -1,45 +1,47 @@
 .heroBanner {
-  padding: 5rem 0 4rem;
+  padding: var(--dt-space-20) 0 var(--dt-space-16);
 }
 
 .heroLogo {
   width: 88px;
   height: 88px;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--dt-space-6);
 }
 
 .heroLede {
-  font-size: 1.15rem;
+  font-size: var(--dt-text-lg);
   max-width: 46rem;
-  margin: 0 auto 2rem;
-  opacity: 0.85;
+  margin: 0 auto var(--dt-space-8);
+  /* sits on the hero--primary (accent) banner — inverse-fg is the
+     on-accent text token, not the page-text fg-muted */
+  color: var(--dt-inverse-fg);
 }
 
 .buttons {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--dt-space-4);
 }
 
 .workflow {
-  padding: 5rem 0;
+  padding: var(--dt-space-20) 0;
 }
 
 .stepGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-top: 3rem;
+  gap: var(--dt-space-5);
+  margin-top: var(--dt-space-12);
 }
 
 .step {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.5rem;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
+  gap: var(--dt-space-2);
+  padding: var(--dt-space-6);
+  border: 1px solid var(--dt-border);
+  border-radius: var(--dt-radius-xl);
   text-align: left;
 }
 
@@ -47,28 +49,27 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
-  background: var(--ifm-color-primary);
-  color: #fff;
+  width: var(--dt-space-8);
+  height: var(--dt-space-8);
+  border-radius: var(--dt-radius-full);
+  background: var(--dt-accent);
+  color: var(--dt-accent-fg);
   font-weight: 600;
-  font-size: 0.875rem;
-  margin-bottom: 0.25rem;
-}
-
-/* Dark-mode primary is a light orange — dark text keeps contrast. */
-[data-theme='dark'] .stepNum {
-  color: #1c1917;
+  font-size: var(--dt-text-sm);
+  margin-bottom: var(--dt-space-1);
 }
 
 .step strong {
-  font-size: 1.05rem;
+  font-size: var(--dt-text-lg);
 }
 
 .step span:last-child {
-  font-size: 0.9rem;
-  opacity: 0.75;
+  font-size: var(--dt-text-sm);
+  color: var(--dt-fg-muted);
+}
+
+.workflowCta {
+  margin-top: var(--dt-space-8);
 }
 
 @media screen and (max-width: 996px) {

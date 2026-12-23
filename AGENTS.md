@@ -31,6 +31,10 @@ Docs deps install with `npm --prefix docs install` (or `cd docs && npm install`)
 - **Tokens are the contract.** Everything visual resolves to `--dt-*` CSS variables (see
   `skills/dovetail-tokens/SKILL.md`). Components and docs must not hardcode colors, spacing, type
   sizes, radii, shadows, or durations.
+- **Docs dogfood.** The docs site imports `packages/tokens/tokens.css` and must consume it: docs
+  CSS uses `var(--dt-*)` (spacing/type/radius/elevation included — no `0.4rem` literals). The only
+  place framework variables appear is `docs/src/css/custom.css`, where Infima's `--ifm-*` vars are
+  *aliased* to `--dt-*` so the whole site theme follows the tokens.
 - **Docs honesty.** Mark planned/unbuilt features as "planned" or "coming soon." Never document
   behavior that does not exist yet.
 - **One file per component** (when `packages/` lands): named exports, `<Name>Props` interface,

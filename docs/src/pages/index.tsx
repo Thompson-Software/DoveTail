@@ -69,7 +69,7 @@ function AgentWorkflow() {
             </div>
           ))}
         </div>
-        <div className="text--center" style={{marginTop: '2rem'}}>
+        <div className={clsx('text--center', styles.workflowCta)}>
           <Link className="button button--primary button--lg" to="/docs/guides/using-with-ai">
             Using with AI
           </Link>

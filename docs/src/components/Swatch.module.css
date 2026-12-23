@@ -1,26 +1,34 @@
 .swatch {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: var(--dt-space-2);
 }
 
 .box {
   height: 3.25rem;
-  border-radius: 8px;
-  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--dt-radius-lg);
+  border: 1px solid var(--dt-border);
 }
 
 .meta {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: var(--dt-space-1);
 }
 
 .meta code {
-  font-size: 0.8rem;
+  font-family: var(--dt-font-mono);
+  font-size: var(--dt-text-xs);
+  /* explicit color — inherited `color` does not re-resolve inside
+     .dt-light/.dt-dark scopes the way var() declarations do */
+  color: var(--dt-fg);
+  /* no code-chip background: --ifm-code-background is an :root-aliased var
+     that cannot re-scope, so it would stay light inside .dt-dark islands */
+  background: transparent;
+  padding: 0;
 }
 
 .meta span {
-  font-size: 0.78rem;
-  opacity: 0.7;
+  font-size: var(--dt-text-xs);
+  color: var(--dt-fg-muted);
 }

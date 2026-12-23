@@ -9,11 +9,14 @@
    the @theme and @custom-variant blocks are simply ignored without Tailwind.
 
    Theming:
-     - Light values live on :root; dark values on .dark (add the class to
-       <html> or any ancestor).
-     - .dt-light / .dt-dark are scope classes: they re-declare the full set
-       for their subtree, so you can render a light island inside a dark
-       page (or vice versa) — useful for previews and docs.
+     - Light values live on :root; dark values on .dark, .dt-dark, or any
+       element with [data-theme="dark"] (covers Docusaurus and other
+       data-theme consumers). Add the class/attribute to <html> or any
+       ancestor.
+     - .dt-light / .dt-dark / [data-theme="light"|"dark"] are scope
+       selectors: they re-declare the full set for their subtree, so you
+       can render a light island inside a dark page (or vice versa) —
+       useful for previews and docs.
    ========================================================================== */
 
 /* Tailwind v4: the `dark:` variant keys off the .dark class. */
@@ -43,6 +46,7 @@
   --color-accent: var(--dt-accent);
   --color-accent-soft: var(--dt-accent-soft);
   --color-accent-text: var(--dt-accent-text);
+  --color-accent-fg: var(--dt-accent-fg);
   --color-success: var(--dt-success);
   --color-success-soft: var(--dt-success-soft);
   --color-success-text: var(--dt-success-text);
@@ -120,7 +124,10 @@
    ========================================================================== */
 
 :root,
-.dt-light {
+.dt-light,
+[data-theme='light'] {
+  color-scheme: light;
+
   /* surfaces & text */
   --dt-bg: #fafaf9;
   --dt-canvas: #f5f5f4;
@@ -143,6 +150,9 @@
   --dt-accent: #ea580c;
   --dt-accent-soft: #ea580c1a;
   --dt-accent-text: #c2410c;
+  /* foreground on an --dt-accent fill — dark stone reads better than white
+     on ember (4.9:1 light / 7.7:1 dark) */
+  --dt-accent-fg: #1c1917;
 
   /* status */
   --dt-success: #16a34a;
@@ -249,12 +259,15 @@
 }
 
 /* ==========================================================================
-   Dark theme — same variables, redefined. .dark on <html> or any ancestor;
-   .dt-dark scopes it to a subtree.
+   Dark theme — same variables, redefined. .dark / .dt-dark on <html> or any
+   ancestor, or [data-theme="dark"] (Docusaurus-compatible).
    ========================================================================== */
 
 .dark,
-.dt-dark {
+.dt-dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+
   /* surfaces & text */
   --dt-bg: #0c0a09;
   --dt-canvas: #141110;
@@ -277,6 +290,7 @@
   --dt-accent: #fb923c;
   --dt-accent-soft: #fb923c1f;
   --dt-accent-text: #fdba74;
+  --dt-accent-fg: #1c1917;
 
   /* status */
   --dt-success: #4ade80;
@@ -300,6 +314,4 @@
   --dt-shadow-overlay: 0 0 0 1px var(--dt-edge), 0 8px 16px rgb(0 0 0 / 0.35),
     0 24px 48px rgb(0 0 0 / 0.45);
   --dt-shadow-inset: inset 0 1px 2px rgb(0 0 0 / 0.4);
-
-  color-scheme: dark;
 }

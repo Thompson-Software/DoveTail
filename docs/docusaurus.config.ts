@@ -1,6 +1,6 @@
-import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import {prismLight, prismDark} from './src/prism-themes';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -129,8 +129,8 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} Thompson Software LLC. MIT licensed.`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: prismLight,
+      darkTheme: prismDark,
     },
   } satisfies Preset.ThemeConfig,
 };

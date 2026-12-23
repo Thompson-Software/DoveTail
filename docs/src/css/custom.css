@@ -5,30 +5,132 @@
  */
 
 /* Dovetail tokens — the docs site dogfoods the real --dt-* variables so
-   foundations pages can render live swatches. */
+   foundations pages can render live swatches and every Infima alias below
+   resolves to the same source of truth. */
 @import "../../../packages/tokens/tokens.css";
 
-/* Dovetail brand — warm neutral + ember accent (see foundations/color). */
+/* ==========================================================================
+   Infima → Dovetail aliases.
+
+   Docusaurus/Infima themes via [data-theme] on <html>, not a .dark class —
+   tokens.css handles both. Infima's own dark overrides live under
+   html[data-theme='dark'] (specificity 0,1,1), so shared aliases are declared
+   on `:root, html[data-theme='dark']` to match and win by source order
+   (this file loads last). Values are var(--dt-*) and self-resolve per mode.
+   ========================================================================== */
+
+:root,
+html[data-theme='dark'] {
+  /* typography */
+  --ifm-font-family-base: var(--dt-font-sans);
+  --ifm-font-family-monospace: var(--dt-font-mono);
+  --ifm-heading-font-family: var(--dt-font-sans);
+
+  /* surfaces & text */
+  --ifm-background-color: var(--dt-bg);
+  --ifm-background-surface-color: var(--dt-surface);
+  --ifm-color-content: var(--dt-fg);
+  --ifm-color-content-secondary: var(--dt-fg-muted);
+
+  /* neutral ramp — the range Infima actually uses (borders, hovers, footer) */
+  --ifm-color-emphasis-100: var(--dt-subtle);
+  --ifm-color-emphasis-200: var(--dt-border);
+  --ifm-color-emphasis-300: var(--dt-track);
+  --ifm-hr-background-color: var(--dt-border);
+  --ifm-table-stripe-background: var(--dt-subtle);
+
+  /* text colors that Infima pulls from the neutral ramp */
+  --ifm-menu-color: var(--dt-fg-muted);
+  --ifm-footer-link-color: var(--dt-fg-muted);
+  --ifm-blockquote-color: var(--dt-fg-muted);
+
+  /* sidebar links: 0.375rem padding lands at ~24px tall — the spacing token
+     clears the tap-target floor and stays on the 4px scale */
+  --ifm-menu-link-padding-vertical: var(--dt-space-2);
+
+  /* active/hover washes — warm-tinted via the fg token, self-resolves per mode.
+     Active *items* get an opaque subtle bg below because primary-colored text
+     on a 5% wash dips under AA. */
+  --ifm-hover-overlay: color-mix(in srgb, var(--dt-fg) 6%, transparent);
+  --ifm-menu-color-background-active: var(--dt-subtle);
+  --ifm-menu-color-background-hover: var(--dt-subtle);
+  --ifm-breadcrumb-item-background-active: var(--dt-subtle);
+
+  /* code */
+  --ifm-code-background: var(--dt-subtle);
+  --ifm-pre-background: var(--dt-subtle);
+
+  /* shape & motion */
+  --ifm-global-radius: var(--dt-radius-md);
+  --ifm-transition-timing-default: var(--dt-ease-standard);
+  --ifm-transition-fast: var(--dt-dur-3);
+  --ifm-transition-slow: var(--dt-dur-4);
+  --ifm-global-shadow-lw: var(--dt-shadow-xs);
+  --ifm-global-shadow-md: var(--dt-shadow-md);
+  --ifm-global-shadow-tl: var(--dt-shadow-lg);
+
+  /* status families — admonitions, alerts, badges pick these up */
+  --ifm-color-success: var(--dt-success);
+  --ifm-color-success-contrast-background: var(--dt-success-soft);
+  --ifm-color-success-contrast-foreground: var(--dt-success-text);
+  --ifm-color-info: var(--dt-info);
+  --ifm-color-info-contrast-background: var(--dt-info-soft);
+  --ifm-color-info-contrast-foreground: var(--dt-info-text);
+  --ifm-color-warning: var(--dt-warning);
+  --ifm-color-warning-contrast-background: var(--dt-warning-soft);
+  --ifm-color-warning-contrast-foreground: var(--dt-warning-text);
+  --ifm-color-danger: var(--dt-danger);
+  --ifm-color-danger-contrast-background: var(--dt-danger-soft);
+  --ifm-color-danger-contrast-foreground: var(--dt-danger-text);
+
+  /* primary contrast pair — accent tint + accent text, self-resolves per mode */
+  --ifm-color-primary-contrast-background: var(--dt-accent-soft);
+  --ifm-color-primary-contrast-foreground: var(--dt-accent-text);
+}
+
+/* Light: links, primary buttons, and focus use the accessible (darker) accent —
+   white text on it passes AA (5.2:1). The ramp derives from the accent tokens
+   via color-mix so an accent override propagates everywhere. */
 :root {
-  --ifm-color-primary: #c2410c;
-  --ifm-color-primary-dark: #9a3412;
-  --ifm-color-primary-darker: #7c2d12;
-  --ifm-color-primary-darkest: #431407;
-  --ifm-color-primary-light: #ea580c;
-  --ifm-color-primary-lighter: #f26d21;
-  --ifm-color-primary-lightest: #fdba74;
+  --ifm-color-primary: var(--dt-accent-text);
+  --ifm-color-primary-dark: color-mix(in srgb, var(--dt-accent-text), #000 16%);
+  --ifm-color-primary-darker: color-mix(in srgb, var(--dt-accent-text), #000 30%);
+  --ifm-color-primary-darkest: color-mix(in srgb, var(--dt-accent-text), #000 52%);
+  --ifm-color-primary-light: var(--dt-accent);
+  --ifm-color-primary-lighter: color-mix(in srgb, var(--dt-accent), #fff 20%);
+  --ifm-color-primary-lightest: color-mix(in srgb, var(--dt-accent), #fff 48%);
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #fb923c;
-  --ifm-color-primary-dark: #f97316;
-  --ifm-color-primary-darker: #ea580c;
-  --ifm-color-primary-darkest: #c2410c;
-  --ifm-color-primary-light: #fdba74;
-  --ifm-color-primary-lighter: #fed7aa;
-  --ifm-color-primary-lightest: #ffedd5;
+/* Dark: the bright accent is the primary; its light companion (--dt-accent-text
+   is #fdba74 here) forms the lighter ramp steps. */
+html[data-theme='dark'] {
+  --ifm-color-primary: var(--dt-accent);
+  --ifm-color-primary-dark: color-mix(in srgb, var(--dt-accent), #000 12%);
+  --ifm-color-primary-darker: color-mix(in srgb, var(--dt-accent), #000 24%);
+  --ifm-color-primary-darkest: color-mix(in srgb, var(--dt-accent), #000 45%);
+  --ifm-color-primary-light: var(--dt-accent-text);
+  --ifm-color-primary-lighter: color-mix(in srgb, var(--dt-accent-text), #fff 22%);
+  --ifm-color-primary-lightest: color-mix(in srgb, var(--dt-accent-text), #fff 45%);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Code blocks: the prism theme's background is var(--dt-subtle) inline; give
+   blocks the Dovetail edge + radius so they read as surfaces in both modes. */
+.prism-code {
+  border: 1px solid var(--dt-border);
+  border-radius: var(--dt-radius-md);
+}
+
+/* TOC links are inline anchors ~21px tall — pad to the 24px tap-target floor. */
+.table-of-contents__link {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+
+/* Blog sidebar items are zero-padding links ~24px tall — same floor. */
+[class*='sidebarItemLink'] {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
 }
