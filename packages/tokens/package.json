@@ -1,0 +1,19 @@
+{
+  "name": "@dovetail/tokens",
+  "version": "0.1.0",
+  "description": "Dovetail design tokens — CSS variables for color, spacing, typography, radius, elevation, motion, and layout, with a Tailwind CSS v4 theme mapping.",
+  "license": "MIT",
+  "files": [
+    "tokens.css"
+  ],
+  "exports": {
+    ".": "./tokens.css",
+    "./tokens.css": "./tokens.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

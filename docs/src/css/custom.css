@@ -4,6 +4,10 @@
  * work well for content-centric websites.
  */
 
+/* Dovetail tokens — the docs site dogfoods the real --dt-* variables so
+   foundations pages can render live swatches. */
+@import "../../../packages/tokens/tokens.css";
+
 /* Dovetail brand — warm neutral + ember accent (see foundations/color). */
 :root {
   --ifm-color-primary: #c2410c;

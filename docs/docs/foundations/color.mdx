@@ -2,11 +2,16 @@
 sidebar_position: 1
 ---
 
+import Swatch from '@site/src/components/Swatch';
+
 # Color
 
 Every color in Dovetail is a semantic CSS variable. Components never name a hue — they ask for
 `--dt-surface` or `--dt-fg-muted`, and the theme decides what that means. This is what makes a
 theme a single block of CSS and dark mode a single class.
+
+The swatches below are live — they read the actual `tokens.css` variables, so they follow the
+page's light/dark toggle (and `.dt-light` / `.dt-dark` scopes).
 
 ## How it works
 
@@ -17,6 +22,21 @@ theme a single block of CSS and dark mode a single class.
 - **Dark mode redefines the same variables** under `.dark`. There are no `-dark` token variants.
 
 ## Surfaces & text
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(9.5rem, 1fr))', gap: '1rem', margin: '1.5rem 0'}}>
+  <Swatch token="--dt-bg" label="Page background" />
+  <Swatch token="--dt-canvas" label="Wells, sidebars" />
+  <Swatch token="--dt-surface" label="Cards, panels" />
+  <Swatch token="--dt-raised" label="Menus, popovers" />
+  <Swatch token="--dt-subtle" label="Soft fills" />
+  <Swatch token="--dt-muted" label="Chips, tracks" />
+  <Swatch token="--dt-track" label="Progress tracks" />
+  <Swatch token="--dt-fg" label="Primary text" />
+  <Swatch token="--dt-fg-muted" label="Secondary text" />
+  <Swatch token="--dt-fg-subtle" label="Hints, captions" />
+  <Swatch token="--dt-border" label="Hairlines" />
+  <Swatch token="--dt-inverse" label="Inverted surface" />
+</div>
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
@@ -42,6 +62,12 @@ theme a single block of CSS and dark mode a single class.
 The accent carries selection, focus, primary actions, and the first chart series. One accent per
 theme — see [Theming](../guides/theming) to change it.
 
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(9.5rem, 1fr))', gap: '1rem', margin: '1.5rem 0'}}>
+  <Swatch token="--dt-accent" label="Accent" />
+  <Swatch token="--dt-accent-soft" label="Accent soft" />
+  <Swatch token="--dt-accent-text" label="Accent text" />
+</div>
+
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `--dt-accent` | `#ea580c` | `#fb923c` | Selected states, focus ring, primary fill |
@@ -49,6 +75,21 @@ theme — see [Theming](../guides/theming) to change it.
 | `--dt-accent-text` | `#c2410c` | `#fdba74` | Accent-colored text on soft tints |
 
 ## Status
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(9.5rem, 1fr))', gap: '1rem', margin: '1.5rem 0'}}>
+  <Swatch token="--dt-success" label="Success" />
+  <Swatch token="--dt-success-soft" label="Success soft" />
+  <Swatch token="--dt-success-text" label="Success text" />
+  <Swatch token="--dt-warning" label="Warning" />
+  <Swatch token="--dt-warning-soft" label="Warning soft" />
+  <Swatch token="--dt-warning-text" label="Warning text" />
+  <Swatch token="--dt-danger" label="Danger" />
+  <Swatch token="--dt-danger-soft" label="Danger soft" />
+  <Swatch token="--dt-danger-text" label="Danger text" />
+  <Swatch token="--dt-info" label="Info" />
+  <Swatch token="--dt-info-soft" label="Info soft" />
+  <Swatch token="--dt-info-text" label="Info text" />
+</div>
 
 | Family | Base | `-soft` | `-text` (light / dark text) |
 | --- | --- | --- | --- |
@@ -70,6 +111,6 @@ Rules of thumb:
 
 :::note Spec status
 
-Values on this page are the v0 spec. They may refine before the tokens package ships — the
-`--dt-*` names are the contract, hex values are the current best answer.
+Values on this page are the v0 spec, now implemented in `packages/tokens/tokens.css`. They may
+refine before v1 — the `--dt-*` names are the contract, hex values are the current best answer.
 :::

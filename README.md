@@ -6,38 +6,49 @@ Dovetail is named for the woodworking joint: two shaped pieces that interlock to
 structure. Every part of the system — tokens, components, blocks, templates, icons — is cut to fit
 the same grid, so interfaces stay consistent and easy to understand.
 
-## What's inside (planned)
+## What's inside
 
 - **Design tokens** — CSS variables for color, spacing, typography, radius, elevation, and motion.
-  The single source of truth every component reads from.
-- **React components** — one file per component, TypeScript + Tailwind CSS v4, owned by you.
-- **Blocks & templates** — assembled sections and full screens built from the components.
-- **Icons** — a consistent icon set.
+  The single source of truth every component reads from. **Ships today** in `packages/tokens`.
 - **Agent skills** — Markdown skills that teach coding agents (Devin, Claude Code, Cursor, Codex,
-  Windsurf) the Dovetail way of working, so generated UI looks like it belongs.
-- **Docs** — this site, on GitHub Pages.
+  Windsurf) the Dovetail way of working, so generated UI looks like it belongs. **Ships today** in
+  `skills/`.
+- **Docs** — this site, on GitHub Pages. **Ships today** in `docs/`.
+- **React components** — one file per component, TypeScript + Tailwind CSS v4, owned by you.
+  *In development.*
+- **Blocks & templates** — assembled sections and full screens built from the components.
+  *In development.*
+- **Icons** — a consistent icon set. *In development.*
 
 ## Status
 
-Early days. The docs site and agent skills land first; tokens, components, and the registry
-follow. Everything is MIT licensed.
+Tokens, agent skills, and the docs site ship today. Components, blocks, templates, icons, and the
+component registry follow. Everything is MIT licensed.
 
 ## Repository layout
 
 ```
 docs/       Docusaurus documentation site (deployed to GitHub Pages)
 skills/     Agent skills — the "how to build with Dovetail" knowledge
-packages/   Published packages (tokens, react components) — coming soon
-registry/   shadcn-style component registry — coming soon
+packages/tokens/   @dovetail/tokens — the --dt-* CSS variables + Tailwind v4 @theme mapping
+packages/ui/       React components — in development
+registry/   shadcn-style component registry — in development
 ```
 
-## Quick start (planned)
+## Quick start
 
 ```bash
-# Install the tokens once
-npm install @dovetail/tokens   # name TBD
+# Use the tokens (npm publish pending — install from the repo for now)
+npm install github:Thompson-Software/dovetail/packages/tokens
 
-# Add a component with the shadcn CLI
+# In your CSS:
+@import "tailwindcss";
+@import "@dovetail/tokens";
+```
+
+Component install via the shadcn CLI is planned once the registry lands:
+
+```bash
 npx shadcn add https://<docs-site>/r/button
 ```
 

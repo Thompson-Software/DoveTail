@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Dovetail tokens — the single source of truth for every visual value.
+
+   Usage (Tailwind v4 project):
+     @import "tailwindcss";
+     @import "@dovetail/tokens";   (or paste this file into globals.css)
+
+   Usage (any CSS project): the :root / .dark variables work standalone —
+   the @theme and @custom-variant blocks are simply ignored without Tailwind.
+
+   Theming:
+     - Light values live on :root; dark values on .dark (add the class to
+       <html> or any ancestor).
+     - .dt-light / .dt-dark are scope classes: they re-declare the full set
+       for their subtree, so you can render a light island inside a dark
+       page (or vice versa) — useful for previews and docs.
+   ========================================================================== */
+
+/* Tailwind v4: the `dark:` variant keys off the .dark class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Tailwind v4 theme mapping — semantic utilities resolve to --dt-* vars.
+   `inline` keeps the var() references, so dark mode and theme overrides
+   keep working at runtime.
+   ========================================================================== */
+
+@theme inline {
+  /* color */
+  --color-bg: var(--dt-bg);
+  --color-canvas: var(--dt-canvas);
+  --color-surface: var(--dt-surface);
+  --color-raised: var(--dt-raised);
+  --color-subtle: var(--dt-subtle);
+  --color-muted: var(--dt-muted);
+  --color-track: var(--dt-track);
+  --color-fg: var(--dt-fg);
+  --color-fg-muted: var(--dt-fg-muted);
+  --color-fg-subtle: var(--dt-fg-subtle);
+  --color-border: var(--dt-border);
+  --color-border-soft: var(--dt-border-soft);
+  --color-edge: var(--dt-edge);
+  --color-accent: var(--dt-accent);
+  --color-accent-soft: var(--dt-accent-soft);
+  --color-accent-text: var(--dt-accent-text);
+  --color-success: var(--dt-success);
+  --color-success-soft: var(--dt-success-soft);
+  --color-success-text: var(--dt-success-text);
+  --color-warning: var(--dt-warning);
+  --color-warning-soft: var(--dt-warning-soft);
+  --color-warning-text: var(--dt-warning-text);
+  --color-danger: var(--dt-danger);
+  --color-danger-soft: var(--dt-danger-soft);
+  --color-danger-text: var(--dt-danger-text);
+  --color-info: var(--dt-info);
+  --color-info-soft: var(--dt-info-soft);
+  --color-info-text: var(--dt-info-text);
+  --color-inverse: var(--dt-inverse);
+  --color-inverse-fg: var(--dt-inverse-fg);
+  --color-scrim: var(--dt-scrim);
+
+  /* typography */
+  --font-sans: var(--dt-font-sans);
+  --font-mono: var(--dt-font-mono);
+  --text-xs: var(--dt-text-xs);
+  --text-xs--line-height: var(--dt-text-xs--line-height);
+  --text-sm: var(--dt-text-sm);
+  --text-sm--line-height: var(--dt-text-sm--line-height);
+  --text-md: var(--dt-text-md);
+  --text-md--line-height: var(--dt-text-md--line-height);
+  --text-lg: var(--dt-text-lg);
+  --text-lg--line-height: var(--dt-text-lg--line-height);
+  --text-xl: var(--dt-text-xl);
+  --text-xl--line-height: var(--dt-text-xl--line-height);
+  --text-2xl: var(--dt-text-2xl);
+  --text-2xl--line-height: var(--dt-text-2xl--line-height);
+  --text-3xl: var(--dt-text-3xl);
+  --text-3xl--line-height: var(--dt-text-3xl--line-height);
+  --text-4xl: var(--dt-text-4xl);
+  --text-4xl--line-height: var(--dt-text-4xl--line-height);
+
+  /* radius */
+  --radius-xs: var(--dt-radius-xs);
+  --radius-sm: var(--dt-radius-sm);
+  --radius-md: var(--dt-radius-md);
+  --radius-lg: var(--dt-radius-lg);
+  --radius-xl: var(--dt-radius-xl);
+  --radius-full: var(--dt-radius-full);
+
+  /* elevation */
+  --shadow-xs: var(--dt-shadow-xs);
+  --shadow-sm: var(--dt-shadow-sm);
+  --shadow-md: var(--dt-shadow-md);
+  --shadow-lg: var(--dt-shadow-lg);
+  --shadow-overlay: var(--dt-shadow-overlay);
+  --shadow-inset: var(--dt-shadow-inset);
+
+  /* layout — values match Tailwind defaults; vars keep one source of truth */
+  --breakpoint-sm: var(--dt-bp-sm);
+  --breakpoint-md: var(--dt-bp-md);
+  --breakpoint-lg: var(--dt-bp-lg);
+  --breakpoint-xl: var(--dt-bp-xl);
+  --breakpoint-2xl: var(--dt-bp-2xl);
+
+  /* spacing — every spacing utility multiplies this base (4px) */
+  --spacing: var(--dt-space-1);
+
+  /* motion — ease-* utilities + Dovetail defaults for bare `transition` */
+  --ease-standard: var(--dt-ease-standard);
+  --ease-in: var(--dt-ease-in);
+  --ease-out: var(--dt-ease-out);
+  --ease-in-out: var(--dt-ease-in-out);
+  --ease-spring: var(--dt-ease-spring);
+  --default-transition-duration: var(--dt-dur-2);
+  --default-transition-timing-function: var(--dt-ease-standard);
+}
+
+/* ==========================================================================
+   Light theme — :root is the default; .dt-light re-declares it for subtrees.
+   ========================================================================== */
+
+:root,
+.dt-light {
+  /* surfaces & text */
+  --dt-bg: #fafaf9;
+  --dt-canvas: #f5f5f4;
+  --dt-surface: #ffffff;
+  --dt-raised: #ffffff;
+  --dt-subtle: #f5f5f4;
+  --dt-muted: #e7e5e4;
+  --dt-track: #d6d3d1;
+  --dt-fg: #1c1917;
+  --dt-fg-muted: #57534e;
+  --dt-fg-subtle: #78716c;
+  --dt-border: #e7e5e4;
+  --dt-border-soft: #0000000f;
+  --dt-edge: #00000014;
+  --dt-inverse: #1c1917;
+  --dt-inverse-fg: #fafaf9;
+  --dt-scrim: rgb(28 25 23 / 0.45);
+
+  /* accent */
+  --dt-accent: #ea580c;
+  --dt-accent-soft: #ea580c1a;
+  --dt-accent-text: #c2410c;
+
+  /* status */
+  --dt-success: #16a34a;
+  --dt-success-soft: #16a34a1a;
+  --dt-success-text: #15803d;
+  --dt-warning: #d97706;
+  --dt-warning-soft: #d977061a;
+  --dt-warning-text: #b45309;
+  --dt-danger: #dc2626;
+  --dt-danger-soft: #dc26261a;
+  --dt-danger-text: #b91c1c;
+  --dt-info: #2563eb;
+  --dt-info-soft: #2563eb1a;
+  --dt-info-text: #1d4ed8;
+
+  /* typography */
+  --dt-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --dt-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+    monospace;
+  --dt-text-xs: 0.75rem;
+  --dt-text-xs--line-height: 1rem;
+  --dt-text-sm: 0.875rem;
+  --dt-text-sm--line-height: 1.25rem;
+  --dt-text-md: 1rem;
+  --dt-text-md--line-height: 1.5rem;
+  --dt-text-lg: 1.125rem;
+  --dt-text-lg--line-height: 1.75rem;
+  --dt-text-xl: 1.25rem;
+  --dt-text-xl--line-height: 1.75rem;
+  --dt-text-2xl: 1.5rem;
+  --dt-text-2xl--line-height: 2rem;
+  --dt-text-3xl: 1.875rem;
+  --dt-text-3xl--line-height: 2.25rem;
+  --dt-text-4xl: 2.25rem;
+  --dt-text-4xl--line-height: 2.5rem;
+  --dt-weight-regular: 400;
+  --dt-weight-medium: 500;
+  --dt-weight-semibold: 600;
+  --dt-weight-bold: 700;
+  --dt-measure: 65ch;
+
+  /* radius */
+  --dt-radius-xs: 0.125rem;
+  --dt-radius-sm: 0.25rem;
+  --dt-radius-md: 0.375rem;
+  --dt-radius-lg: 0.5rem;
+  --dt-radius-xl: 0.75rem;
+  --dt-radius-full: 9999px;
+
+  /* elevation — warm-tinted, layered */
+  --dt-shadow-xs: 0 1px 2px rgb(28 25 23 / 0.05);
+  --dt-shadow-sm: 0 1px 2px rgb(28 25 23 / 0.06), 0 2px 4px rgb(28 25 23 / 0.04);
+  --dt-shadow-md: 0 1px 2px rgb(28 25 23 / 0.05), 0 6px 16px rgb(28 25 23 / 0.07);
+  --dt-shadow-lg: 0 2px 4px rgb(28 25 23 / 0.05), 0 16px 32px rgb(28 25 23 / 0.1);
+  --dt-shadow-overlay: 0 0 0 1px var(--dt-edge), 0 8px 16px rgb(28 25 23 / 0.08),
+    0 24px 48px rgb(28 25 23 / 0.12);
+  --dt-shadow-inset: inset 0 1px 2px rgb(28 25 23 / 0.08);
+
+  /* motion */
+  --dt-dur-1: 100ms;
+  --dt-dur-2: 150ms;
+  --dt-dur-3: 200ms;
+  --dt-dur-4: 300ms;
+  --dt-dur-5: 500ms;
+  --dt-ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --dt-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dt-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --dt-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dt-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* layout */
+  --dt-bp-sm: 40rem;
+  --dt-bp-md: 48rem;
+  --dt-bp-lg: 64rem;
+  --dt-bp-xl: 80rem;
+  --dt-bp-2xl: 96rem;
+  --dt-container-sm: 40rem;
+  --dt-container-md: 48rem;
+  --dt-container-lg: 64rem;
+  --dt-container-xl: 80rem;
+  --dt-container-2xl: 96rem;
+  --dt-z-base: 0;
+  --dt-z-dropdown: 10;
+  --dt-z-sticky: 20;
+  --dt-z-overlay: 30;
+  --dt-z-modal: 40;
+  --dt-z-toast: 50;
+  --dt-z-tooltip: 60;
+
+  /* spacing — 4px base scale */
+  --dt-space-1: 0.25rem;
+  --dt-space-2: 0.5rem;
+  --dt-space-3: 0.75rem;
+  --dt-space-4: 1rem;
+  --dt-space-5: 1.25rem;
+  --dt-space-6: 1.5rem;
+  --dt-space-8: 2rem;
+  --dt-space-10: 2.5rem;
+  --dt-space-12: 3rem;
+  --dt-space-16: 4rem;
+  --dt-space-20: 5rem;
+  --dt-space-24: 6rem;
+}
+
+/* ==========================================================================
+   Dark theme — same variables, redefined. .dark on <html> or any ancestor;
+   .dt-dark scopes it to a subtree.
+   ========================================================================== */
+
+.dark,
+.dt-dark {
+  /* surfaces & text */
+  --dt-bg: #0c0a09;
+  --dt-canvas: #141110;
+  --dt-surface: #1c1917;
+  --dt-raised: #292524;
+  --dt-subtle: #211d1a;
+  --dt-muted: #332e2a;
+  --dt-track: #453f39;
+  --dt-fg: #fafaf9;
+  --dt-fg-muted: #d6d3d1;
+  --dt-fg-subtle: #a8a29e;
+  --dt-border: #ffffff14;
+  --dt-border-soft: #ffffff0f;
+  --dt-edge: #ffffff14;
+  --dt-inverse: #fafaf9;
+  --dt-inverse-fg: #1c1917;
+  --dt-scrim: rgb(0 0 0 / 0.6);
+
+  /* accent */
+  --dt-accent: #fb923c;
+  --dt-accent-soft: #fb923c1f;
+  --dt-accent-text: #fdba74;
+
+  /* status */
+  --dt-success: #4ade80;
+  --dt-success-soft: #4ade8024;
+  --dt-success-text: #86efac;
+  --dt-warning: #fbbf24;
+  --dt-warning-soft: #fbbf241f;
+  --dt-warning-text: #fcd34d;
+  --dt-danger: #f87171;
+  --dt-danger-soft: #f871711f;
+  --dt-danger-text: #fca5a5;
+  --dt-info: #60a5fa;
+  --dt-info-soft: #60a5fa24;
+  --dt-info-text: #93c5fd;
+
+  /* elevation — deeper, softer; edges do more of the work */
+  --dt-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
+  --dt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px rgb(0 0 0 / 0.2);
+  --dt-shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.35);
+  --dt-shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 16px 32px rgb(0 0 0 / 0.4);
+  --dt-shadow-overlay: 0 0 0 1px var(--dt-edge), 0 8px 16px rgb(0 0 0 / 0.35),
+    0 24px 48px rgb(0 0 0 / 0.45);
+  --dt-shadow-inset: inset 0 1px 2px rgb(0 0 0 / 0.4);
+
+  color-scheme: dark;
+}

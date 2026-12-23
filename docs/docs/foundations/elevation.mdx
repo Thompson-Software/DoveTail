@@ -9,17 +9,17 @@ shadow; if a menu floats above a card, the difference is visible.
 
 ## Tokens
 
-| Token | Light | Use |
-| --- | --- | --- |
-| `--dt-shadow-xs` | `0 1px 2px rgb(28 25 23 / .05)` | Subtle lift — inputs at rest, chips |
-| `--dt-shadow-sm` | `0 1px 2px rgb(28 25 23 / .06), 0 2px 4px rgb(28 25 23 / .04)` | Cards, raised buttons |
-| `--dt-shadow-md` | `0 1px 2px rgb(28 25 23 / .05), 0 6px 16px rgb(28 25 23 / .07)` | Hovered cards, dropdowns |
-| `--dt-shadow-lg` | `0 2px 4px rgb(28 25 23 / .05), 0 16px 32px rgb(28 25 23 / .10)` | Modals, large overlays |
-| `--dt-shadow-overlay` | `0 0 0 1px var(--dt-edge), 0 8px 16px rgb(28 25 23 / .08), 0 24px 48px rgb(28 25 23 / .12)` | Menus, popovers, dialogs |
-| `--dt-shadow-inset` | `inset 0 1px 2px rgb(28 25 23 / .08)` | Pressed/recessed states |
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--dt-shadow-xs` | `0 1px 2px rgb(28 25 23 / .05)` | `0 1px 2px rgb(0 0 0 / .3)` | Subtle lift — inputs at rest, chips |
+| `--dt-shadow-sm` | `0 1px 2px …/.06, 0 2px 4px …/.04` | `0 1px 2px …/.3, 0 2px 4px …/.2` | Cards, raised buttons |
+| `--dt-shadow-md` | `0 1px 2px …/.05, 0 6px 16px …/.07` | `0 1px 2px …/.3, 0 6px 16px …/.35` | Hovered cards, dropdowns |
+| `--dt-shadow-lg` | `0 2px 4px …/.05, 0 16px 32px …/.1` | `0 2px 4px …/.3, 0 16px 32px …/.4` | Modals, large overlays |
+| `--dt-shadow-overlay` | hairline + `0 8px 16px …/.08, 0 24px 48px …/.12` | hairline + `0 8px 16px …/.35, 0 24px 48px …/.45` | Menus, popovers, dialogs |
+| `--dt-shadow-inset` | `inset 0 1px 2px …/.08` | `inset 0 1px 2px …/.4` | Pressed/recessed states |
 
-Dark mode keeps the same layering with deeper, softer shadows and relies more on `--dt-edge`
-hairlines for separation.
+Light shadows tint with the warm neutral (`rgb(28 25 23 / …)`); dark shadows go deeper and rely
+more on `--dt-edge` hairlines for separation. Exact values live in `tokens.css`.
 
 ## Rules
 
@@ -27,7 +27,7 @@ hairlines for separation.
   both heavily).
 - **Floating layers** (menus, popovers, dialogs) always use `--dt-shadow-overlay`.
 - **Never** stack shadows manually or invent `shadow-[…]` arbitrary values.
-- Shadows tint with the warm neutral (`rgb(28 25 23 / …)`), not pure black — pure black shadows
-  look dirty on warm surfaces.
+- Shadows tint with the neutral ramp, not pure black — pure black shadows look dirty on warm
+  surfaces.
 - Elevation pairs with motion: raised elements enter with a small translate + fade on
   `--dt-dur-2`, not a dramatic scale.

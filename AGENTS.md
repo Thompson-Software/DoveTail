@@ -5,10 +5,13 @@ blocks/templates, icons, agent skills, and a Docusaurus docs site on GitHub Page
 
 ## Repository layout
 
-- `docs/` — Docusaurus site (the documentation). Source markdown lives in `docs/docs/`.
+- `docs/` — Docusaurus site (the documentation). Source markdown lives in `docs/docs/`. The site
+  imports `packages/tokens/tokens.css` so foundations pages render live token swatches.
 - `skills/` — agent skills (`SKILL.md` + scripts). Canonical home; consumers install via
   `npx skills add Thompson-Software/dovetail` or copy into `.devin/skills/` etc.
-- `packages/` — publishable packages (tokens, components). **Not built yet.**
+- `packages/tokens/` — `@dovetail/tokens`: the `--dt-*` CSS variables + Tailwind v4 `@theme`
+  mapping. **This is the contract** — components and docs consume it, never hardcode values.
+- `packages/ui/` — React components. **Not built yet.**
 - `registry/` — shadcn-style registry. **Not built yet.**
 
 ## Commands

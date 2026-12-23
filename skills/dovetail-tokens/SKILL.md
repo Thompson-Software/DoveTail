@@ -6,8 +6,9 @@ description: The Dovetail design token system — every CSS variable for color, 
 # Dovetail tokens
 
 Tokens are CSS custom properties with the `--dt-` prefix. Components and consumer code read tokens;
-nothing else. Tokens ship as a single `tokens.css` (planned: `@dovetail/tokens`) that consumers
-paste once into their global CSS.
+nothing else. They ship as a single `tokens.css` in `packages/tokens/` (`@dovetail/tokens` once
+published) that consumers import once into their global CSS. This skill documents the contract —
+`packages/tokens/tokens.css` is the implementation; keep the two in sync.
 
 ## Naming
 

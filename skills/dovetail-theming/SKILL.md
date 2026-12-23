@@ -26,6 +26,12 @@ document.documentElement.classList.toggle("dark", theme === "dark");
   first paint (Next.js: a small client component with `suppressHydrationWarning` on `<html>`;
   plain HTML: the snippet above inlined).
 
+## Scoped themes
+
+`.dt-light` and `.dt-dark` re-declare the full token set for their subtree — a light island
+inside a dark page or vice versa. Use them for previews, docs, and embedded widgets; never for
+page-level theming (that's `.dark` on `<html>`).
+
 ## Accent
 
 `--dt-accent`, `--dt-accent-soft`, and `--dt-accent-text` carry the theme accent — selected states,

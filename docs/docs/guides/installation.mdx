@@ -4,11 +4,9 @@ sidebar_position: 1
 
 # Installation
 
-:::info Planned
-
-The packages below are in active development. This page documents the intended consumption model —
-the `--dt-*` token names shown here are the contract and won't change.
-:::
+The foundation ships today: `packages/tokens/tokens.css` in the repo (npm publish pending). The
+components and registry below are in active development — the `--dt-*` token names shown here are
+the contract and won't change.
 
 Dovetail is consumed the way modern component systems are: tokens first, components as files you
 own.
@@ -18,20 +16,26 @@ own.
 The foundation is a single stylesheet of CSS variables plus a Tailwind v4 `@theme` mapping:
 
 ```bash
-npm install @dovetail/tokens   # package name TBD
+# once published:
+npm install @dovetail/tokens
+
+# for now, from the repo:
+npm install github:Thompson-Software/dovetail/packages/tokens
+# or copy packages/tokens/tokens.css into your project
 ```
 
 ```css
 /* globals.css */
 @import "tailwindcss";
-@import "@dovetail/tokens/tokens.css";
+@import "@dovetail/tokens";   /* or your local copy of tokens.css */
 ```
 
 That one import gives you every `--dt-*` variable in light and dark, and utilities like
-`bg-surface`, `text-fg-muted`, `rounded-md`, `shadow-card` that resolve to them.
+`bg-surface`, `text-fg-muted`, `rounded-md`, `shadow-card` that resolve to them. The variables
+also work without Tailwind — the `@theme` blocks are simply ignored.
 
-Requirements: React 19+ and Tailwind CSS v4 for components; the tokens alone work in any CSS
-project.
+Requirements: the tokens alone work in any CSS project; components need React 19+ and Tailwind
+CSS v4.
 
 ## 2. Add a component
 
