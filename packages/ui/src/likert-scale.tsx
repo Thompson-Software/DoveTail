@@ -31,7 +31,6 @@ export function LikertScale({
       {Array.from({length: points}, (_, i) => {
         const n = i + 1;
         const selected = n === current;
-        const size = Math.max(26, 32 - Math.abs(i - (points - 1) / 2) * 3);
         return (
           <button
             key={n}
@@ -40,9 +39,8 @@ export function LikertScale({
             aria-checked={selected}
             aria-label={`${n} of ${points}`}
             onClick={() => { setInternal(n); onChange?.(n); }}
-            style={{width: size, height: size}}
             className={cn(
-              'shrink-0 cursor-pointer rounded-full border-2 transition-colors motion-reduce:transition-none',
+              'size-8 shrink-0 cursor-pointer rounded-full border-2 transition-colors motion-reduce:transition-none',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
               selected ? 'border-accent bg-accent' : 'border-border bg-surface hover:border-accent',
             )}
