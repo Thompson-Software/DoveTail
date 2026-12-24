@@ -45,7 +45,7 @@ export function CurrencyInput({
 
   return (
     <span className={cn('relative inline-flex w-full max-w-36 items-center', className)}>
-      <span aria-hidden="true" className="pointer-events-none absolute left-3 text-sm text-fg-subtle">{currency}</span>
+      <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-fg-subtle">{currency}</span>
       <input
         type="text"
         inputMode="decimal"

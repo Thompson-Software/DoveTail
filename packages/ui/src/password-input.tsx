@@ -37,7 +37,7 @@ export function PasswordInput({size = 'md', className, ref, ...rest}: PasswordIn
         aria-label={show ? 'Hide password' : 'Show password'}
         aria-pressed={show}
         onClick={() => setShow(!show)}
-        className="absolute right-2.5 cursor-pointer rounded-sm p-1 text-fg-subtle transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        className="absolute right-2.5 top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm p-1.5 text-fg-subtle transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
         {show ? (
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2 2l12 12M6.5 6.7a2 2 0 002.8 2.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

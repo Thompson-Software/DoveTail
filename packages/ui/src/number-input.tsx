@@ -64,7 +64,7 @@ export function NumberInput({
         )}
       />
       {unit && (
-        <span aria-hidden="true" className="pointer-events-none absolute right-3 text-sm text-fg-subtle">{unit}</span>
+        <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-fg-subtle">{unit}</span>
       )}
     </span>
   );

@@ -22,7 +22,7 @@ export function SearchInput({size = 'md', onClear, className, value, defaultValu
     <span className={cn('relative inline-flex w-full max-w-xs items-center', className)}>
       <svg
         width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"
-        className="pointer-events-none absolute left-3 text-fg-subtle">
+        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle">
         <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" strokeWidth="1.5" />
         <path d="M10 10l3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
@@ -47,7 +47,7 @@ export function SearchInput({size = 'md', onClear, className, value, defaultValu
           type="button"
           aria-label="Clear search"
           onClick={() => onClear?.()}
-          className="absolute right-2.5 cursor-pointer rounded-sm p-0.5 text-fg-subtle transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          className="absolute right-2.5 top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm p-1.5 text-fg-subtle transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
