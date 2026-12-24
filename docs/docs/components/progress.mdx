@@ -25,13 +25,27 @@ import {Progress} from '@dovetail/ui';
 </div>
 ````
 
+## With a label
+
+`label` renders a row above the bar with the percentage at the right.
+
+````jsx live
+import {Progress} from '@dovetail/ui';
+
+<div className="flex max-w-md flex-col gap-4">
+  <Progress label="Storage used" value={68} aria-label="Storage used" />
+  <Progress label="Upload" value={35} aria-label="Upload" />
+</div>
+````
+
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `number` | `0` | 0–100, clamped to range |
+| `label` | `ReactNode` | — | Optional label row with percentage |
 | `aria-label` | `string` | — | Accessible name for the bar |
-| `className` | `string` | — | Applied to the track, merged last |
+| `className` | `string` | — | Merged last — on the wrapper when `label` is set |
 
 Renders a `<div>`; all div attributes pass through. Source:
 `packages/ui/src/progress.tsx`.

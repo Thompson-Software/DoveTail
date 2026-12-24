@@ -210,7 +210,7 @@ export function FinalCta() {
     <section className={`${styles.section} border-t border-border-soft`}>
       <div className="mx-auto max-w-3xl px-4 text-center">
         <h2 className={styles.finalCtaTitle}>
-          20 components. 9 blocks. 2 templates. One token system.
+          20 components. 12 blocks. 2 templates. One token system.
         </h2>
         <p className={styles.finalCtaSub}>
           Everything on this page is live source from the repo — MIT licensed,

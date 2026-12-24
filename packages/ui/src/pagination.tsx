@@ -66,11 +66,21 @@ export function Pagination({
     );
   };
 
-  const navBtn = (target: number | null, label: string, chevron: '‹' | '›') => {
+  const navBtn = (target: number | null, label: string, direction: 'prev' | 'next') => {
     const disabled = target === null;
     const inner = (
       <>
-        <span aria-hidden="true" className="text-fg-subtle">{chevron}</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={cn('size-4', direction === 'prev' && '-scale-x-100')}>
+          <path d="m6 4 4 4-4 4" />
+        </svg>
         <span className="sr-only">{label}</span>
       </>
     );
@@ -96,7 +106,7 @@ export function Pagination({
 
   return (
     <nav aria-label={ariaLabel} className={cn('flex items-center gap-1', className)}>
-      {navBtn(page > 1 ? page - 1 : null, 'Previous page', '‹')}
+      {navBtn(page > 1 ? page - 1 : null, 'Previous page', 'prev')}
       {items.map((item, i) =>
         item === '…' ? (
           <span key={`e${i}`} aria-hidden="true" className="px-1 text-fg-subtle">
@@ -106,7 +116,7 @@ export function Pagination({
           renderPage(item, item === page, item)
         ),
       )}
-      {navBtn(page < totalPages ? page + 1 : null, 'Next page', '›')}
+      {navBtn(page < totalPages ? page + 1 : null, 'Next page', 'next')}
     </nav>
   );
 }

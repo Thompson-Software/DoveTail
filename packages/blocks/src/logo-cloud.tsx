@@ -1,0 +1,49 @@
+import type {ReactNode} from 'react';
+import {cn} from '@dovetail/ui';
+
+export interface LogoItem {
+  /** Wordmark, SVG logo, or image. */
+  label: ReactNode;
+  href?: string;
+}
+
+export interface LogoCloudProps {
+  /** Optional heading above the row ("Trusted by…"). */
+  title?: ReactNode;
+  logos: LogoItem[];
+  className?: string;
+}
+
+/** Logo cloud — muted wordmarks that brighten on hover. Render real customer
+ *  or integration logos; grayscale treatment keeps the row quiet. */
+export function LogoCloud({title, logos, className}: LogoCloudProps) {
+  return (
+    <section className={cn('px-4 py-12', className)}>
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-8">
+        {title && <p className="text-sm font-medium text-fg-subtle">{title}</p>}
+        <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+          {logos.map((logo, i) => {
+            const inner = (
+              <span className="text-xl font-bold tracking-tight text-fg-subtle opacity-70 transition hover:text-fg hover:opacity-100">
+                {logo.label}
+              </span>
+            );
+            return (
+              <li key={i}>
+                {logo.href ? (
+                  <a
+                    href={logo.href}
+                    className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    {inner}
+                  </a>
+                ) : (
+                  inner
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}

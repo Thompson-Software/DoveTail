@@ -2,17 +2,19 @@
 title: Marketing kit
 ---
 
-import {SiteNav, Hero, Features, Pricing, Footer} from '@dovetail/blocks';
+import {
+  SiteNav, Hero, LogoCloud, Features, Testimonials, Pricing, CtaBanner, Footer,
+} from '@dovetail/blocks';
 import {Button} from '@dovetail/ui';
 
-The marketing page kit — navigation, hero, feature grid, pricing, and footer composed from
-`@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the
-real components.
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials,
+pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a
+single owned file; the playgrounds below render the real components.
 
 ## SiteNav
 
-Sticky top navigation with brand, link list, and action slot. Links hide on small
-screens — pair with a menu block when you need mobile nav.
+Sticky top navigation with brand, link list, and action slot. On small screens the
+links collapse into a disclosure menu — no extra wiring needed.
 
 ````jsx live
 import {SiteNav} from '@dovetail/blocks';
@@ -55,9 +57,31 @@ import {Button} from '@dovetail/ui';
 />
 ````
 
+## LogoCloud
+
+Muted wordmarks that brighten on hover — for customer, press, or integration logos.
+`label` accepts any ReactNode, so real SVG marks work too.
+
+````jsx live
+import {LogoCloud} from '@dovetail/blocks';
+
+<LogoCloud
+  title="Powering product teams at"
+  logos={[
+    {label: 'Vercelia'},
+    {label: 'Northwind'},
+    {label: 'Acme Corp'},
+    {label: 'Globex'},
+    {label: 'Initech'},
+    {label: 'Umbrella'},
+  ]}
+/>
+````
+
 ## Features
 
-Responsive icon grid for value props. `columns` adapts 1 → 2 → 3/4 across breakpoints.
+Responsive icon grid for value props. `columns` adapts 1 → 2 → 3/4 across breakpoints,
+and each item can pick a `tone` so icon chips aren't all the same color.
 
 ````jsx live
 import {Features} from '@dovetail/blocks';
@@ -124,9 +148,40 @@ import {Features} from '@dovetail/blocks';
 />
 ````
 
+## Testimonials
+
+Quote cards with avatar, name, and role — social proof for landing pages.
+`columns` adapts 1 → 2 → 3.
+
+````jsx live
+import {Testimonials} from '@dovetail/blocks';
+
+<Testimonials
+  title="Loved by teams who ship"
+  items={[
+    {
+      quote: 'We replaced three internal libraries with Dovetail blocks. Reviews that used to take days now take minutes.',
+      name: 'Maya Chen',
+      role: 'Design Lead, Northwind',
+    },
+    {
+      quote: 'The token layer means our marketing site and app finally look like the same product.',
+      name: 'Jonas Weber',
+      role: 'Founder, Acme Corp',
+    },
+    {
+      quote: 'Our agent builds entire pages from the skills. The check step catches what review used to.',
+      name: 'Priya Nair',
+      role: 'Staff Engineer, Globex',
+    },
+  ]}
+/>
+````
+
 ## Pricing
 
-Tier cards with a highlighted "popular" treatment. CTAs render as links when `href` is set.
+Tier cards with a highlighted "popular" treatment — accent border, deeper shadow, and a
+slight lift on desktop. CTAs render as links when `href` is set.
 
 ````jsx live
 import {Pricing} from '@dovetail/blocks';
@@ -159,6 +214,27 @@ import {Pricing} from '@dovetail/blocks';
       cta: {label: 'Contact sales', href: '#'},
     },
   ]}
+/>
+````
+
+## CtaBanner
+
+Closing call-to-action on the inverse surface — a dark band in light mode, light in dark.
+Prefer `primary`/`secondary` button variants inside it (ghost inherits page foreground).
+
+````jsx live
+import {CtaBanner} from '@dovetail/blocks';
+import {Button} from '@dovetail/ui';
+
+<CtaBanner
+  title="Ready to build interfaces that fit together?"
+  subtitle="Copy the components, install the skills, and ship consistent UI from day one."
+  actions={
+    <>
+      <Button size="lg">Start building</Button>
+      <Button size="lg" variant="secondary">Read the docs</Button>
+    </>
+  }
 />
 ````
 

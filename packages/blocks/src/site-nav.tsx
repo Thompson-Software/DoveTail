@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {useId, useState, type ReactNode} from 'react';
 import {cn} from '@dovetail/ui';
 
 export interface NavLink {
@@ -16,9 +16,38 @@ export interface SiteNavProps {
   className?: string;
 }
 
+function MenuIcon({open}: {open: boolean}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      className="size-5">
+      {open ? (
+        <>
+          <path d="m5 5 10 10" />
+          <path d="m15 5-10 10" />
+        </>
+      ) : (
+        <>
+          <path d="M3 6h14" />
+          <path d="M3 10h14" />
+          <path d="M3 14h14" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 /** Marketing/site navigation — sticky, blurred, token-driven. Links collapse
- *  on small screens; supply `actions` for the CTA. */
+ *  into a disclosure menu on small screens; supply `actions` for the CTA. */
 export function SiteNav({brand, brandHref = '/', links = [], actions, className}: SiteNavProps) {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+
   return (
     <header
       className={cn(
@@ -41,9 +70,40 @@ export function SiteNav({brand, brandHref = '/', links = [], actions, className}
             </a>
           ))}
         </nav>
-        {actions && <div className="flex items-center gap-2">{actions}</div>}
+        <div className="flex items-center gap-2">
+          {actions}
+          {links.length > 0 && (
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={menuId}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen((v) => !v)}
+              className="rounded-md p-2 text-fg-muted transition hover:bg-subtle hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden">
+              <MenuIcon open={open} />
+            </button>
+          )}
+        </div>
       </div>
+      {open && (
+        <nav
+          id={menuId}
+          aria-label="Primary mobile"
+          className="border-t border-border-soft px-4 py-3 md:hidden">
+          <ul className="flex flex-col">
+            {links.map((link, i) => (
+              <li key={i}>
+                <a
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-md px-3 py-2.5 text-md font-medium text-fg transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
-

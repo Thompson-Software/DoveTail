@@ -18,6 +18,21 @@ const sizes: Record<NonNullable<AvatarProps['size']>, string> = {
   xl: 'size-20 text-lg',
 };
 
+/* Deterministic initials colors — a name hashes to one of the status soft/text
+   pairs so avatar lists don't render as a wall of identical orange. */
+const TONES = [
+  'bg-accent-soft text-accent-text',
+  'bg-success-soft text-success-text',
+  'bg-info-soft text-info-text',
+  'bg-warning-soft text-warning-text',
+] as const;
+
+function toneFor(seed: string): string {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  return TONES[hash % TONES.length]!;
+}
+
 function initials(name: string): string {
   return name
     .split(/\s+/)
@@ -36,7 +51,8 @@ export function Avatar({src, alt, name, size = 'md', className, ...rest}: Avatar
     <span
       className={cn(
         'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full',
-        'bg-accent-soft font-medium text-accent-text',
+        'font-medium',
+        toneFor(name ?? alt ?? ''),
         sizes[size],
         className,
       )}>

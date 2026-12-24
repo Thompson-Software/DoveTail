@@ -17,7 +17,7 @@ export function Skeleton({variant = 'text', className, ...rest}: SkeletonProps) 
     <div
       aria-hidden="true"
       className={cn(
-        'animate-pulse bg-muted motion-reduce:animate-none',
+        'animate-shimmer bg-[length:200%_100%] bg-[linear-gradient(90deg,var(--dt-muted),var(--dt-subtle)_50%,var(--dt-muted))] motion-reduce:animate-none',
         variants[variant],
         className,
       )}

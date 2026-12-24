@@ -4,6 +4,10 @@
  * work well for content-centric websites.
  */
 
+/* Inter Variable — the preferred --dt-font-sans face when installed; falls
+   back to the system stack for consumers who don't ship it. */
+@import "@fontsource-variable/inter";
+
 /* Dovetail tokens — the docs site dogfoods the real --dt-* variables so
    foundations pages can render live swatches and every Infima alias below
    resolves to the same source of truth. */

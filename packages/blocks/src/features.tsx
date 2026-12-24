@@ -1,10 +1,14 @@
 import type {ReactNode} from 'react';
 import {cn} from '@dovetail/ui';
 
+export type FeatureTone = 'accent' | 'success' | 'warning' | 'info' | 'neutral';
+
 export interface FeatureItem {
   icon?: ReactNode;
   title: ReactNode;
   description: ReactNode;
+  /** Icon chip color — defaults to accent. */
+  tone?: FeatureTone;
 }
 
 export interface FeaturesProps {
@@ -22,6 +26,14 @@ const colClass = {
   4: 'sm:grid-cols-2 lg:grid-cols-4',
 } as const;
 
+const toneClass: Record<FeatureTone, string> = {
+  accent: 'bg-accent-soft text-accent-text',
+  success: 'bg-success-soft text-success-text',
+  warning: 'bg-warning-soft text-warning-text',
+  info: 'bg-info-soft text-info-text',
+  neutral: 'bg-subtle text-fg-muted',
+};
+
 /** Feature grid — icon + title + description cards. */
 export function Features({title, subtitle, items, columns = 3, className}: FeaturesProps) {
   return (
@@ -29,8 +41,12 @@ export function Features({title, subtitle, items, columns = 3, className}: Featu
       <div className="mx-auto max-w-5xl">
         {(title || subtitle) && (
           <div className="mb-10 flex max-w-2xl flex-col gap-3">
-            {title && <h2 className="text-3xl font-bold tracking-tight text-fg">{title}</h2>}
-            {subtitle && <p className="text-lg text-fg-muted">{subtitle}</p>}
+            {title && (
+              <h2 className="text-balance text-3xl font-bold tracking-tight text-fg">
+                {title}
+              </h2>
+            )}
+            {subtitle && <p className="text-pretty text-lg text-fg-muted">{subtitle}</p>}
           </div>
         )}
         <div className={cn('grid grid-cols-1 gap-6', colClass[columns])}>
@@ -39,12 +55,16 @@ export function Features({title, subtitle, items, columns = 3, className}: Featu
               key={i}
               className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-5 shadow-xs">
               {item.icon && (
-                <span className="mb-1 flex size-9 items-center justify-center rounded-md bg-accent-soft text-accent-text">
+                <span
+                  className={cn(
+                    'mb-1 flex size-9 items-center justify-center rounded-md',
+                    toneClass[item.tone ?? 'accent'],
+                  )}>
                   {item.icon}
                 </span>
               )}
               <h3 className="text-md font-semibold text-fg">{item.title}</h3>
-              <p className="text-md text-fg-muted">{item.description}</p>
+              <p className="text-pretty text-md text-fg-muted">{item.description}</p>
             </div>
           ))}
         </div>

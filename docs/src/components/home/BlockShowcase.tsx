@@ -244,7 +244,7 @@ export default function BlockShowcase() {
           <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-wider text-accent-text">
             Blocks &amp; templates
           </span>
-          <h2 className="mb-3 text-3xl font-bold tracking-tight text-fg sm:text-4xl">
+          <h2 className="mb-3 text-balance text-3xl font-bold tracking-tight text-fg sm:text-4xl">
             Assembled into real products
           </h2>
           <p className="text-lg text-fg-muted">

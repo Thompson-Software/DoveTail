@@ -36,8 +36,12 @@ export function Hero({
             {eyebrow}
           </span>
         )}
-        <h1 className="text-4xl font-bold tracking-tight text-fg sm:text-5xl">{title}</h1>
-        {subtitle && <p className="max-w-2xl text-lg text-fg-muted">{subtitle}</p>}
+        <h1 className="text-balance text-5xl font-bold tracking-tight text-fg sm:text-6xl">
+          {title}
+        </h1>
+        {subtitle && (
+          <p className="max-w-2xl text-pretty text-xl text-fg-muted">{subtitle}</p>
+        )}
         {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
       </div>
       {visual && <div className="mx-auto mt-12 max-w-4xl">{visual}</div>}

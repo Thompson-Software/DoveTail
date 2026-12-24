@@ -61,7 +61,7 @@ the same scale — there is no separate "section spacing" token.
 
 - Families: `--dt-font-sans`, `--dt-font-mono`. Components use `font-sans`/`font-mono` utilities;
   never name a font family directly.
-- Sizes: `--dt-text-xs` through `--dt-text-4xl` (a modular scale; exact rem values live in
+- Sizes: `--dt-text-xs` through `--dt-text-6xl` (a modular scale; exact rem values live in
   `tokens.css`). Use the size tokens, not `text-[15px]`.
 - Line height and tracking travel with the size tokens — do not set `leading-*` or `tracking-*`
   unless overriding for a specific reason.

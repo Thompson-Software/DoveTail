@@ -25,8 +25,12 @@ export function Pricing({title, subtitle, tiers, className}: PricingProps) {
       <div className="mx-auto max-w-5xl">
         {(title || subtitle) && (
           <div className="mb-10 flex max-w-2xl flex-col gap-3">
-            {title && <h2 className="text-3xl font-bold tracking-tight text-fg">{title}</h2>}
-            {subtitle && <p className="text-lg text-fg-muted">{subtitle}</p>}
+            {title && (
+              <h2 className="text-balance text-3xl font-bold tracking-tight text-fg">
+                {title}
+              </h2>
+            )}
+            {subtitle && <p className="text-pretty text-lg text-fg-muted">{subtitle}</p>}
           </div>
         )}
         <div
@@ -40,7 +44,7 @@ export function Pricing({title, subtitle, tiers, className}: PricingProps) {
               key={tier.name}
               className={cn(
                 'flex flex-col gap-4 p-6',
-                tier.highlighted && 'border-accent shadow-md',
+                tier.highlighted && 'border-accent shadow-lg lg:-translate-y-2',
               )}>
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-lg font-semibold text-fg">{tier.name}</h3>

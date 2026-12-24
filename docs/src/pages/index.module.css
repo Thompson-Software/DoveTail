@@ -23,6 +23,13 @@
 
 .hero {
   padding: var(--dt-space-20) 0 var(--dt-space-16);
+  /* warm accent glow behind the hero — color-mix keeps it token-driven in
+     both themes (brighter ember in dark, deeper orange in light) */
+  background: radial-gradient(
+    55% 45% at 50% 0%,
+    color-mix(in srgb, var(--dt-accent) 9%, transparent),
+    transparent 70%
+  );
 }
 
 .heroInner {
@@ -39,6 +46,7 @@
   letter-spacing: -0.02em;
   color: var(--dt-fg);
   margin: var(--dt-space-5) 0 var(--dt-space-4);
+  text-wrap: balance;
 }
 
 .heroSub {
@@ -47,6 +55,7 @@
   color: var(--dt-fg-muted);
   max-width: 40rem;
   margin: 0 auto var(--dt-space-8);
+  text-wrap: pretty;
 }
 
 .heroCtas {
@@ -180,6 +189,7 @@
   letter-spacing: -0.02em;
   color: var(--dt-fg);
   margin-bottom: var(--dt-space-3);
+  text-wrap: balance;
 }
 
 @media screen and (min-width: 640px) {
@@ -192,6 +202,7 @@
   font-size: var(--dt-text-lg);
   color: var(--dt-fg-muted);
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 /* Browser-chrome frame around live block slices */
@@ -351,6 +362,7 @@
   letter-spacing: -0.02em;
   color: var(--dt-fg);
   margin-bottom: var(--dt-space-4);
+  text-wrap: balance;
 }
 
 @media screen and (min-width: 640px) {
