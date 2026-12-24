@@ -15,6 +15,8 @@ chromium`). Then, with the app running:
 
 ```bash
 node .devin/skills/dovetail-check/scripts/check-page.mjs http://localhost:3000
+
+Run `node skills/dovetail-check/scripts/check-fences.mjs docs/docs` (no server needed) after editing `jsx live` demo fences — they compile only in the browser, so broken syntax is invisible to tsc/builds.
 ```
 
 Options: `--theme light,dark` · `--viewport desktop,mobile` · `--out <dir>` · `--max <n>` (cap
