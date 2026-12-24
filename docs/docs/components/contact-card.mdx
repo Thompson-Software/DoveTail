@@ -9,6 +9,7 @@ CRM sidebars.
 
 ````jsx live
 import {ContactCard, IconButton} from '@dovetail/ui';
+import {MailIcon, PhoneIcon} from '@dovetail/icons';
 
 <ContactCard
   name="Jane Doe"
@@ -16,8 +17,8 @@ import {ContactCard, IconButton} from '@dovetail/ui';
   email="jane@acme.com"
   actions={
     <>
-      <IconButton aria-label="Email Jane" size="sm"><span>✉</span></IconButton>
-      <IconButton aria-label="Call Jane" size="sm"><span>☎</span></IconButton>
+      <IconButton aria-label="Email Jane" size="sm"><MailIcon size={16} /></IconButton>
+      <IconButton aria-label="Call Jane" size="sm"><PhoneIcon size={16} /></IconButton>
     </>
   }
 />

@@ -9,13 +9,14 @@ behavior; multiple allows independent toggles.
 
 ````jsx live
 import {ToggleGroup} from '@dovetail/ui';
+import {AlignLeftIcon, AlignCenterIcon, AlignRightIcon} from '@dovetail/icons';
 
 <ToggleGroup
   aria-label="Text alignment"
   items={[
-    {value: 'left', label: '⯇', 'aria-label': 'Align left'},
-    {value: 'center', label: '☰', 'aria-label': 'Align center'},
-    {value: 'right', label: '⯈', 'aria-label': 'Align right'},
+    {value: 'left', label: <AlignLeftIcon size={16} />, 'aria-label': 'Align left'},
+    {value: 'center', label: <AlignCenterIcon size={16} />, 'aria-label': 'Align center'},
+    {value: 'right', label: <AlignRightIcon size={16} />, 'aria-label': 'Align right'},
   ]}
 />
 ````

@@ -9,12 +9,13 @@ it also becomes the default tooltip. Pass tooltip={null} in dense UIs to opt out
 
 ````jsx live
 import {IconButton} from '@dovetail/ui';
+import {PlusIcon, PencilIcon, SettingsIcon, XIcon} from '@dovetail/icons';
 
 <div className="flex items-center gap-2">
-  <IconButton variant="primary" aria-label="Add"><span aria-hidden="true">＋</span></IconButton>
-  <IconButton variant="secondary" aria-label="Edit"><span aria-hidden="true">✎</span></IconButton>
-  <IconButton variant="ghost" aria-label="Settings"><span aria-hidden="true">⚙</span></IconButton>
-  <IconButton variant="danger" aria-label="Delete"><span aria-hidden="true">✕</span></IconButton>
+  <IconButton variant="primary" aria-label="Add"><PlusIcon size={16} /></IconButton>
+  <IconButton variant="secondary" aria-label="Edit"><PencilIcon size={16} /></IconButton>
+  <IconButton variant="ghost" aria-label="Settings"><SettingsIcon size={16} /></IconButton>
+  <IconButton variant="danger" aria-label="Delete"><XIcon size={16} /></IconButton>
 </div>
 ````
 
@@ -22,11 +23,12 @@ import {IconButton} from '@dovetail/ui';
 
 ````jsx live
 import {IconButton} from '@dovetail/ui';
+import {StarIcon} from '@dovetail/icons';
 
 <div className="flex items-center gap-2">
-  <IconButton size="sm" aria-label="Small"><span aria-hidden="true">★</span></IconButton>
-  <IconButton size="md" aria-label="Medium"><span aria-hidden="true">★</span></IconButton>
-  <IconButton size="lg" aria-label="Large"><span aria-hidden="true">★</span></IconButton>
+  <IconButton size="sm" aria-label="Small"><StarIcon size={14} /></IconButton>
+  <IconButton size="md" aria-label="Medium"><StarIcon size={16} /></IconButton>
+  <IconButton size="lg" aria-label="Large"><StarIcon size={18} /></IconButton>
 </div>
 ````
 

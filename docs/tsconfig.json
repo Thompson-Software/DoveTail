@@ -11,7 +11,8 @@
       "@site/*": ["./*"],
       "@dovetail/ui": ["../packages/ui/src"],
       "@dovetail/blocks": ["../packages/blocks/src"],
-      "@dovetail/templates": ["../packages/templates/src"]
+      "@dovetail/templates": ["../packages/templates/src"],
+      "@dovetail/icons": ["../packages/icons/src"]
     }
   },
   "exclude": [".docusaurus", "build"]

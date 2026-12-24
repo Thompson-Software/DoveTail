@@ -24,11 +24,12 @@ import {SegmentedControl} from '@dovetail/ui';
 
 ````jsx live
 import {SegmentedControl} from '@dovetail/ui';
+import {ListIcon} from '@dovetail/icons';
 
 <SegmentedControl
   aria-label="Layout"
   options={[
-    {value: 'list', label: 'List', icon: <span>☰</span>},
+    {value: 'list', label: 'List', icon: <ListIcon size={15} />},
     {value: 'grid', label: 'Grid', icon: <span>⊞</span>},
   ]}
 />

@@ -60,10 +60,11 @@ import {Button} from '@dovetail/ui';
 
 ````jsx live
 import {Button} from '@dovetail/ui';
+import {PlusIcon, ArrowRightIcon} from '@dovetail/icons';
 
 <div className="flex w-full max-w-sm flex-col gap-3">
-  <Button icon={<span aria-hidden="true">＋</span>}>New project</Button>
-  <Button variant="secondary" iconPosition="end" icon={<span aria-hidden="true">→</span>}>
+  <Button icon={<PlusIcon size={16} />}>New project</Button>
+  <Button variant="secondary" iconPosition="end" icon={<ArrowRightIcon size={16} />}>
     Continue
   </Button>
   <Button fullWidth>Full width</Button>

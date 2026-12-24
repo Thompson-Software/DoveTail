@@ -9,13 +9,15 @@ For integration directories and settings pages.
 
 ````jsx live
 import {IntegrationCard} from '@dovetail/ui';
+import {ZapIcon} from '@dovetail/icons';
+import {MessageSquareIcon} from '@dovetail/icons';
 
 <div className="flex flex-col gap-3">
   <IntegrationCard
     name="Slack"
     category="Messaging"
     description="Send notifications to channels and DMs."
-    icon={<span>💬</span>}
+    icon={<MessageSquareIcon size={18} />}
     connected
     href="#"
   />
@@ -23,7 +25,7 @@ import {IntegrationCard} from '@dovetail/ui';
     name="Linear"
     category="Issue tracking"
     description="Sync tasks with your sprints."
-    icon={<span>▲</span>}
+    icon={<ZapIcon size={18} />}
     onConnect={() => {}}
   />
 </div>

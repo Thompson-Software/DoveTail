@@ -9,13 +9,14 @@ Closes on outside click.
 
 ````jsx live
 import {SpeedDial} from '@dovetail/ui';
+import {FileIcon, FolderIcon, UploadIcon} from '@dovetail/icons';
 
 <div className="flex h-48 items-end justify-center rounded-lg bg-subtle p-4">
   <SpeedDial
     actions={[
-      {id: 'doc', label: 'New document', icon: <span>📄</span>},
-      {id: 'folder', label: 'New folder', icon: <span>📁</span>},
-      {id: 'upload', label: 'Upload', icon: <span>⬆️</span>},
+      {id: 'doc', label: 'New document', icon: <FileIcon size={16} />}
+      {id: 'folder', label: 'New folder', icon: <FolderIcon size={16} />}
+      {id: 'upload', label: 'Upload', icon: <UploadIcon size={16} />}
     ]}
   />
 </div>

@@ -9,9 +9,10 @@ the next action: create, import, or learn more.
 
 ````jsx live
 import {Button, EmptyState} from '@dovetail/ui';
+import {FolderIcon} from '@dovetail/icons';
 
 <EmptyState
-  icon={<span className="text-xl">▦</span>}
+  icon={<FolderIcon size={22} />}
   title="No projects yet"
   description="Projects group your work — create the first one to get going."
   action={<Button size="sm">New project</Button>}

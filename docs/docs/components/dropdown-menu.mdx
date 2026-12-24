@@ -24,10 +24,11 @@ import {Button, DropdownMenu, DropdownMenuItem, DropdownMenuLabel, DropdownMenuS
 
 ````jsx live
 import {DropdownMenu, DropdownMenuItem, IconButton} from '@dovetail/ui';
+import {MoreVerticalIcon, PencilIcon, CopyIcon} from '@dovetail/icons';
 
-<DropdownMenu trigger={<IconButton aria-label="More" tooltip={null}>⋮</IconButton>}>
-  <DropdownMenuItem icon={<span>✏️</span>}>Edit</DropdownMenuItem>
-  <DropdownMenuItem icon={<span>📋</span>}>Copy link</DropdownMenuItem>
+<DropdownMenu trigger={<IconButton aria-label="More" tooltip={null}><MoreVerticalIcon size={16} /></IconButton>}>
+  <DropdownMenuItem icon={<PencilIcon size={16} />}>Edit</DropdownMenuItem>
+  <DropdownMenuItem icon={<CopyIcon size={16} />}>Copy link</DropdownMenuItem>
   <DropdownMenuItem disabled>Move (soon)</DropdownMenuItem>
 </DropdownMenu>
 ````

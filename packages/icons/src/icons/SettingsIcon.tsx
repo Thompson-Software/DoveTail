@@ -1,0 +1,28 @@
+import type {SVGProps} from 'react';
+
+export interface SettingsIconProps extends SVGProps<SVGSVGElement> {
+  /** Width and height in px — icons are square. */
+  size?: number;
+  strokeWidth?: number;
+}
+
+/** Settings icon — 24×24 grid, stroke-based, inherits currentColor. */
+export function SettingsIcon({size = 20, strokeWidth = 1.75, className, ...rest}: SettingsIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...rest}>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M10.37 5.19 L10.85 2.87 L13.15 2.87 L13.63 5.19 L15.66 6.03 L17.64 4.73 L19.27 6.36 L17.97 8.34 L18.81 10.37 L21.13 10.85 L21.13 13.15 L18.81 13.63 L17.97 15.66 L19.27 17.64 L17.64 19.27 L15.66 17.97 L13.63 18.81 L13.15 21.13 L10.85 21.13 L10.37 18.81 L8.34 17.97 L6.36 19.27 L4.73 17.64 L6.03 15.66 L5.19 13.63 L2.87 13.15 L2.87 10.85 L5.19 10.37 L6.03 8.34 L4.73 6.36 L6.36 4.73 L8.34 6.03 Z" />
+    </svg>
+  );
+}

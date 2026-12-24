@@ -9,19 +9,20 @@ indentation per depth, aria tree semantics.
 
 ````jsx live
 import {TreeView} from '@dovetail/ui';
+import {FolderIcon, FileIcon} from '@dovetail/icons';
 
 <TreeView
   aria-label="Files"
   defaultExpanded={['src']}
   nodes={[
-    {id: 'src', label: 'src', icon: <span>📁</span>, children: [
-      {id: 'components', label: 'components', icon: <span>📁</span>, children: [
-        {id: 'button', label: 'button.tsx', icon: <span>📄</span>},
-        {id: 'input', label: 'input.tsx', icon: <span>📄</span>},
+    {id: 'src', label: 'src', icon: <FolderIcon size={15} />, children: [
+      {id: 'components', label: 'components', icon: <FolderIcon size={15} />, children: [
+        {id: 'button', label: 'button.tsx', icon: <FileIcon size={15} />},
+        {id: 'input', label: 'input.tsx', icon: <FileIcon size={15} />},
       ]},
-      {id: 'index', label: 'index.ts', icon: <span>📄</span>},
+      {id: 'index', label: 'index.ts', icon: <FileIcon size={15} />},
     ]},
-    {id: 'pkg', label: 'package.json', icon: <span>📄</span>},
+    {id: 'pkg', label: 'package.json', icon: <FileIcon size={15} />},
   ]}
 />
 ````

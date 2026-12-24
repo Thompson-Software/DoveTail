@@ -26,6 +26,7 @@ function dovetailTailwind(): Plugin {
             '@dovetail/ui': path.resolve(__dirname, '../packages/ui/src'),
             '@dovetail/blocks': path.resolve(__dirname, '../packages/blocks/src'),
             '@dovetail/templates': path.resolve(__dirname, '../packages/templates/src'),
+            '@dovetail/icons': path.resolve(__dirname, '../packages/icons/src'),
           },
         },
       };

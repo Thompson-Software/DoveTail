@@ -1,0 +1,72 @@
+---
+title: Icons
+description: Stroke-based SVG icons on a 24×24 grid — owned source, no dependency.
+---
+
+import * as icons from '@dovetail/icons';
+
+export function IconGallery() {
+  const names = Object.keys(icons).filter((n) => n.endsWith('Icon')).sort();
+  return (
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+      {names.map((name) => {
+        const Icon = icons[name];
+        return (
+          <div
+            key={name}
+            className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-2 py-4">
+            <Icon size={22} className="text-fg" />
+            <span className="text-center text-xs text-fg-muted">{name.replace(/Icon$/, '')}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+Dovetail ships its own icon set — original stroke-based SVGs drawn on a 24×24 grid with a
+1.75px default stroke, round caps, and `currentColor` inheritance. No dependency, no emoji
+placeholders: import what you need, or copy the component source into your project — it's
+yours.
+
+```jsx
+import {MailIcon, SettingsIcon} from '@dovetail/icons';
+
+<MailIcon size={20} />
+<SettingsIcon size={16} className="text-fg-muted" />
+```
+
+## Usage with components
+
+Anywhere a component takes `icon`, pass an icon component — never an emoji or text glyph:
+
+````jsx live
+import {DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Button} from '@dovetail/ui';
+import {PencilIcon, CopyIcon, TrashIcon} from '@dovetail/icons';
+
+<DropdownMenu>
+  <DropdownMenuTrigger>
+    <Button variant="secondary">Actions</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem icon={<PencilIcon size={16} />}>Edit</DropdownMenuItem>
+    <DropdownMenuItem icon={<CopyIcon size={16} />}>Duplicate</DropdownMenuItem>
+    <DropdownMenuItem icon={<TrashIcon size={16} />}>Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number` | `20` | Width and height in px — icons are square |
+| `strokeWidth` | `number` | `1.75` | Stroke weight — scale down slightly at small sizes, up at large |
+| `className` | `string` | — | Color via `text-*` utilities; icons inherit `currentColor` |
+
+Icons render `aria-hidden` by default. If an icon alone is the control (an icon button), the
+accessibility story belongs to the control's `aria-label`, not the svg.
+
+## The set
+
+<IconGallery />

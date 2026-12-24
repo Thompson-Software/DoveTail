@@ -9,15 +9,16 @@ labels, and count badges.
 
 ````jsx live
 import {BottomTabBar} from '@dovetail/ui';
+import {HomeIcon, InboxIcon, UserIcon} from '@dovetail/icons';
 
 <div className="relative h-40 overflow-hidden rounded-lg border border-border bg-subtle">
   <span className="p-4 text-sm text-fg-muted">The bar pins to the bottom (fixed in real apps).</span>
   <BottomTabBar
     className="absolute"
     items={[
-      {id: 'home', label: 'Home', icon: <span>⌂</span>},
-      {id: 'inbox', label: 'Inbox', icon: <span>✉</span>, badge: 3},
-      {id: 'you', label: 'You', icon: <span>◉</span>},
+      {id: 'home', label: 'Home', icon: <HomeIcon size={18} />}
+      {id: 'inbox', label: 'Inbox', icon: <InboxIcon size={18} />, badge: 3},
+      {id: 'you', label: 'You', icon: <UserIcon size={18} />}
     ]}
   />
 </div>

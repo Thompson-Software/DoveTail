@@ -9,11 +9,12 @@ a reaction bar.
 
 ````jsx live
 import {ReactionButton} from '@dovetail/ui';
+import {ThumbsUpIcon, StarIcon, HeartIcon} from '@dovetail/icons';
 
 <div className="flex items-center gap-2">
-  <ReactionButton count={4}>👍</ReactionButton>
-  <ReactionButton count={2}>🎉</ReactionButton>
-  <ReactionButton count={1}>❤️</ReactionButton>
+  <ReactionButton count={4}><ThumbsUpIcon size={14} /></ReactionButton>
+  <ReactionButton count={2}><StarIcon size={14} /></ReactionButton>
+  <ReactionButton count={1}><HeartIcon size={14} /></ReactionButton>
 </div>
 ````
 

@@ -9,20 +9,21 @@ item gets the accent soft treatment.
 
 ````jsx live
 import {SidebarNav} from '@dovetail/ui';
+import {HomeIcon, MailIcon, FolderIcon, SettingsIcon} from '@dovetail/icons';
 
 <div className="rounded-lg border border-border bg-surface p-2">
   <SidebarNav
     sections={[
       {id: 'main', items: [
-        {id: 'home', label: 'Home', icon: <span>⌂</span>},
-        {id: 'inbox', label: 'Inbox', icon: <span>✉</span>, badge: 4},
-        {id: 'projects', label: 'Projects', icon: <span>▦</span>, children: [
+        {id: 'home', label: 'Home', icon: <HomeIcon size={16} />}
+        {id: 'inbox', label: 'Inbox', icon: <MailIcon size={16} />, badge: 4},
+        {id: 'projects', label: 'Projects', icon: <FolderIcon size={16} />, children: [
           {id: 'phoenix', label: 'Phoenix'},
           {id: 'dovetail', label: 'Dovetail'},
         ]},
       ]},
       {id: 'sys', label: 'System', items: [
-        {id: 'settings', label: 'Settings', icon: <span>⚙</span>},
+        {id: 'settings', label: 'Settings', icon: <SettingsIcon size={16} />}
       ]},
     ]}
   />
