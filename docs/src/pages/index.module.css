@@ -1,89 +1,339 @@
-.heroBanner {
+/* Homepage — UIStacks-style marketing surface built on --dt-* tokens. */
+
+.hero {
   padding: var(--dt-space-20) 0 var(--dt-space-16);
 }
 
-.heroLogo {
-  width: 88px;
-  height: 88px;
-  margin-bottom: var(--dt-space-6);
-}
-
-.heroLede {
-  font-size: var(--dt-text-lg);
+.heroInner {
   max-width: 46rem;
-  margin: 0 auto var(--dt-space-8);
-  /* sits on the hero--primary (accent) banner — inverse-fg is the
-     on-accent text token, not the page-text fg-muted */
-  color: var(--dt-inverse-fg);
+  margin: 0 auto;
+  text-align: center;
 }
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--dt-space-4);
+.heroTitle {
+  /* display size sits above the --dt-text-* scale — clamp keeps it fluid */
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 3.5rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dt-fg);
+  margin: var(--dt-space-5) 0 var(--dt-space-4);
 }
 
-.workflow {
-  padding: var(--dt-space-20) 0;
-}
-
-.stepGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--dt-space-5);
-  margin-top: var(--dt-space-12);
-}
-
-.step {
-  display: flex;
-  flex-direction: column;
-  gap: var(--dt-space-2);
-  padding: var(--dt-space-6);
-  border: 1px solid var(--dt-border);
-  border-radius: var(--dt-radius-xl);
-  text-align: left;
-}
-
-.stepNum {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--dt-space-8);
-  height: var(--dt-space-8);
-  border-radius: var(--dt-radius-full);
-  background: var(--dt-accent);
-  color: var(--dt-accent-fg);
-  font-weight: 600;
-  font-size: var(--dt-text-sm);
-  margin-bottom: var(--dt-space-1);
-}
-
-.step strong {
+.heroSub {
   font-size: var(--dt-text-lg);
+  line-height: 1.6;
+  color: var(--dt-fg-muted);
+  max-width: 40rem;
+  margin: 0 auto var(--dt-space-8);
 }
 
-.step span:last-child {
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dt-space-3);
+}
+
+.terminal {
+  margin: var(--dt-space-10) auto 0;
+  max-width: 34rem;
+  border-radius: var(--dt-radius-lg);
+  border: 1px solid var(--dt-border);
+  background: var(--dt-fg);
+  color: var(--dt-bg);
+  overflow: hidden;
+  text-align: left;
+  box-shadow: var(--dt-shadow-lg);
+}
+
+.terminalBar {
+  display: flex;
+  align-items: center;
+  gap: var(--dt-space-2);
+  padding: var(--dt-space-3) var(--dt-space-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--dt-bg) 12%, transparent);
+}
+
+.terminalDot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--dt-radius-full);
+  background: color-mix(in srgb, var(--dt-bg) 25%, transparent);
+}
+
+.terminalTitle {
+  margin-left: var(--dt-space-2);
+  font-size: var(--dt-text-xs);
+  color: color-mix(in srgb, var(--dt-bg) 60%, transparent);
+}
+
+.terminalBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dt-space-4);
+  padding: var(--dt-space-4) var(--dt-space-5);
+}
+
+.terminalCmd {
+  /* <code> picks up Infima's code color + subtle background — strip both so
+     the terminal's own ink/surface shows through */
+  background: transparent;
+  padding: 0;
+  color: var(--dt-bg);
+  font-family: var(--dt-font-mono);
   font-size: var(--dt-text-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.terminalCmdPrompt {
+  color: color-mix(in srgb, var(--dt-bg) 55%, transparent);
+  user-select: none;
+}
+
+.terminalSub {
+  padding: 0 var(--dt-space-5) var(--dt-space-4);
+  font-size: var(--dt-text-sm);
+  color: color-mix(in srgb, var(--dt-bg) 65%, transparent);
+}
+
+.copyBtn {
+  flex-shrink: 0;
+  border-radius: var(--dt-radius-md);
+  border: 1px solid color-mix(in srgb, var(--dt-bg) 25%, transparent);
+  padding: 0.375rem var(--dt-space-3);
+  font-size: var(--dt-text-xs);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--dt-bg) 75%, transparent);
+  transition: background-color var(--dt-dur-1) var(--dt-ease-standard),
+    color var(--dt-dur-1) var(--dt-ease-standard);
+}
+
+.copyBtn:hover {
+  background: color-mix(in srgb, var(--dt-bg) 12%, transparent);
+  color: var(--dt-bg);
+}
+
+.compatRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dt-space-2);
+  margin-top: var(--dt-space-8);
+}
+
+.compatLabel {
+  font-size: var(--dt-text-sm);
+  color: var(--dt-fg-subtle);
+  margin-right: var(--dt-space-1);
+}
+
+/* Section scaffolding shared by the marketing sections */
+.section {
+  padding: var(--dt-space-16) 0;
+}
+
+.sectionHead {
+  max-width: 44rem;
+  margin: 0 auto var(--dt-space-10);
+  text-align: center;
+}
+
+.sectionEyebrow {
+  display: inline-block;
+  font-size: var(--dt-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dt-accent-text);
+  margin-bottom: var(--dt-space-3);
+}
+
+.sectionTitle {
+  font-size: var(--dt-text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dt-fg);
+  margin-bottom: var(--dt-space-3);
+}
+
+@media screen and (min-width: 640px) {
+  .sectionTitle {
+    font-size: var(--dt-text-4xl);
+  }
+}
+
+.sectionSub {
+  font-size: var(--dt-text-lg);
+  color: var(--dt-fg-muted);
+  line-height: 1.6;
+}
+
+/* Browser-chrome frame around live block slices */
+.frame {
+  overflow: hidden;
+  border-radius: var(--dt-radius-xl);
+  border: 1px solid var(--dt-border);
+  background: var(--dt-bg);
+  box-shadow: var(--dt-shadow-md);
+}
+
+.frameBar {
+  display: flex;
+  align-items: center;
+  gap: var(--dt-space-2);
+  padding: var(--dt-space-2.5) var(--dt-space-4);
+  border-bottom: 1px solid var(--dt-border-soft);
+  background: var(--dt-subtle);
+}
+
+.frameUrl {
+  margin-left: var(--dt-space-3);
+  font-family: var(--dt-font-mono);
+  font-size: var(--dt-text-xs);
+  color: var(--dt-fg-subtle);
+}
+
+/* Code panel ("four ways in" + final CTA) */
+.codePanel {
+  border-radius: var(--dt-radius-xl);
+  border: 1px solid var(--dt-border);
+  background: var(--dt-subtle);
+  overflow: hidden;
+}
+
+.codePanelBar {
+  display: flex;
+  align-items: center;
+  padding: var(--dt-space-3) var(--dt-space-4);
+  border-bottom: 1px solid var(--dt-border-soft);
+  font-size: var(--dt-text-xs);
+  font-weight: 600;
   color: var(--dt-fg-muted);
 }
 
-.workflowCta {
-  margin-top: var(--dt-space-8);
+.codePanel pre {
+  margin: 0;
+  padding: var(--dt-space-5);
+  font-family: var(--dt-font-mono);
+  font-size: var(--dt-text-sm);
+  line-height: 1.7;
+  color: var(--dt-fg);
+  overflow-x: auto;
+  white-space: pre;
 }
 
-.collageCta {
-  margin-top: var(--dt-space-8);
+/* Ways-in cards */
+.wayCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-space-3);
+  padding: var(--dt-space-6);
+  border-radius: var(--dt-radius-xl);
+  border: 1px solid var(--dt-border);
+  background: var(--dt-surface);
+  transition: box-shadow var(--dt-dur-2) var(--dt-ease-standard),
+    border-color var(--dt-dur-2) var(--dt-ease-standard);
 }
 
-@media screen and (max-width: 996px) {
-  .stepGrid {
-    grid-template-columns: repeat(2, 1fr);
+.wayCard:hover {
+  border-color: var(--dt-fg-subtle);
+  box-shadow: var(--dt-shadow-sm);
+}
+
+.wayIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dt-space-10);
+  height: var(--dt-space-10);
+  border-radius: var(--dt-radius-lg);
+  background: var(--dt-accent-soft);
+  color: var(--dt-accent-text);
+}
+
+.wayTitle {
+  font-size: var(--dt-text-lg);
+  font-weight: 600;
+  color: var(--dt-fg);
+}
+
+.wayBody {
+  font-size: var(--dt-text-sm);
+  line-height: 1.6;
+  color: var(--dt-fg-muted);
+}
+
+/* Open-source statement band */
+.ossBand {
+  background: var(--dt-subtle);
+  border-block: 1px solid var(--dt-border-soft);
+}
+
+.ossGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--dt-space-4);
+  margin-top: var(--dt-space-10);
+}
+
+.ossItem {
+  padding: var(--dt-space-5);
+  border-radius: var(--dt-radius-lg);
+  border: 1px solid var(--dt-border);
+  background: var(--dt-surface);
+}
+
+.ossItemName {
+  font-size: var(--dt-text-md);
+  font-weight: 600;
+  color: var(--dt-fg);
+}
+
+.ossItemBody {
+  margin-top: var(--dt-space-1);
+  font-size: var(--dt-text-sm);
+  line-height: 1.55;
+  color: var(--dt-fg-muted);
+}
+
+.ossBadge {
+  display: inline-block;
+  margin-top: var(--dt-space-3);
+  font-family: var(--dt-font-mono);
+  font-size: var(--dt-text-xs);
+  padding: 0.125rem var(--dt-space-2);
+  border-radius: var(--dt-radius-full);
+  background: var(--dt-success-soft);
+  color: var(--dt-success-text);
+}
+
+/* Final CTA */
+.finalCta {
+  text-align: center;
+}
+
+.finalCtaTitle {
+  font-size: var(--dt-text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dt-fg);
+  margin-bottom: var(--dt-space-4);
+}
+
+@media screen and (min-width: 640px) {
+  .finalCtaTitle {
+    font-size: var(--dt-text-4xl);
   }
 }
 
-@media screen and (max-width: 640px) {
-  .stepGrid {
-    grid-template-columns: 1fr;
-  }
+.finalCtaSub {
+  font-size: var(--dt-text-lg);
+  color: var(--dt-fg-muted);
+  max-width: 36rem;
+  margin: 0 auto var(--dt-space-8);
 }

@@ -93,6 +93,14 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/docusaurus-social-card.jpg',
+    announcementBar: {
+      id: 'dovetail-launch',
+      content:
+        'Now with blocks, templates &amp; agent skills — MIT licensed, free forever. <a href="/dovetail/docs/intro" style="font-weight:600">Read the docs →</a>',
+      backgroundColor: '#1c1917',
+      textColor: '#fafaf9',
+      isCloseable: true,
+    },
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -109,6 +117,9 @@ const config: Config = {
           position: 'left',
           label: 'Docs',
         },
+        {to: '/docs/components/overview', label: 'Components', position: 'left'},
+        {to: '/docs/blocks/marketing', label: 'Blocks', position: 'left'},
+        {to: '/docs/templates/sign-in', label: 'Templates', position: 'left'},
         {to: '/blog', label: 'Blog', position: 'left'},
         {
           href: 'https://github.com/Thompson-Software/dovetail',
