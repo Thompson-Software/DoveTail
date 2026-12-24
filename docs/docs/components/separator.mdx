@@ -1,0 +1,45 @@
+---
+title: Separator
+---
+
+import {Separator} from '@dovetail/ui';
+
+A horizontal or vertical rule drawn from the `--dt-border` token. Decorative by default —
+screen readers skip it; pass `decorative={false}` when it conveys meaning.
+
+## Usage
+
+````jsx live
+import {Separator} from '@dovetail/ui';
+
+<div className="flex max-w-md flex-col gap-4">
+  <p className="text-md text-fg">Content above the rule.</p>
+  <Separator />
+  <p className="text-md text-fg-muted">Content below the rule.</p>
+</div>
+````
+
+## Vertical
+
+````jsx live
+import {Separator} from '@dovetail/ui';
+
+<div className="flex h-10 items-center gap-4">
+  <span className="text-md text-fg">Left</span>
+  <Separator orientation="vertical" />
+  <span className="text-md text-fg">Middle</span>
+  <Separator orientation="vertical" />
+  <span className="text-md text-fg">Right</span>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Rule direction |
+| `decorative` | `boolean` | `true` | `aria-hidden` when true |
+| `className` | `string` | — | Merged last — overrides win |
+
+Renders an `<hr>`; all hr attributes pass through. Source:
+`packages/ui/src/separator.tsx`.

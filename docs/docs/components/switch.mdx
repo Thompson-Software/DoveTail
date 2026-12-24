@@ -1,0 +1,38 @@
+---
+title: Switch
+---
+
+import {Switch} from '@dovetail/ui';
+
+An on/off toggle — a native checkbox with `role="switch"`, so it submits in forms and
+announces correctly to screen readers with zero JavaScript.
+
+## Usage
+
+```jsx
+<Switch label="Public profile" defaultChecked />
+<Switch label="Dark mode" helper="Follows your system by default." />
+```
+
+## States
+
+````jsx live
+import {Switch} from '@dovetail/ui';
+
+<div className="flex max-w-sm flex-col gap-4">
+  <Switch label="Email notifications" defaultChecked />
+  <Switch label="Two-factor auth" helper="Recommended for admins." />
+  <Switch label="Beta features" disabled />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Toggle label |
+| `helper` | `string` | — | Helper text under the toggle |
+| `className` | `string` | — | Applied to the wrapper, merged last |
+
+All native checkbox attributes pass through to the input (it carries `role="switch"`).
+Source: `packages/ui/src/switch.tsx`.

@@ -1,0 +1,43 @@
+---
+title: Textarea
+---
+
+import {Textarea} from '@dovetail/ui';
+
+Multi-line text input with the same label/helper/error chrome as `Input`. Auto-grows
+vertically; `resize-y` lets users pull it taller when they need to.
+
+## Usage
+
+```jsx
+<Textarea label="Bio" placeholder="Tell us about yourself…" />
+<Textarea label="Notes" helper="Markdown supported." rows={6} />
+<Textarea label="Summary" error="Summary is required." />
+```
+
+## States
+
+````jsx live
+import {Textarea} from '@dovetail/ui';
+
+<div className="flex max-w-md flex-col gap-4">
+  <Textarea label="Default" placeholder="Start typing…" />
+  <Textarea label="With helper" helper="Visible to your team." placeholder="Details…" />
+  <Textarea label="Error" error="This field is required." defaultValue="bad" />
+  <Textarea label="Disabled" disabled defaultValue="Can't edit this" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Visible label, wired via `htmlFor` |
+| `helper` | `string` | — | Helper text under the field |
+| `error` | `string` | — | Error message; sets `aria-invalid` + `role="alert"` |
+| `rows` | `number` | `4` | Initial visible rows |
+| `fullWidth` | `boolean` | `false` | Fills container width |
+| `className` | `string` | — | Applied to the wrapper, merged last |
+
+All native `<textarea>` attributes pass through to the element. Source:
+`packages/ui/src/textarea.tsx`.

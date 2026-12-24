@@ -217,7 +217,9 @@ function auditPage() {
       if (ref && ref.textContent.trim()) return true;
     }
     if (el.getAttribute("title")) return true;
-    if (el.tagName === "INPUT" && el.labels && el.labels.length) return true;
+    // .labels covers every labelable element (input, textarea, select,
+    // button, meter, output, progress) — not just <input>.
+    if (el.labels && el.labels.length) return true;
     if ((el.innerText || el.textContent || "").trim()) return true;
     if (el.tagName === "INPUT" && ["submit", "button", "reset"].includes(el.type) && el.value)
       return true;
@@ -233,7 +235,14 @@ function auditPage() {
     // WCAG 2.5.8 exempts inline links inside sentences
     const inlineLink =
       el.tagName === "A" && getComputedStyle(el).display === "inline";
-    if (!inlineLink && (r.width < 24 || r.height < 24)) {
+    // sr-only controls (checkbox/radio/switch pattern) are 1×1 clipped
+    // inputs — the associated <label> is the real tap target, so they're
+    // exempt only when a label actually provides that target.
+    const clippedTiny = r.width <= 1 && r.height <= 1;
+    const labelTarget =
+      (el.labels && el.labels.length > 0) || !!el.closest("label");
+    const exemptHidden = clippedTiny && labelTarget;
+    if (!inlineLink && !exemptHidden && (r.width < 24 || r.height < 24)) {
       push(findings.smallTargets, {
         detail: desc(el),
         size: `${Math.round(r.width)}×${Math.round(r.height)}px`,

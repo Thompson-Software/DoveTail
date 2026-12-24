@@ -9,7 +9,8 @@
     "strict": true,
     "paths": {
       "@site/*": ["./*"],
-      "@dovetail/ui": ["../packages/ui/src"]
+      "@dovetail/ui": ["../packages/ui/src"],
+      "@dovetail/blocks": ["../packages/blocks/src"]
     }
   },
   "exclude": [".docusaurus", "build"]

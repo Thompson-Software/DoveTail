@@ -1,0 +1,57 @@
+---
+title: Select
+---
+
+import {Select} from '@dovetail/ui';
+
+A styled native `<select>` — keyboard accessible, screen-reader correct, and zero JavaScript.
+Supports the same label/helper/error pattern as `Input`, plus an optional leading icon.
+
+## Usage
+
+```jsx
+<Select label="Plan" defaultValue="team">
+  <option value="starter">Starter</option>
+  <option value="team">Team</option>
+  <option value="scale">Scale</option>
+</Select>
+```
+
+## Sizes & states
+
+````jsx live
+import {Select} from '@dovetail/ui';
+
+<div className="flex max-w-xs flex-col gap-4">
+  <Select size="sm" label="Small" defaultValue="a">
+    <option value="a">Option A</option>
+    <option value="b">Option B</option>
+  </Select>
+  <Select size="md" label="Medium" defaultValue="a">
+    <option value="a">Option A</option>
+    <option value="b">Option B</option>
+  </Select>
+  <Select size="lg" label="Large" defaultValue="a">
+    <option value="a">Option A</option>
+    <option value="b">Option B</option>
+  </Select>
+  <Select label="Disabled" disabled defaultValue="a">
+    <option value="a">Option A</option>
+  </Select>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Visible label, wired via `htmlFor` |
+| `helper` | `string` | — | Helper text under the field |
+| `error` | `string` | — | Error message; sets `aria-invalid` + `role="alert"` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control sizing |
+| `fullWidth` | `boolean` | `false` | Fills container width |
+| `icon` | `ReactNode` | — | Leading icon inside the field |
+| `className` | `string` | — | Applied to the wrapper, merged last |
+
+All native `<select>` attributes pass through except `size` (omitted — it collides with our
+sizing prop). Source: `packages/ui/src/select.tsx`.

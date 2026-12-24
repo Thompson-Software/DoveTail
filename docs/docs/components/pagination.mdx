@@ -1,0 +1,40 @@
+---
+title: Pagination
+---
+
+import {Pagination} from '@dovetail/ui';
+
+Page navigation with ellipsis collapsing — prev/next plus numbered pages, current page
+marked with `aria-current="page"`. Renders links when `getHref` is provided, buttons
+otherwise.
+
+## Usage
+
+```jsx
+<Pagination page={3} totalPages={12} getHref={(p) => `/blog/page/${p}`} />
+```
+
+## Demo
+
+````jsx live
+import {Pagination} from '@dovetail/ui';
+
+<div className="flex flex-col gap-4">
+  <Pagination page={4} totalPages={12} getHref={(p) => `#page-${p}`} />
+  <Pagination page={2} totalPages={5} getHref={(p) => `#page-${p}`} />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `page` | `number` | — | Current page (1-based) |
+| `totalPages` | `number` | — | Total pages; ≤1 renders nothing |
+| `onPageChange` | `(page) => void` | — | Button-mode navigation |
+| `getHref` | `(page) => string` | — | Link-mode hrefs |
+| `siblingCount` | `number` | `1` | Numbered pages beside current |
+| `aria-label` | `string` | `'Pagination'` | Nav landmark label |
+| `className` | `string` | — | Applied to the nav, merged last |
+
+Source: `packages/ui/src/pagination.tsx`.

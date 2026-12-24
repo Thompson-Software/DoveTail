@@ -1,7 +1,12 @@
-import type {ButtonHTMLAttributes, ReactNode, Ref} from 'react';
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactNode,
+  Ref,
+} from 'react';
 import {cn} from './cn';
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonOwnProps {
   /** Visual weight/emphasis. `md`-sized controls are the default. */
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
@@ -11,8 +16,17 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Leading/trailing icon slot. */
   icon?: ReactNode;
   iconPosition?: 'start' | 'end';
-  ref?: Ref<HTMLButtonElement>;
+  /** Render as an anchor instead of a button — for navigational CTAs. */
+  href?: string;
+  ref?: Ref<HTMLButtonElement & HTMLAnchorElement>;
 }
+
+// `type` collides: buttons take 'submit'|'button'|…, anchors take a MIME hint.
+export type ButtonProps = ButtonOwnProps &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> &
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'type'> & {
+    type?: 'button' | 'submit' | 'reset';
+  };
 
 const base = cn(
   'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border font-medium',
@@ -64,29 +78,54 @@ export function Button({
   fullWidth = false,
   icon,
   iconPosition = 'start',
+  href,
   className,
   disabled,
   children,
   ref,
+  type = 'button',
   ...rest
 }: ButtonProps) {
   const iconNode = loading ? <Spinner /> : icon;
-  return (
-    <button
-      ref={ref}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      className={cn(
-        base,
-        variants[variant],
-        sizes[size],
-        fullWidth && 'w-full',
-        className,
-      )}
-      {...rest}>
+  const classes = cn(
+    base,
+    variants[variant],
+    sizes[size],
+    fullWidth && 'w-full',
+    href && disabled && 'pointer-events-none',
+    className,
+  );
+  const content = (
+    <>
       {iconPosition === 'start' && iconNode}
       {children}
       {iconPosition === 'end' && iconNode}
+    </>
+  );
+
+  if (href) {
+    return (
+      <a
+        ref={ref as Ref<HTMLAnchorElement>}
+        href={disabled ? undefined : href}
+        aria-disabled={disabled || undefined}
+        aria-busy={loading || undefined}
+        className={classes}
+        {...rest}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      ref={ref as Ref<HTMLButtonElement>}
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={classes}
+      {...rest}>
+      {content}
     </button>
   );
 }

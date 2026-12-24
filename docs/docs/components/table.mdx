@@ -1,0 +1,81 @@
+---
+title: Table
+---
+
+import {Table, THead, TBody, TR, TH, TD} from '@dovetail/ui';
+
+Composable table primitives — a scrollable bordered frame plus styled `thead`/`tbody`/`tr`/
+`th`/`td` parts. Semantic HTML throughout; style cells via `className`.
+
+## Usage
+
+```jsx
+<Table>
+  <THead>
+    <TR><TH>Name</TH><TH>Status</TH></TR>
+  </THead>
+  <TBody>
+    <TR><TD>Ada</TD><TD>Active</TD></TR>
+  </TBody>
+</Table>
+```
+
+## Demo
+
+````jsx live
+import {Table, THead, TBody, TR, TH, TD, Badge, Avatar} from '@dovetail/ui';
+
+<Table>
+  <THead>
+    <TR>
+      <TH>Member</TH>
+      <TH>Role</TH>
+      <TH>Status</TH>
+    </TR>
+  </THead>
+  <TBody>
+    <TR>
+      <TD>
+        <span className="flex items-center gap-2">
+          <Avatar size="sm" name="Ada Lovelace" /> Ada Lovelace
+        </span>
+      </TD>
+      <TD>Owner</TD>
+      <TD><Badge tone="success">Active</Badge></TD>
+    </TR>
+    <TR>
+      <TD>
+        <span className="flex items-center gap-2">
+          <Avatar size="sm" name="Grace Hopper" /> Grace Hopper
+        </span>
+      </TD>
+      <TD>Admin</TD>
+      <TD><Badge tone="success">Active</Badge></TD>
+    </TR>
+    <TR>
+      <TD>
+        <span className="flex items-center gap-2">
+          <Avatar size="sm" name="Alan Turing" /> Alan Turing
+        </span>
+      </TD>
+      <TD>Member</TD>
+      <TD><Badge tone="warning">Invited</Badge></TD>
+    </TR>
+  </TBody>
+</Table>
+````
+
+## Props
+
+Each part accepts its native element's attributes plus `className` (merged last):
+
+| Part | Element | Notes |
+| --- | --- | --- |
+| `Table` | `div` wrapper + `table` | Scrollable frame; `className` on the frame |
+| `THead` | `thead` | `bg-subtle` header band |
+| `TBody` | `tbody` | Row dividers built in |
+| `TR` | `tr` | `hover:bg-subtle` row hover |
+| `TH` | `th` | `scope="col"`, muted small caps styling |
+| `TD` | `td` | Middle-aligned cell padding |
+
+Source: `packages/ui/src/table.tsx`.

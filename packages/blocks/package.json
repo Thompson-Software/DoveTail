@@ -1,0 +1,22 @@
+{
+  "name": "@dovetail/blocks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dovetail blocks — assembled sections (nav, hero, pricing, footer…) built from @dovetail/ui components. Owned by you.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "@dovetail/ui": "file:../ui"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

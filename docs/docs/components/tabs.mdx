@@ -1,0 +1,64 @@
+---
+title: Tabs
+---
+
+import {Tabs} from '@dovetail/ui';
+
+Tabbed interface with full ARIA wiring (`tablist`/`tab`/`tabpanel`), roving tabindex,
+and arrow-key navigation. Controlled or uncontrolled.
+
+## Usage
+
+```jsx
+<Tabs
+  items={[
+    {id: 'account', label: 'Account', content: <p>Account settings…</p>},
+    {id: 'security', label: 'Security', content: <p>Security settings…</p>},
+  ]}
+/>
+```
+
+## Demo
+
+````jsx live
+import {Tabs, Card} from '@dovetail/ui';
+
+<Tabs
+  items={[
+    {
+      id: 'preview',
+      label: 'Preview',
+      content: (
+        <Card className="p-4 text-fg-muted">
+          The quick brown fox jumps over the lazy dog.
+        </Card>
+      ),
+    },
+    {
+      id: 'code',
+      label: 'Code',
+      content: (
+        <Card className="p-4 font-mono text-sm text-fg-muted">
+          {'<Button variant="primary">Save</Button>'}
+        </Card>
+      ),
+    },
+    {
+      id: 'docs',
+      label: 'Docs',
+      content: <p className="text-fg-muted">Documentation content goes here.</p>,
+    },
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `TabItem[]` | — | `{id, label, content, disabled?}` |
+| `defaultValue` | `string` | first tab | Uncontrolled initial tab |
+| `value` / `onValueChange` | `string` / `(v) => void` | — | Controlled mode |
+| `className` | `string` | — | Applied to the wrapper |
+
+Source: `packages/ui/src/tabs.tsx`.

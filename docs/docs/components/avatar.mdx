@@ -1,0 +1,41 @@
+---
+title: Avatar
+---
+
+import {Avatar} from '@dovetail/ui';
+
+User avatar — renders the image when `src` loads, otherwise falls back to initials on an
+accent-soft tile. Broken images degrade gracefully to the same fallback.
+
+## Usage
+
+```jsx
+<Avatar name="Ada Lovelace" src="/ada.png" />
+<Avatar name="Grace Hopper" />
+```
+
+## Sizes
+
+````jsx live
+import {Avatar} from '@dovetail/ui';
+
+<div className="flex items-center gap-4">
+  <Avatar size="sm" name="Ada Lovelace" />
+  <Avatar size="md" name="Grace Hopper" />
+  <Avatar size="lg" name="Alan Turing" />
+  <Avatar size="xl" name="Katherine Johnson" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | — | Image URL; falls back to initials on error |
+| `alt` | `string` | `name` | Image alt text |
+| `name` | `string` | — | Seeds the initials fallback + accessible label |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Diameter scale |
+| `className` | `string` | — | Merged last — overrides win |
+
+All `<img>` attributes pass through when an image renders. Source:
+`packages/ui/src/avatar.tsx`.

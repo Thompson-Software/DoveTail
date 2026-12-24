@@ -1,0 +1,37 @@
+---
+title: Progress
+---
+
+import {Progress} from '@dovetail/ui';
+
+Determinate progress bar — `role="progressbar"` with `aria-valuenow/min/max`,
+clamped to 0–100, animated width on the Dovetail motion tokens.
+
+## Usage
+
+```jsx
+<Progress value={64} aria-label="Upload progress" />
+```
+
+## Values
+
+````jsx live
+import {Progress} from '@dovetail/ui';
+
+<div className="flex max-w-md flex-col gap-4">
+  <Progress value={0} aria-label="Empty" />
+  <Progress value={35} aria-label="In progress" />
+  <Progress value={100} aria-label="Complete" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | `0` | 0–100, clamped to range |
+| `aria-label` | `string` | — | Accessible name for the bar |
+| `className` | `string` | — | Applied to the track, merged last |
+
+Renders a `<div>`; all div attributes pass through. Source:
+`packages/ui/src/progress.tsx`.

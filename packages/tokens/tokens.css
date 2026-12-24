@@ -140,7 +140,7 @@
   --dt-track: #d6d3d1;
   --dt-fg: #1c1917;
   --dt-fg-muted: #57534e;
-  --dt-fg-subtle: #78716c;
+  --dt-fg-subtle: #6e6963;
   --dt-border: #e7e5e4;
   --dt-border-soft: #0000000f;
   --dt-edge: #00000014;
@@ -318,4 +318,30 @@
   --dt-shadow-overlay: 0 0 0 1px var(--dt-edge), 0 8px 16px rgb(0 0 0 / 0.35),
     0 24px 48px rgb(0 0 0 / 0.45);
   --dt-shadow-inset: inset 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/* ==========================================================================
+   Base reset — the subset of Tailwind preflight that keeps UA form-control
+   chrome from leaking through. Needed even when consumers skip preflight
+   (e.g. alongside another CSS framework): without it, `color-scheme: dark`
+   gives bare <button>/<input> the UA ButtonFace gray and breaks token
+   contrast. Kept in @layer base so utility classes always win.
+   ========================================================================== */
+
+@layer base {
+  button,
+  input,
+  select,
+  optgroup,
+  textarea,
+  ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
 }

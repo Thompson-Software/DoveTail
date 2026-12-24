@@ -1,0 +1,41 @@
+---
+title: Spinner
+---
+
+import {Spinner} from '@dovetail/ui';
+
+Indeterminate loading indicator — inherits `currentColor` so it matches whatever text color
+surrounds it. Decorative by default; pass `label` for an accessible status.
+
+## Usage
+
+```jsx
+<Spinner />
+<Button loading>Saving…</Button>   {/* Button has a built-in spinner */}
+```
+
+## Sizes & context
+
+````jsx live
+import {Spinner} from '@dovetail/ui';
+
+<div className="flex items-center gap-6">
+  <Spinner size="sm" />
+  <Spinner size="md" />
+  <Spinner size="lg" />
+  <span className="flex items-center gap-2 text-accent-text">
+    <Spinner size="sm" /> Loading accent
+  </span>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Diameter scale |
+| `label` | `string` | — | Accessible label; omit for decorative use |
+| `className` | `string` | — | Merged last — overrides win |
+
+Renders a `<span>`; all span attributes pass through. Source:
+`packages/ui/src/spinner.tsx`.

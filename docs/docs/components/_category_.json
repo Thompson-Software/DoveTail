@@ -2,7 +2,7 @@
   "label": "Components",
   "position": 3,
   "link": {
-    "type": "generated-index",
-    "description": "React components that read only Dovetail tokens — rendered live below, source yours to copy."
+    "type": "doc",
+    "id": "components/overview"
   }
 }

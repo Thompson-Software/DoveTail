@@ -15,15 +15,17 @@ the same grid, so interfaces stay consistent and easy to understand.
   `skills/`.
 - **Docs** — this site, on GitHub Pages. **Ships today** in `docs/`.
 - **React components** — one file per component, TypeScript + Tailwind CSS v4, owned by you.
-  **Ships today** in `packages/ui` (Button, Input, Badge, Card, Alert — more follow).
-- **Blocks & templates** — assembled sections and full screens built from the components.
-  *In development.*
+  **Ships today** in `packages/ui` — 20 components (forms, feedback, navigation, data display).
+- **Blocks** — assembled sections (nav, hero, features, pricing, footer, auth card, stats,
+  empty states) built from the components. **Ships today** in `packages/blocks`.
+- **Templates** — full-page compositions (sign-in, dashboard) with live previews in the docs.
+  **Ships today** under `docs/docs/templates/`.
 - **Icons** — a consistent icon set. *In development.*
 
 ## Status
 
-Tokens, agent skills, the docs site, and the core React components ship today. More components,
-blocks, templates, icons, and the component registry follow. Everything is MIT licensed.
+Tokens, agent skills, the docs site, the React components, blocks, and starter templates ship
+today. More components, icons, and the component registry follow. Everything is MIT licensed.
 
 ## Repository layout
 
@@ -31,7 +33,8 @@ blocks, templates, icons, and the component registry follow. Everything is MIT l
 docs/       Docusaurus documentation site (deployed to GitHub Pages)
 skills/     Agent skills — the "how to build with Dovetail" knowledge
 packages/tokens/   @dovetail/tokens — the --dt-* CSS variables + Tailwind v4 @theme mapping
-packages/ui/       @dovetail/ui — React components (core set ships today)
+packages/ui/       @dovetail/ui — React components (20 ship today)
+packages/blocks/   @dovetail/blocks — assembled sections built from the components
 registry/   shadcn-style component registry — in development
 ```
 

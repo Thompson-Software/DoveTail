@@ -1,0 +1,51 @@
+---
+title: Breadcrumb
+---
+
+import {Breadcrumb} from '@dovetail/ui';
+
+Hierarchical navigation — `nav` + `ol` semantics, chevron separators, and
+`aria-current="page"` on the last item.
+
+## Usage
+
+```jsx
+<Breadcrumb
+  items={[
+    {label: 'Home', href: '/'},
+    {label: 'Docs', href: '/docs'},
+    {label: 'Components'},
+  ]}
+/>
+```
+
+## Demo
+
+````jsx live
+import {Breadcrumb} from '@dovetail/ui';
+
+<div className="flex flex-col gap-6">
+  <Breadcrumb
+    items={[
+      {label: 'Home', href: '#'},
+      {label: 'Projects', href: '#'},
+      {label: 'Website redesign'},
+    ]}
+  />
+  <Breadcrumb
+    items={[
+      {label: 'Settings', href: '#'},
+      {label: 'Team'},
+    ]}
+  />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `Crumb[]` | — | `{label, href?}` — last item renders as current page |
+| `className` | `string` | — | Applied to the nav, merged last |
+
+Source: `packages/ui/src/breadcrumb.tsx`.

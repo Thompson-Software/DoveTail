@@ -1,0 +1,146 @@
+---
+title: Overview
+sidebar_position: 0
+---
+
+import {
+  Accordion, AccordionItem, Alert, Avatar, Badge, Breadcrumb, Button, Card,
+  Checkbox, Input, Pagination, Progress, Radio, Select, Separator, Skeleton,
+  Spinner, Switch, Table, Tabs, TBody, TD, Textarea, TH, THead, TR,
+} from '@dovetail/ui';
+
+Every component is a single TypeScript file that reads only `--dt-*` tokens — copy it
+into your project and own it. Live previews below render the real source.
+
+## Form controls
+
+<div className="grid gap-4 sm:grid-cols-2">
+  <Input label="Email" type="email" placeholder="you@company.com" />
+  <Select label="Plan" defaultValue="team">
+    <option value="starter">Starter</option>
+    <option value="team">Team</option>
+    <option value="scale">Scale</option>
+  </Select>
+  <Textarea label="Message" placeholder="How can we help?" rows={3} />
+  <div className="flex flex-col justify-center gap-3 rounded-md border border-border p-4">
+    <Checkbox label="Email updates" defaultChecked />
+    <Radio name="cat" value="a" label="Category A" />
+    <Switch label="Notifications" />
+  </div>
+</div>
+
+## Feedback & display
+
+<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div className="flex flex-col gap-3">
+    <Badge tone="accent">Accent</Badge>
+    <Badge tone="success">Success</Badge>
+    <Badge tone="warning">Warning</Badge>
+    <Badge tone="danger">Danger</Badge>
+    <Badge tone="info">Info</Badge>
+  </div>
+  <div className="flex items-center gap-3">
+    <Avatar name="Ada Lovelace" />
+    <Avatar name="Grace Hopper" size="lg" />
+    <Spinner />
+  </div>
+  <div className="flex flex-col gap-3">
+    <Progress value={64} aria-label="Progress" />
+    <Skeleton className="h-4 w-3/4" />
+    <Alert tone="success" title="Saved">Your changes are live.</Alert>
+  </div>
+</div>
+
+## Actions & navigation
+
+<div className="flex flex-wrap items-center gap-3">
+  <Button>Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="danger">Danger</Button>
+  <Button loading>Loading</Button>
+</div>
+
+<Breadcrumb
+  className="mt-4"
+  items={[{label: 'Home', href: '#'}, {label: 'Components'}, {label: 'Overview'}]}
+/>
+
+<Pagination className="mt-4" page={2} totalPages={8} getHref={(p) => `#${p}`} />
+
+## Composite
+
+<Tabs
+  className="mt-6"
+  items={[
+    {
+      id: 'table',
+      label: 'Table',
+      content: (
+        <Table>
+          <THead>
+            <TR><TH>Name</TH><TH>Status</TH></TR>
+          </THead>
+          <TBody>
+            <TR><TD>Button</TD><TD><Badge tone="success">Shipped</Badge></TD></TR>
+            <TR><TD>Select</TD><TD><Badge tone="warning">Review</Badge></TD></TR>
+          </TBody>
+        </Table>
+      ),
+    },
+    {
+      id: 'accordion',
+      label: 'Accordion',
+      content: (
+        <Accordion>
+          <AccordionItem title="First item" defaultOpen>
+            Native details/summary — no JavaScript required.
+          </AccordionItem>
+          <AccordionItem title="Second item">Click to expand.</AccordionItem>
+        </Accordion>
+      ),
+    },
+    {
+      id: 'card',
+      label: 'Card',
+      content: (
+        <Card className="p-5">
+          <h3 className="text-md font-semibold text-fg">Card title</h3>
+          <p className="mt-1 text-md text-fg-muted">
+            Surface container with border, radius, and subtle shadow.
+          </p>
+          <Separator className="my-4" />
+          <div className="flex gap-2">
+            <Button size="sm">Action</Button>
+            <Button size="sm" variant="ghost">Dismiss</Button>
+          </div>
+        </Card>
+      ),
+    },
+  ]}
+/>
+
+## All components
+
+| Component | Category | Source |
+| --- | --- | --- |
+| [Button](/docs/components/button) | Actions | `button.tsx` |
+| [Input](/docs/components/input) | Forms | `input.tsx` |
+| [Textarea](/docs/components/textarea) | Forms | `textarea.tsx` |
+| [Select](/docs/components/select) | Forms | `select.tsx` |
+| [Checkbox](/docs/components/checkbox) | Forms | `checkbox.tsx` |
+| [Radio](/docs/components/radio) | Forms | `radio.tsx` |
+| [Switch](/docs/components/switch) | Forms | `switch.tsx` |
+| [Badge](/docs/components/badge) | Display | `badge.tsx` |
+| [Avatar](/docs/components/avatar) | Display | `avatar.tsx` |
+| [Card](/docs/components/card) | Display | `card.tsx` |
+| [Alert](/docs/components/alert) | Feedback | `alert.tsx` |
+| [Separator](/docs/components/separator) | Display | `separator.tsx` |
+| [Skeleton](/docs/components/skeleton) | Feedback | `skeleton.tsx` |
+| [Progress](/docs/components/progress) | Feedback | `progress.tsx` |
+| [Spinner](/docs/components/spinner) | Feedback | `spinner.tsx` |
+| [Accordion](/docs/components/accordion) | Navigation | `accordion.tsx` |
+| [Tabs](/docs/components/tabs) | Navigation | `tabs.tsx` |
+| [Breadcrumb](/docs/components/breadcrumb) | Navigation | `breadcrumb.tsx` |
+| [Pagination](/docs/components/pagination) | Navigation | `pagination.tsx` |
+| [Table](/docs/components/table) | Data | `table.tsx` |

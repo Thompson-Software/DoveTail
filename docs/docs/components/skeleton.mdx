@@ -1,0 +1,46 @@
+---
+title: Skeleton
+---
+
+import {Skeleton} from '@dovetail/ui';
+
+Loading placeholder — a pulsing `bg-muted` block that respects
+`prefers-reduced-motion` (animation stops, block stays). Always `aria-hidden`:
+pair it with a real loading status for screen readers.
+
+## Usage
+
+```jsx
+<Skeleton variant="text" />
+<Skeleton variant="circular" />
+<Skeleton variant="rectangular" className="h-40" />
+```
+
+## Card preview
+
+````jsx live
+import {Skeleton} from '@dovetail/ui';
+
+<div className="flex max-w-sm flex-col gap-3 rounded-lg border border-border p-4">
+  <div className="flex items-center gap-3">
+    <Skeleton variant="circular" />
+    <div className="flex flex-1 flex-col gap-2">
+      <Skeleton className="h-3 w-2/3" />
+      <Skeleton className="h-3 w-1/3" />
+    </div>
+  </div>
+  <Skeleton className="h-3 w-full" />
+  <Skeleton className="h-3 w-5/6" />
+  <Skeleton className="h-3 w-4/6" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'text' \| 'circular' \| 'rectangular'` | `'text'` | Convenience shape |
+| `className` | `string` | — | Size/shape overrides — merged last |
+
+Renders a `<div>`; all div attributes pass through. Source:
+`packages/ui/src/skeleton.tsx`.

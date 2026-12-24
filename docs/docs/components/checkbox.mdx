@@ -1,0 +1,41 @@
+---
+title: Checkbox
+---
+
+import {Checkbox} from '@dovetail/ui';
+
+A styled native checkbox — the real `<input type="checkbox">` stays in the DOM (keyboard,
+forms, and screen readers all work), with the visual box drawn on top via `peer` utilities.
+
+## Usage
+
+```jsx
+<Checkbox label="Email me product updates" defaultChecked />
+<Checkbox label="I agree to the terms" error />
+```
+
+## Options
+
+````jsx live
+import {Checkbox} from '@dovetail/ui';
+
+<div className="flex max-w-sm flex-col gap-3">
+  <Checkbox label="Product updates" helper="Occasional news, never spam." defaultChecked />
+  <Checkbox label="Security alerts" defaultChecked />
+  <Checkbox label="Marketing emails" />
+  <Checkbox label="Disabled option" disabled />
+  <Checkbox label="Invalid selection" error />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Option label |
+| `helper` | `string` | — | Helper text under the option |
+| `error` | `boolean` | `false` | Error styling + `aria-invalid` |
+| `className` | `string` | — | Applied to the wrapper, merged last |
+
+All native checkbox attributes (`checked`, `onChange`, `name`, `value`, `disabled`…) pass
+through to the input. Source: `packages/ui/src/checkbox.tsx`.

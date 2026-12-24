@@ -16,6 +16,7 @@
 
 /* Content scanned for utility classes: the component library + docs sources. */
 @source "../../../packages/ui/src";
+@source "../../../packages/blocks/src";
 @source "../**/*.{ts,tsx}";
 
 /* ==========================================================================
@@ -130,6 +131,13 @@ html[data-theme='dark'] {
 .prism-code {
   border: 1px solid var(--dt-border);
   border-radius: var(--dt-radius-md);
+}
+
+/* Playground code editors are contenteditable <pre>s with an inline
+   `outline: none` — !important is required to restore a visible ring. */
+.prism-code:focus-visible {
+  outline: 2px solid var(--dt-accent) !important;
+  outline-offset: -2px;
 }
 
 /* TOC links are inline anchors ~21px tall — pad to the 24px tap-target floor. */

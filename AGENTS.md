@@ -11,10 +11,14 @@ blocks/templates, icons, agent skills, and a Docusaurus docs site on GitHub Page
   `npx skills add Thompson-Software/dovetail` or copy into `.devin/skills/` etc.
 - `packages/tokens/` — `@dovetail/tokens`: the `--dt-*` CSS variables + Tailwind v4 `@theme`
   mapping. **This is the contract** — components and docs consume it, never hardcode values.
-- `packages/ui/` — React components (Button, Input, Badge, Card, Alert so far): plain TS +
-  Tailwind v4 classes resolving only `--dt-*` tokens. Deps install per-package (`npm --prefix
-  packages/ui install`); docs alias `@dovetail/ui` → `packages/ui/src` via the local plugin in
-  `docs/docusaurus.config.ts`.
+- `packages/ui/` — React components (20: Button, Input, Textarea, Select, Checkbox, Radio,
+  Switch, Badge, Avatar, Card, Alert, Separator, Skeleton, Progress, Spinner, Accordion, Tabs,
+  Breadcrumb, Pagination, Table): plain TS + Tailwind v4 classes resolving only `--dt-*` tokens.
+  Deps install per-package (`npm --prefix packages/ui install`); docs alias `@dovetail/ui` →
+  `packages/ui/src` via the local plugin in `docs/docusaurus.config.ts`.
+- `packages/blocks/` — `@dovetail/blocks`: assembled sections (SiteNav, Hero, Features,
+  Pricing, Footer, StatsRow, EmptyState, PageHeader, AuthCard) importing `@dovetail/ui`.
+  Same conventions; aliased the same way in docs.
 - `registry/` — shadcn-style registry. **Not built yet.**
 
 ## Commands
@@ -45,10 +49,12 @@ Docs deps install with `npm --prefix docs install` (or `cd docs && npm install`)
 - **Theming** is `.dark` class / `[data-theme]` attribute + `--dt-*` overrides only. See
   `skills/dovetail-theming/SKILL.md`.
 - **Live playgrounds.** ````jsx live fences render via `@docusaurus/theme-live-codeblock` +
-  react-live. Two overrides in `docs/src/theme/` make `@dovetail/ui` imports work: `ReactLiveScope`
-  injects all UI exports (plus a `require` shim) into eval scope, and `Playground` strips `import`
-  lines before evaluation (they stay visible in the editor for copying — react-live cannot eval
-  import declarations inline). If a live demo needs a new module, extend `ReactLiveScope`.
+  react-live. Two overrides in `docs/src/theme/` make `@dovetail/ui`/`@dovetail/blocks`
+  imports work: `ReactLiveScope` injects all exports (plus a `require` shim) into eval scope,
+  and `Playground` strips `import` lines before evaluation (they stay visible in the editor
+  for copying — react-live cannot eval import declarations inline). Playground code must be
+  a **single JSX expression** — no `const`/`function` statements (inline arrays/objects are
+  fine). If a demo needs a new module, extend `ReactLiveScope`.
 
 ## Verifying UI work
 

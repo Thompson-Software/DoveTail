@@ -1,0 +1,57 @@
+---
+title: Accordion
+---
+
+import {Accordion, AccordionItem} from '@dovetail/ui';
+
+Collapsible sections built on native `<details>/<summary>` — zero JavaScript, fully
+keyboard accessible, and the open/close animation respects reduced motion.
+
+## Usage
+
+```jsx
+<Accordion>
+  <AccordionItem title="What is Dovetail?">A design system…</AccordionItem>
+  <AccordionItem title="Is it free?" defaultOpen>Yes — MIT licensed.</AccordionItem>
+</Accordion>
+```
+
+## Items
+
+````jsx live
+import {Accordion, AccordionItem, Badge} from '@dovetail/ui';
+
+<Accordion>
+  <AccordionItem title="Tokens" description="The --dt-* contract everything resolves to.">
+    Color, spacing, type, radius, elevation, and motion as CSS variables — the single
+    source of truth components and consumers share.
+  </AccordionItem>
+  <AccordionItem
+    title="Components"
+    description="Owned source files, not a dependency."
+    trailing={<Badge tone="accent">New</Badge>}>
+    Copy Button, Input, Card — plain TypeScript + Tailwind v4 reading only tokens.
+    Edit them like your own code, because they are.
+  </AccordionItem>
+  <AccordionItem title="Agent skills" defaultOpen>
+    Markdown skills teach coding agents the Dovetail workflow — sketch, find, install,
+    read, wire, check — so generated UI looks like it belongs.
+  </AccordionItem>
+</Accordion>
+````
+
+## Props
+
+`Accordion` accepts all `<div>` attributes. `AccordionItem`:
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Header content |
+| `description` | `ReactNode` | — | Supporting line under the title |
+| `defaultOpen` | `boolean` | `false` | Initially expanded |
+| `trailing` | `ReactNode` | — | Slot before the chevron (badge, icon…) |
+| `className` | `string` | — | Merged last — overrides win |
+
+`AccordionItem` renders `<details>`; all details attributes pass through except `title`
+(omitted — the native tooltip attribute is a string). Source:
+`packages/ui/src/accordion.tsx`.

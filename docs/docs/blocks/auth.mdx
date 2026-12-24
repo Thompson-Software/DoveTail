@@ -1,0 +1,75 @@
+---
+title: Auth card
+---
+
+import {AuthCard} from '@dovetail/blocks';
+import {Button, Checkbox, Input} from '@dovetail/ui';
+
+A centered sign-in/sign-up card — brand, title, form slot, and footer link. Compose the
+form with `Input`, `Checkbox`, and `Button`; the block owns the layout and chrome.
+
+## Sign in
+
+````jsx live
+import {AuthCard} from '@dovetail/blocks';
+import {Button, Checkbox, Input} from '@dovetail/ui';
+
+<AuthCard
+  brand="Dovetail"
+  title="Welcome back"
+  subtitle="Sign in to your workspace"
+  footer={
+    <>
+      New here? <a href="#" className="font-medium text-accent-text hover:underline">Create an account</a>
+    </>
+  }
+>
+  <div className="flex flex-col gap-4">
+    <Input label="Email" type="email" placeholder="you@company.com" />
+    <Input label="Password" type="password" placeholder="••••••••" />
+    <div className="flex items-center justify-between">
+      <Checkbox label="Remember me" />
+      <a href="#" className="py-1 text-sm font-medium text-accent-text hover:underline">Forgot password?</a>
+    </div>
+    <Button fullWidth>Sign in</Button>
+  </div>
+</AuthCard>
+````
+
+## Sign up
+
+````jsx live
+import {AuthCard} from '@dovetail/blocks';
+import {Button, Input} from '@dovetail/ui';
+
+<AuthCard
+  brand="Dovetail"
+  title="Create your account"
+  subtitle="Start building consistent interfaces"
+  footer={
+    <>
+      Already have an account? <a href="#" className="font-medium text-accent-text hover:underline">Sign in</a>
+    </>
+  }
+>
+  <div className="flex flex-col gap-4">
+    <Input label="Full name" placeholder="Ada Lovelace" />
+    <Input label="Work email" type="email" placeholder="you@company.com" />
+    <Input label="Password" type="password" placeholder="At least 8 characters" />
+    <Button fullWidth>Create account</Button>
+  </div>
+</AuthCard>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `brand` | `ReactNode` | — | Brand mark/wordmark at card top |
+| `title` | `ReactNode` | — | Card heading |
+| `subtitle` | `ReactNode` | — | Supporting line under the title |
+| `children` | `ReactNode` | — | The form content |
+| `footer` | `ReactNode` | — | Footer line below a separator |
+| `className` | `string` | — | Applied to the centered wrapper |
+
+Source: `packages/blocks/src/auth-card.tsx`.
