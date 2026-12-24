@@ -2,14 +2,17 @@ import {useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import {
   AuthCard,
+  CtaBanner,
   EmptyState,
   Features,
   Footer,
   Hero,
+  LogoCloud,
   PageHeader,
   Pricing,
   SiteNav,
   StatsRow,
+  Testimonials,
 } from '@dovetail/blocks';
 import {
   Avatar,
@@ -79,14 +82,40 @@ const TABS: BlockTab[] = [
               </>
             }
           />
+          <LogoCloud
+            title="Powering product teams at"
+            logos={[
+              {label: 'Vercelia'},
+              {label: 'Northwind'},
+              {label: 'Acme Corp'},
+              {label: 'Globex'},
+              {label: 'Initech'},
+            ]}
+          />
           <Features
             title="Everything you need"
             subtitle="Composed from the same tokens and components."
             items={[
-              {title: 'Tokens first', description: 'One --dt-* contract drives color, space, type and motion.'},
-              {title: 'Owned files', description: 'Copy any block into your repo and edit it freely.'},
-              {title: 'Agent-ready', description: 'Skills teach your agent the same workflow you use.'},
+              {title: 'Tokens first', description: 'One --dt-* contract drives color, space, type and motion.', tone: 'accent'},
+              {title: 'Owned files', description: 'Copy any block into your repo and edit it freely.', tone: 'info'},
+              {title: 'Agent-ready', description: 'Skills teach your agent the same workflow you use.', tone: 'success'},
             ]}
+          />
+          <Testimonials
+            title="Teams ship faster with it"
+            items={[
+              {
+                quote: 'Our marketing site and app finally look like the same product.',
+                name: 'Jonas Weber',
+                role: 'Founder, Acme Corp',
+              },
+              {
+                quote: 'The check step catches what code review used to.',
+                name: 'Priya Nair',
+                role: 'Staff Engineer, Globex',
+              },
+            ]}
+            columns={2}
           />
           <Pricing
             title="Simple pricing"
@@ -117,6 +146,16 @@ const TABS: BlockTab[] = [
                 cta: {label: 'Contact us', href: '#'},
               },
             ]}
+          />
+          <CtaBanner
+            title="Ready to build interfaces that fit together?"
+            subtitle="Copy the components, install the skills, ship consistent UI."
+            actions={
+              <>
+                <Button size="lg">Start building</Button>
+                <Button size="lg" variant="secondary">Read the docs</Button>
+              </>
+            }
           />
           <Footer
             brand="Acme"
