@@ -1,39 +1,96 @@
-import {themes} from 'prism-react-renderer';
 import type {PrismTheme} from 'prism-react-renderer';
 
 /**
- * Docs-site syntax themes.
+ * Docs-site syntax themes — custom warm palette.
  *
- * The stock `github`/`dracula` themes fail WCAG AA on several token colors
- * (comments, strings, keywords sit at 2.5–4.3:1). The remaps below keep each
- * hue family but drop lightness until every token holds ≥ 4.5:1 on the code
- * background — which is `var(--dt-subtle)` in both modes, so code blocks
- * follow the Dovetail surface tokens instead of the theme's cool grays.
+ * Stock themes (github/dracula) are blue/violet-dominant, which reads as the
+ * docs' primary color on every page and clashes with Dovetail's warm stone +
+ * ember brand. These are Gruvbox-inspired earth tones — red keywords, ember
+ * tags, teal attributes, olive strings, plum constants — every token measured
+ * ≥ 4.5:1 against the warm-stone code backgrounds (`var(--dt-subtle)` in both
+ * modes). Keep it that way when editing: light bg #f5f5f4, dark bg #211d1a.
  */
 
-const LIGHT_FIXES: Record<string, string> = {
-  '#999988': '#6e6a5a', // comment — warm gray (4.97:1)
-  '#e3116c': '#a80f57', // string — deep magenta (6.7:1)
-  '#36acaa': '#0d6e6a', // entity/number — deep teal (5.6:1)
-  '#00a4db': '#00689e', // keyword/atrule — deep blue (5.5:1)
-  '#d73a49': '#a61e30', // function/tag — deep red (6.8:1)
+export const prismLight: PrismTheme = {
+  plain: {color: '#3c3836', backgroundColor: 'var(--dt-subtle)'},
+  styles: [
+    {
+      types: ['comment', 'prolog', 'doctype', 'cdata'],
+      style: {color: '#6e6a5a'},
+    },
+    {
+      types: ['punctuation', 'operator'],
+      style: {color: '#57534e'},
+    },
+    {
+      types: ['keyword', 'atrule', 'important', 'deleted'],
+      style: {color: '#9d0006'},
+    },
+    {
+      types: ['tag', 'selector'],
+      style: {color: '#af3a03'},
+    },
+    {
+      types: ['attr-name', 'entity', 'url'],
+      style: {color: '#0f766e'},
+    },
+    {
+      types: ['string', 'char', 'attr-value', 'inserted'],
+      style: {color: '#6f6a0d'},
+    },
+    {
+      types: ['boolean', 'number', 'constant', 'symbol', 'regex'],
+      style: {color: '#8f3f71'},
+    },
+    {
+      types: ['function', 'class-name', 'builtin'],
+      style: {color: '#427b58'},
+    },
+    {
+      types: ['property', 'variable'],
+      style: {color: '#3c3836'},
+    },
+  ],
 };
 
-const DARK_FIXES: Record<string, string> = {
-  'rgb(98, 114, 164)': 'rgb(150, 165, 200)', // comment — lighter slate (6.8:1)
+export const prismDark: PrismTheme = {
+  plain: {color: '#ebdbb2', backgroundColor: 'var(--dt-subtle)'},
+  styles: [
+    {
+      types: ['comment', 'prolog', 'doctype', 'cdata'],
+      style: {color: '#a89f8d'},
+    },
+    {
+      types: ['punctuation', 'operator'],
+      style: {color: '#a89984'},
+    },
+    {
+      types: ['keyword', 'atrule', 'important', 'deleted'],
+      style: {color: '#fb4934'},
+    },
+    {
+      types: ['tag', 'selector'],
+      style: {color: '#fe8019'},
+    },
+    {
+      types: ['attr-name', 'entity', 'url'],
+      style: {color: '#8ec07c'},
+    },
+    {
+      types: ['string', 'char', 'attr-value', 'inserted'],
+      style: {color: '#b8bb26'},
+    },
+    {
+      types: ['boolean', 'number', 'constant', 'symbol', 'regex'],
+      style: {color: '#d3869b'},
+    },
+    {
+      types: ['function', 'class-name', 'builtin'],
+      style: {color: '#fabd2f'},
+    },
+    {
+      types: ['property', 'variable'],
+      style: {color: '#ebdbb2'},
+    },
+  ],
 };
-
-function fixTheme(theme: PrismTheme, fixes: Record<string, string>): PrismTheme {
-  return {
-    ...theme,
-    plain: {...theme.plain, backgroundColor: 'var(--dt-subtle)'},
-    styles: theme.styles.map((style) =>
-      style.style?.color && fixes[style.style.color]
-        ? {...style, style: {...style.style, color: fixes[style.style.color]}}
-        : style,
-    ),
-  };
-}
-
-export const prismLight = fixTheme(themes.github, LIGHT_FIXES);
-export const prismDark = fixTheme(themes.dracula, DARK_FIXES);

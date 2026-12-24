@@ -183,9 +183,9 @@
   --dt-danger: #dc2626;
   --dt-danger-soft: #dc26261a;
   --dt-danger-text: #b91c1c;
-  --dt-info: #2563eb;
-  --dt-info-soft: #2563eb1a;
-  --dt-info-text: #1d4ed8;
+  --dt-info: #0d9488;
+  --dt-info-soft: #0d94881a;
+  --dt-info-text: #115e59;
 
   /* typography */
   /* Inter Variable / Inter first — the preferred face when installed (the
@@ -328,9 +328,9 @@
   --dt-danger: #f87171;
   --dt-danger-soft: #f871711f;
   --dt-danger-text: #fca5a5;
-  --dt-info: #60a5fa;
-  --dt-info-soft: #60a5fa24;
-  --dt-info-text: #93c5fd;
+  --dt-info: #2dd4bf;
+  --dt-info-soft: #2dd4bf24;
+  --dt-info-text: #5eead4;
 
   /* elevation — deeper, softer; edges do more of the work */
   --dt-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);

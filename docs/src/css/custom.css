@@ -56,8 +56,16 @@ html[data-theme='dark'] {
 
   /* text colors that Infima pulls from the neutral ramp */
   --ifm-menu-color: var(--dt-fg-muted);
-  --ifm-footer-link-color: var(--dt-fg-muted);
   --ifm-blockquote-color: var(--dt-fg-muted);
+
+  /* footer — inverse-surface band, self-resolves per mode like the CtaBanner
+     block: dark warm stone in light mode, light stone in dark mode. Muted link
+     tones derive from the inverse fg so both directions keep AA contrast. */
+  --ifm-footer-background: var(--dt-inverse);
+  --ifm-footer-color: color-mix(in srgb, var(--dt-inverse-fg) 72%, transparent);
+  --ifm-footer-link-color: color-mix(in srgb, var(--dt-inverse-fg) 72%, transparent);
+  --ifm-footer-link-hover-color: var(--dt-inverse-fg);
+  --ifm-footer-title-color: var(--dt-inverse-fg);
 
   /* sidebar links: 0.375rem padding lands at ~24px tall — the spacing token
      clears the tap-target floor and stays on the 4px scale */
@@ -179,4 +187,15 @@ html[data-theme='dark'] {
     transform: none;
     transition: none;
   }
+}
+
+/* Infima re-declares footer vars inside .footer--dark, which beats :root
+   aliases — override at the class level. */
+.footer--dark {
+  --ifm-footer-background-color: var(--dt-inverse);
+  --ifm-hero-background-color: var(--dt-inverse);
+  --ifm-footer-color: color-mix(in srgb, var(--dt-inverse-fg) 72%, transparent);
+  --ifm-footer-link-color: color-mix(in srgb, var(--dt-inverse-fg) 72%, transparent);
+  --ifm-footer-link-hover-color: var(--dt-inverse-fg);
+  --ifm-footer-title-color: var(--dt-inverse-fg);
 }
