@@ -218,3 +218,11 @@ html[data-theme='dark'] {
   --ifm-footer-title-color: var(--dt-fg);
   border-top: 1px solid var(--dt-border-soft);
 }
+
+/* Infima chrome joins the Dovetail z-scale: the navbar is sticky page chrome,
+   so drawers/dialogs/menus from the component layer must stack above it.
+   (Infima hardcodes z-index 200; the skip-to-content link keeps its topmost
+   spot since it only appears while focused.) */
+.theme-layout-navbar {
+  z-index: var(--dt-z-sticky);
+}

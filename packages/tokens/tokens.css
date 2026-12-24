@@ -107,13 +107,6 @@
   --shadow-overlay: var(--dt-shadow-overlay);
   --shadow-inset: var(--dt-shadow-inset);
 
-  /* z-index */
-  --z-dropdown: var(--dt-z-dropdown);
-  --z-sticky: var(--dt-z-sticky);
-  --z-overlay: var(--dt-z-overlay);
-  --z-modal: var(--dt-z-modal);
-  --z-toast: var(--dt-z-toast);
-  --z-tooltip: var(--dt-z-tooltip);
 
   /* layout — MUST stay literal: var() is not valid inside @media queries,
      so breakpoint utilities can't reference --dt-bp-* at runtime. Values
@@ -281,8 +274,8 @@
   --dt-container-xl: 80rem;
   --dt-container-2xl: 96rem;
   --dt-z-base: 0;
-  --dt-z-dropdown: 10;
-  --dt-z-sticky: 20;
+  --dt-z-sticky: 10;
+  --dt-z-dropdown: 20;
   --dt-z-overlay: 30;
   --dt-z-modal: 40;
   --dt-z-toast: 50;
@@ -403,4 +396,16 @@
     background-color: transparent;
     opacity: 1;
   }
+}
+/* z-index layer utilities. Tailwind v4's z scale is bare numbers only — there
+   is no named z theme namespace — so @theme keys could never generate these.
+   Hand-authored so they work in any consumer, Tailwind or not. */
+@layer utilities {
+  .z-base { z-index: var(--dt-z-base); }
+  .z-dropdown { z-index: var(--dt-z-dropdown); }
+  .z-sticky { z-index: var(--dt-z-sticky); }
+  .z-overlay { z-index: var(--dt-z-overlay); }
+  .z-modal { z-index: var(--dt-z-modal); }
+  .z-toast { z-index: var(--dt-z-toast); }
+  .z-tooltip { z-index: var(--dt-z-tooltip); }
 }

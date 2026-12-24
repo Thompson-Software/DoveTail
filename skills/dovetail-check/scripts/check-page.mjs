@@ -62,6 +62,7 @@ function auditPage() {
     overflow: [],
     tinyText: [],
     lowContrast: [],
+    deadZIndex: [],
     unnamedControls: [],
     smallTargets: [],
     missingAlt: [],
@@ -220,6 +221,22 @@ function auditPage() {
     }
   }
 
+  /* ---- z-layer integrity ---- */
+  // A z-* class that computes to auto means the utility never generated —
+  // Tailwind v4 has no named z-index namespace, so theme keys can silently
+  // produce nothing, leaving overlays underneath sticky page chrome (this
+  // exact bug put drawers under the docs navbar).
+  for (const el of document.querySelectorAll('[class*="z-"]')) {
+    const cls = (el.className || "").toString();
+    if (!/(^|\s)z-(base|dropdown|sticky|overlay|modal|toast|tooltip)(\s|$)/.test(cls)) continue;
+    if (!isVisible(el)) continue;
+    const cs = getComputedStyle(el);
+    if (cs.position === "static") continue;
+    if (cs.zIndex === "auto") {
+      push(findings.deadZIndex, { detail: desc(el), cls: cls.match(/z-\w+/)[0] });
+    }
+  }
+
   /* ---- interactive elements ---- */
   const CONTROL_SEL =
     'a[href],button,input:not([type="hidden"]),select,textarea,' +
@@ -334,6 +351,7 @@ const SEVERITY = {
   smallTargets: "warning",
   tinyText: "warning",
   distortedShapes: "error",
+  deadZIndex: "error",
 };
 
 for (const vpName of VIEWPORTS) {

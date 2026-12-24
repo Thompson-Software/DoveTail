@@ -34,14 +34,20 @@ reading width at `--dt-measure` (65ch) inside the container.
 | Token | Layer | Contents |
 | --- | --- | --- |
 | `--dt-z-base` | 0 | Normal flow |
-| `--dt-z-dropdown` | 10 | Selects, menus, popovers |
-| `--dt-z-sticky` | 20 | Sticky headers, bars |
+| `--dt-z-sticky` | 10 | Sticky headers, bars |
+| `--dt-z-dropdown` | 20 | Selects, menus, popovers |
 | `--dt-z-overlay` | 30 | Scrims, drawers |
 | `--dt-z-modal` | 40 | Dialogs |
 | `--dt-z-toast` | 50 | Toasts, notifications |
 | `--dt-z-tooltip` | 60 | Tooltips (always on top) |
 
-Arbitrary `z-40`/`z-[9999]` values are bugs. If a layer is missing, add a token.
+Floating layers always beat sticky page chrome — a menu opening beside a sticky header must
+paint above it, so `dropdown` sits above `sticky`, not below.
+
+The `z-*` classes are hand-authored utilities in `tokens.css`, not Tailwind-generated: v4 has no
+named z-index theme namespace, so `@theme` keys would silently emit nothing and every overlay
+would layer underneath page chrome. Arbitrary `z-40`/`z-[9999]` values are bugs. If a layer is
+missing, add a token.
 
 ## Grids & rhythm
 
