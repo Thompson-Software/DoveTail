@@ -46,7 +46,7 @@ export function Pagination({
   const items = pageItems(page, totalPages, siblingCount);
 
   const renderPage = (p: number, current: boolean, content: ReactNode) => {
-    const cls = cn(btn, current ? 'bg-accent text-accent-fg' : 'text-fg hover:bg-subtle');
+    const cls = cn(btn, current ? 'bg-accent-strong text-accent-strong-fg' : 'text-fg hover:bg-subtle');
     if (getHref) {
       return (
         <a key={p} href={getHref(p)} aria-current={current ? 'page' : undefined} className={cls}>

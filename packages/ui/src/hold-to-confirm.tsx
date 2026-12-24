@@ -60,7 +60,7 @@ export function HoldToConfirm({children, duration = 1200, onConfirm, variant = '
         'relative inline-flex h-10 cursor-pointer select-none items-center justify-center overflow-hidden rounded-md px-4 text-md font-medium',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
         'disabled:cursor-not-allowed disabled:opacity-60',
-        variant === 'danger' ? 'bg-danger text-inverse-fg' : 'bg-accent text-accent-fg',
+        variant === 'danger' ? 'bg-danger-strong text-danger-strong-fg' : 'bg-accent-strong text-accent-strong-fg',
         className,
       )}>
       <span

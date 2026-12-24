@@ -189,16 +189,33 @@ function auditPage() {
     const fg = parseColor(cs.color);
     if (!fg) continue;
     const bg = effBg(el);
-    const ratio = contrast(fg, bg);
+    // alpha foregrounds composite over the background instead of being
+    // measured as if opaque — a 60%-alpha label is quieter than it looks
+    const effFg = fg.a < 1
+      ? {
+          r: Math.round(fg.r * fg.a + bg.r * (1 - fg.a)),
+          g: Math.round(fg.g * fg.a + bg.g * (1 - fg.a)),
+          b: Math.round(fg.b * fg.a + bg.b * (1 - fg.a)),
+        }
+      : fg;
+    const ratio = contrast(effFg, bg);
     const weight = parseInt(cs.fontWeight, 10) || 400;
     const large = size >= 24 || (size >= 18.66 && weight >= 700);
-    const min = large ? 3.0 : 4.5;
+    // Chromatic fills vibrate. WCAG's luminance-only ratio doesn't capture
+    // color contrast, so text on a saturated mid-tone fill (ember, red,
+    // blue) can pass 4.5 yet read muddy in practice — black-on-ember was
+    // 4.91:1 in the date picker and users still couldn't read it. When the
+    // composited background is chromatic, demand more luminance separation.
+    const chroma = Math.max(bg.r, bg.g, bg.b) - Math.min(bg.r, bg.g, bg.b);
+    const chromatic = chroma > 60;
+    const min = large ? (chromatic ? 4.5 : 3.0) : (chromatic ? 6.0 : 4.5);
     if (ratio < min) {
       push(findings.lowContrast, {
         detail: desc(el),
         ratio: ratio.toFixed(2),
         need: min,
         size: `${size}px`,
+        chromatic: chromatic || undefined,
       });
     }
   }

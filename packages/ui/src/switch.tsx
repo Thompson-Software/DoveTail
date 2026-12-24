@@ -44,10 +44,10 @@ export function Switch({
             'relative h-6 w-11 shrink-0 rounded-full border transition',
             'peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-accent',
             'bg-muted border-border',
-            'group-has-[:checked]:border-transparent group-has-[:checked]:bg-accent',
+            'group-has-[:checked]:border-transparent group-has-[:checked]:bg-accent-strong',
             'after:absolute after:top-1/2 after:left-0.5 after:size-5 after:-translate-y-1/2',
             'after:content-[""] after:rounded-full after:bg-surface after:shadow-xs after:transition',
-            'group-has-[:checked]:after:translate-x-5 group-has-[:checked]:after:bg-accent-fg',
+            'group-has-[:checked]:after:translate-x-5 group-has-[:checked]:after:bg-accent-strong-fg',
           )}
         />
         {label && <span className="text-md text-fg">{label}</span>}

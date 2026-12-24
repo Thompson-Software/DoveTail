@@ -41,7 +41,8 @@ ignored without Tailwind):
 - **Scoped themes:** `.dt-light` / `.dt-dark` / `[data-theme="light"|"dark"]` re-declare the full
   set for their subtree — render a light island inside a dark page or vice versa.
 - **Accent:** override `--dt-accent`, `--dt-accent-soft`, `--dt-accent-text`, and
-  `--dt-accent-fg` together (`-fg` is the foreground on accent fills).
+  `--dt-accent-strong-fg` together — the strong pair is the foreground/background
+for solid accent fills; mid-tone `--dt-accent` carries neither white nor dark text cleanly.
 
 Full reference: [foundations docs](https://thompson-software.github.io/dovetail/docs/foundations/color)
 (color, type, spacing, radius, elevation, motion, layout) and the `dovetail-tokens` agent skill.

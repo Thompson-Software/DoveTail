@@ -69,7 +69,7 @@ export function MonthCalendar({value, onSelect, month, className}: MonthCalendar
                 'flex h-8 w-full cursor-pointer items-center justify-center rounded-md text-sm transition-colors motion-reduce:transition-none',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 selected
-                  ? 'bg-accent font-semibold text-accent-fg'
+                  ? 'bg-accent-strong font-semibold text-accent-strong-fg'
                   : isToday
                     ? 'font-semibold text-accent-text hover:bg-subtle'
                     : 'text-fg hover:bg-subtle',

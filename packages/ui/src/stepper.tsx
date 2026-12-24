@@ -37,7 +37,7 @@ export function Stepper({steps, current, orientation = 'horizontal', onStepClick
             aria-hidden="true"
             className={cn(
               'flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors motion-reduce:transition-none',
-              state === 'done' && 'border-accent bg-accent text-accent-fg',
+              state === 'done' && 'border-accent-strong bg-accent-strong text-accent-strong-fg',
               state === 'active' && 'border-accent bg-surface text-accent-text',
               state === 'pending' && 'border-border bg-surface text-fg-subtle',
             )}>

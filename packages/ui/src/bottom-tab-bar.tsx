@@ -46,7 +46,7 @@ export function BottomTabBar({items, value, defaultValue, onChange, className}: 
             <span className="relative">
               {item.icon}
               {item.badge != null && item.badge > 0 && (
-                <span className="absolute -right-2 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-xs font-semibold text-inverse-fg">
+                <span className="absolute -right-2 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger-strong px-1 text-xs font-semibold text-danger-strong-fg">
                   {item.badge > 99 ? '99+' : item.badge}
                 </span>
               )}

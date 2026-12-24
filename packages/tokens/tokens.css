@@ -47,6 +47,10 @@
   --color-accent-soft: var(--dt-accent-soft);
   --color-accent-text: var(--dt-accent-text);
   --color-accent-fg: var(--dt-accent-fg);
+  --color-accent-strong: var(--dt-accent-strong);
+  --color-accent-strong-fg: var(--dt-accent-strong-fg);
+  --color-danger-strong: var(--dt-danger-strong);
+  --color-danger-strong-fg: var(--dt-danger-strong-fg);
   --color-success: var(--dt-success);
   --color-success-soft: var(--dt-success-soft);
   --color-success-text: var(--dt-success-text);
@@ -169,9 +173,18 @@
   /* -text tokens sit on their ~10% -soft tints — they need the 800-shade
      depth to hold 4.5:1 (the 700s measured 4.15–4.22:1) */
   --dt-accent-text: #9a3412;
-  /* foreground on an --dt-accent fill — dark stone reads better than white
-     on ember (4.9:1 light / 7.7:1 dark) */
+  /* deprecated: stone on mid-ember was only 4.9:1 with chromatic vibration —
+     use --dt-accent-strong + --dt-accent-strong-fg for filled accent surfaces */
   --dt-accent-fg: #1c1917;
+  /* deepened fill for solid accent surfaces carrying text — ember-600 is a
+     mid-tone where neither white (3.6:1) nor stone (4.9:1) reads cleanly;
+     the 800-shade holds white at 7.3:1 and stays recognizably ember */
+  --dt-accent-strong: #9a3412;
+  --dt-accent-strong-fg: #fafaf9;
+  /* same mid-tone trap as ember — red-600 carries white at only 4.6:1;
+     the 800-shade holds 7.3:1 */
+  --dt-danger-strong: #991b1b;
+  --dt-danger-strong-fg: #fafaf9;
 
   /* status */
   --dt-success: #16a34a;
@@ -323,6 +336,10 @@
   --dt-accent-soft: #fb923c1f;
   --dt-accent-text: #fdba74;
   --dt-accent-fg: #1c1917;
+  --dt-accent-strong: #fb923c;
+  --dt-accent-strong-fg: #1c1917;
+  --dt-danger-strong: #f87171;
+  --dt-danger-strong-fg: #1c1917;
 
   /* status */
   --dt-success: #4ade80;

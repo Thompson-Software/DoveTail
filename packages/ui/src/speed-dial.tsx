@@ -51,7 +51,7 @@ export function SpeedDial({actions, icon, direction = 'up', 'aria-label': ariaLa
         aria-expanded={open}
         onClick={() => setOpen(!open)}
         className={cn(
-          'flex size-12 cursor-pointer items-center justify-center rounded-full bg-accent text-accent-fg shadow-md',
+          'flex size-12 cursor-pointer items-center justify-center rounded-full bg-accent-strong text-accent-strong-fg shadow-md',
           'transition hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none',
         )}>
         <span className={cn('transition-transform motion-reduce:transition-none', open && 'rotate-45')}>

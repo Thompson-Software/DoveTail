@@ -74,6 +74,14 @@ component's control. Every list in a component carries `list-none` and explicit 
 A hover that lightens in light mode often needs to lighten *more* in dark mode to read against
 the darker surface — check, don't assume.
 
+### Text on mid-tone chromatic fills
+
+WCAG's luminance ratio doesn't capture chromatic vibration: black on ember-600 measures 4.91:1
+(passing AA) yet reads muddy in practice. Any saturated mid-tone fill — accent, red, blue — has
+this trap: neither white nor dark text reads cleanly on it. The system answer is a deepened fill
+(`bg-accent-strong` / `bg-danger-strong`) with its paired foreground. The checker enforces this:
+chromatic backgrounds (channel spread > 60) require 6.0:1 for normal text and 4.5:1 for large.
+
 ## The bar
 
 A component is visually done when, in both themes at desktop and mobile widths:

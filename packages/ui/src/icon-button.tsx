@@ -14,14 +14,14 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
 
 const variants = {
   primary: cn(
-    'border-transparent bg-accent text-accent-fg',
+    'border-transparent bg-accent-strong text-accent-strong-fg',
     'hover:bg-[color-mix(in_srgb,var(--dt-accent),black_12%)]',
     'active:bg-[color-mix(in_srgb,var(--dt-accent),black_22%)]',
   ),
   secondary: 'border-border bg-surface text-fg hover:bg-subtle active:bg-muted',
   ghost: 'border-transparent bg-transparent text-fg-muted hover:bg-subtle hover:text-fg active:bg-muted',
   danger: cn(
-    'border-transparent bg-danger text-inverse-fg',
+    'border-transparent bg-danger-strong text-danger-strong-fg',
     'hover:bg-[color-mix(in_srgb,var(--dt-danger),black_12%)]',
   ),
 };

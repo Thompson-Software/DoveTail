@@ -68,8 +68,8 @@ export function Checkbox({
           className={cn(
             boxBase,
             'border-border bg-surface text-transparent',
-            'group-has-[:checked]:border-accent group-has-[:checked]:bg-accent',
-            'group-has-[:checked]:text-accent-fg',
+            'group-has-[:checked]:border-accent-strong group-has-[:checked]:bg-accent-strong',
+            'group-has-[:checked]:text-accent-strong-fg',
             error && 'border-danger',
           )}>
           <CheckIcon />

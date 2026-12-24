@@ -27,7 +27,7 @@ export function BellButton({count = 0, onClick, 'aria-label': ariaLabel, classNa
         )}
       </IconButton>
       {count > 0 && (
-        <span className="pointer-events-none absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-xs font-semibold text-inverse-fg">
+        <span className="pointer-events-none absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger-strong px-1 text-xs font-semibold text-danger-strong-fg">
           {count > 99 ? '99+' : count}
         </span>
       )}
