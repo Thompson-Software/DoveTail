@@ -25,7 +25,13 @@ plus the anti-pattern catalog. Do both before calling UI work done.
    The comfortable empty-state demo proves nothing.
 4. **Interact.** Hover, focus, expand, complete. States are where polish lives — a component
    that only looks right at rest is half done.
-5. **Compare against the intent.** If the design says circle, measure a circle. If it says
+5. **After bulk-editing demo fences, crawl for compile errors.** Regex/scripted edits to
+   `jsx live` blocks can silently mangle syntax (a missing comma between object literals,
+   an import of a non-existent export). The page still renders — the RESULT pane just shows
+   `SyntaxError`/`ReferenceError` text. Sweep every affected page in a browser and scrape
+   each playground container for `SyntaxError|ReferenceError|TypeError|is not defined`
+   before calling the edit done.
+6. **Compare against the intent.** If the design says circle, measure a circle. If it says
    quiet, check the borders actually recede. Discrepancies between intent and render are bugs
    even when the render is "close."
 

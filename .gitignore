@@ -8,3 +8,8 @@ build/
 .env
 .env.*
 !.env.example
+
+# agent scratch files
+*.tmp.mjs
+*.tmp.sh
+

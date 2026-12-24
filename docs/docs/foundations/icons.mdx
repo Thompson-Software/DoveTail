@@ -41,18 +41,13 @@ import {MailIcon, SettingsIcon} from '@dovetail/icons';
 Anywhere a component takes `icon`, pass an icon component — never an emoji or text glyph:
 
 ````jsx live
-import {DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Button} from '@dovetail/ui';
+import {DropdownMenu, DropdownMenuItem, Button} from '@dovetail/ui';
 import {PencilIcon, CopyIcon, TrashIcon} from '@dovetail/icons';
 
-<DropdownMenu>
-  <DropdownMenuTrigger>
-    <Button variant="secondary">Actions</Button>
-  </DropdownMenuTrigger>
-  <DropdownMenuContent>
-    <DropdownMenuItem icon={<PencilIcon size={16} />}>Edit</DropdownMenuItem>
-    <DropdownMenuItem icon={<CopyIcon size={16} />}>Duplicate</DropdownMenuItem>
-    <DropdownMenuItem icon={<TrashIcon size={16} />}>Delete</DropdownMenuItem>
-  </DropdownMenuContent>
+<DropdownMenu trigger={<Button variant="secondary">Actions</Button>}>
+  <DropdownMenuItem icon={<PencilIcon size={16} />}>Edit</DropdownMenuItem>
+  <DropdownMenuItem icon={<CopyIcon size={16} />}>Duplicate</DropdownMenuItem>
+  <DropdownMenuItem icon={<TrashIcon size={16} />} destructive>Delete</DropdownMenuItem>
 </DropdownMenu>
 ````
 
