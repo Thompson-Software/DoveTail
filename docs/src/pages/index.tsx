@@ -6,6 +6,7 @@ import {Button} from '@dovetail/ui';
 import ComponentBrowser from '@site/src/components/home/ComponentBrowser';
 import BlockShowcase from '@site/src/components/home/BlockShowcase';
 import {Faq, FinalCta, OpenSource, WaysIn} from '@site/src/components/home/Sections';
+import Reveal from '@site/src/components/Reveal';
 import styles from './index.module.css';
 
 const COMMAND = 'npx skills add Thompson-Software/dovetail';
@@ -33,18 +34,19 @@ function Hero() {
     <header className={styles.hero}>
       <div className="container">
         <div className={styles.heroInner}>
-          <span className="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-text">
+          <span
+            className={`${styles.heroItem} inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-text`}>
             Open source · MIT license
           </span>
-          <h1 className={styles.heroTitle}>
+          <h1 className={`${styles.heroItem} ${styles.heroTitle}`} style={{animationDelay: '70ms'}}>
             The design system for humans and agents
           </h1>
-          <p className={styles.heroSub}>
+          <p className={`${styles.heroItem} ${styles.heroSub}`} style={{animationDelay: '140ms'}}>
             Design tokens, React components, assembled blocks, page templates and
             agent skills — one consistent system your whole team, and your AI,
             can build with.
           </p>
-          <div className={styles.heroCtas}>
+          <div className={`${styles.heroItem} ${styles.heroCtas}`} style={{animationDelay: '210ms'}}>
             <Button size="lg" href="/docs/components/overview">
               Browse components
             </Button>
@@ -53,7 +55,7 @@ function Hero() {
             </Button>
           </div>
 
-          <div className={styles.terminal}>
+          <div className={`${styles.heroItem} ${styles.terminal}`} style={{animationDelay: '280ms'}}>
             <div className={styles.terminalBar}>
               <span className={styles.terminalDot} />
               <span className={styles.terminalDot} />
@@ -73,7 +75,7 @@ function Hero() {
             </p>
           </div>
 
-          <div className={styles.compatRow}>
+          <div className={`${styles.heroItem} ${styles.compatRow}`} style={{animationDelay: '350ms'}}>
             <span className={styles.compatLabel}>Works with</span>
             {['React 19', 'TypeScript', 'Tailwind CSS v4', 'Claude Code', 'Cursor', 'Codex', 'shadcn projects'].map(
               (name) => (
@@ -99,12 +101,12 @@ export default function Home(): ReactNode {
       description="Dovetail — an open-source design system: tokens, React components, blocks, templates, icons, and agent skills.">
       <Hero />
       <main>
-        <ComponentBrowser />
-        <BlockShowcase />
-        <WaysIn />
-        <OpenSource />
-        <Faq />
-        <FinalCta />
+        <Reveal><ComponentBrowser /></Reveal>
+        <Reveal><BlockShowcase /></Reveal>
+        <Reveal><WaysIn /></Reveal>
+        <Reveal><OpenSource /></Reveal>
+        <Reveal><Faq /></Reveal>
+        <Reveal><FinalCta /></Reveal>
       </main>
     </Layout>
   );

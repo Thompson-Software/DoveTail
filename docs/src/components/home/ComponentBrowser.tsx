@@ -301,7 +301,7 @@ const COMPONENTS: ComponentEntry[] = [
 
 function ComponentCard({entry}: {entry: ComponentEntry}) {
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition hover:border-fg-subtle hover:shadow-md">
+    <div className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition hover:-translate-y-0.5 hover:border-fg-subtle hover:shadow-md">
       <div className="flex min-h-36 items-center justify-center p-5">{entry.preview}</div>
       <Link
         to={`/docs/components/${entry.slug}`}

@@ -120,6 +120,7 @@ const config: Config = {
         {to: '/docs/components/overview', label: 'Components', position: 'left'},
         {to: '/docs/blocks/marketing', label: 'Blocks', position: 'left'},
         {to: '/docs/templates/sign-in', label: 'Templates', position: 'left'},
+        {to: '/search', label: 'Search', position: 'left'},
         {to: '/blog', label: 'Blog', position: 'left'},
         {
           href: 'https://github.com/Thompson-Software/dovetail',
@@ -132,24 +133,22 @@ const config: Config = {
       style: 'dark',
       links: [
         {
+          title: 'Product',
+          items: [
+            {label: 'Components', to: '/docs/components/overview'},
+            {label: 'Blocks', to: '/docs/blocks/marketing'},
+            {label: 'Templates', to: '/docs/templates/sign-in'},
+            {label: 'Introduction', to: '/docs/intro'},
+          ],
+        },
+        {
           title: 'Docs',
           items: [
-            {
-              label: 'Introduction',
-              to: '/docs/intro',
-            },
-            {
-              label: 'Foundations',
-              to: '/docs/foundations/color',
-            },
-            {
-              label: 'Installation',
-              to: '/docs/guides/installation',
-            },
-            {
-              label: 'Using with AI',
-              to: '/docs/guides/using-with-ai',
-            },
+            {label: 'Foundations', to: '/docs/foundations/color'},
+            {label: 'Installation', to: '/docs/guides/installation'},
+            {label: 'Theming', to: '/docs/guides/theming'},
+            {label: 'Using with AI', to: '/docs/guides/using-with-ai'},
+            {label: 'Contributing', to: '/docs/guides/contributing'},
           ],
         },
         {
@@ -159,18 +158,12 @@ const config: Config = {
               label: 'GitHub',
               href: 'https://github.com/Thompson-Software/dovetail',
             },
-            {
-              label: 'Contributing',
-              to: '/docs/guides/contributing',
-            },
-            {
-              label: 'Agent skills',
-              to: '/docs/guides/using-with-ai',
-            },
+            {label: 'Blog', to: '/blog'},
+            {label: 'Agent skills', to: '/docs/guides/using-with-ai'},
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Thompson Software LLC. MIT licensed.`,
+      copyright: `Built with Dovetail · MIT licensed · Copyright © ${new Date().getFullYear()} Thompson Software LLC.`,
     },
     prism: {
       theme: prismLight,

@@ -1,5 +1,26 @@
 /* Homepage — UIStacks-style marketing surface built on --dt-* tokens. */
 
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.heroItem {
+  animation: heroIn 0.55s var(--dt-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroItem {
+    animation: none;
+  }
+}
+
 .hero {
   padding: var(--dt-space-20) 0 var(--dt-space-16);
 }
@@ -180,6 +201,11 @@
   border: 1px solid var(--dt-border);
   background: var(--dt-bg);
   box-shadow: var(--dt-shadow-md);
+  transition: box-shadow var(--dt-dur-3) var(--dt-ease-standard);
+}
+
+.frame:hover {
+  box-shadow: var(--dt-shadow-lg);
 }
 
 .frameBar {
@@ -237,12 +263,14 @@
   border: 1px solid var(--dt-border);
   background: var(--dt-surface);
   transition: box-shadow var(--dt-dur-2) var(--dt-ease-standard),
-    border-color var(--dt-dur-2) var(--dt-ease-standard);
+    border-color var(--dt-dur-2) var(--dt-ease-standard),
+    transform var(--dt-dur-2) var(--dt-ease-standard);
 }
 
 .wayCard:hover {
   border-color: var(--dt-fg-subtle);
   box-shadow: var(--dt-shadow-sm);
+  transform: translateY(-2px);
 }
 
 .wayIcon {

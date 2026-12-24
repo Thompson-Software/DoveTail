@@ -151,3 +151,27 @@ html[data-theme='dark'] {
   padding-top: 0.125rem;
   padding-bottom: 0.125rem;
 }
+
+/* Scroll-reveal — marketing sections fade/slide in on entry. The hidden
+   state is CSS-only so reduced-motion users (and no-JS crawls that honor
+   the media query) always see content; JS just flips .reveal--in. */
+.reveal {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.5s var(--dt-ease-out),
+    transform 0.5s var(--dt-ease-out);
+}
+
+.reveal--in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
