@@ -19,8 +19,13 @@ function dovetailTailwind(): Plugin {
       ];
       return postcssOptions;
     },
-    configureWebpack() {
+    configureWebpack(config, isServer) {
       return {
+        // Rspack's persistent filesystem cache does not survive config changes
+        // (new aliases, new deps) — it serves stale module resolutions and has
+        // repeatedly wedged the dev server. Memory-only caching is correct;
+        // dev compile time cost is a second or two.
+        cache: isServer ? false : {type: 'memory'},
         resolve: {
           alias: {
             '@dovetail/ui': path.resolve(__dirname, '../packages/ui/src'),

@@ -35,14 +35,15 @@ on a near-black surface, but a border and a surface step read the same in both.
 ## The border ladder
 
 Borders are alpha-based in **both** modes so they adapt to whatever surface they sit on. Dark
-mode runs a slightly stronger ladder — light-on-dark contrast perception is lower, and the
-8%-white borders that look fine in Figma are invisible on a real near-black screen.
+mode runs a much stronger ladder — light-on-dark contrast perception compresses at low
+luminance, so a border needs roughly triple the alpha to read with the same crispness.
+The 8–14%-white borders that look fine in Figma are invisible on a real near-black screen.
 
 | Token | Light | Dark | Role |
 | --- | --- | --- | --- |
-| `--dt-border` | 10% black | 14% white | Structural — cards, panels, inputs, tables |
-| `--dt-border-soft` | 6% black | 7% white | Hairlines — dividers, table rows, list separators |
-| `--dt-edge` | 8% black | 18% white | The overlay ring inside `shadow-overlay` |
+| `--dt-border` | 10% black | 30% white | Structural — cards, panels, inputs, tables |
+| `--dt-border-soft` | 6% black | 16% white | Hairlines — dividers, table rows, list separators |
+| `--dt-edge` | 8% black | 38% white | The overlay ring inside `shadow-overlay` |
 
 ## Why not shadows everywhere?
 
