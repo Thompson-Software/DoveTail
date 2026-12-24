@@ -396,6 +396,15 @@
     background-color: transparent;
     opacity: 1;
   }
+
+  /* Inline SVGs ride the text baseline by default — the line box inflates
+     their containers (hit areas taller than the field) and icons drift
+     off-center in inline contexts. inline-block + middle alignment is the
+     no-preflight equivalent of what consumers expect a reset to provide. */
+  svg {
+    display: inline-block;
+    vertical-align: middle;
+  }
 }
 /* z-index layer utilities. Tailwind v4's z scale is bare numbers only — there
    is no named z theme namespace — so @theme keys could never generate these.
