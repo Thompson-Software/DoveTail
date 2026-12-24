@@ -99,12 +99,14 @@
   --shadow-overlay: var(--dt-shadow-overlay);
   --shadow-inset: var(--dt-shadow-inset);
 
-  /* layout — values match Tailwind defaults; vars keep one source of truth */
-  --breakpoint-sm: var(--dt-bp-sm);
-  --breakpoint-md: var(--dt-bp-md);
-  --breakpoint-lg: var(--dt-bp-lg);
-  --breakpoint-xl: var(--dt-bp-xl);
-  --breakpoint-2xl: var(--dt-bp-2xl);
+  /* layout — MUST stay literal: var() is not valid inside @media queries,
+     so breakpoint utilities can't reference --dt-bp-* at runtime. Values
+     match the --dt-bp-* tokens (which remain for manual media queries). */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
 
   /* spacing — every spacing utility multiplies this base (4px) */
   --spacing: var(--dt-space-1);
@@ -149,7 +151,9 @@
   /* accent */
   --dt-accent: #ea580c;
   --dt-accent-soft: #ea580c1a;
-  --dt-accent-text: #c2410c;
+  /* -text tokens sit on their ~10% -soft tints — they need the 800-shade
+     depth to hold 4.5:1 (the 700s measured 4.15–4.22:1) */
+  --dt-accent-text: #9a3412;
   /* foreground on an --dt-accent fill — dark stone reads better than white
      on ember (4.9:1 light / 7.7:1 dark) */
   --dt-accent-fg: #1c1917;
@@ -157,10 +161,10 @@
   /* status */
   --dt-success: #16a34a;
   --dt-success-soft: #16a34a1a;
-  --dt-success-text: #15803d;
+  --dt-success-text: #166534;
   --dt-warning: #d97706;
   --dt-warning-soft: #d977061a;
-  --dt-warning-text: #b45309;
+  --dt-warning-text: #92400e;
   --dt-danger: #dc2626;
   --dt-danger-soft: #dc26261a;
   --dt-danger-text: #b91c1c;

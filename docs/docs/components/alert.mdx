@@ -1,0 +1,42 @@
+---
+title: Alert
+---
+
+import {Alert} from '@dovetail/ui';
+
+Inline status messages. Tone picks the status triple (`-soft` background, `-text` title); body
+text stays `--dt-fg` for readability. `role="alert"` is automatic for danger, `status` otherwise.
+
+## Usage
+
+```jsx
+import {Alert} from '@dovetail/ui';
+
+<Alert tone="success" title="Saved">Your changes are live.</Alert>
+<Alert tone="danger" title="Payment failed">Update your card and try again.</Alert>
+```
+
+## Tones
+
+````jsx live
+import {Alert} from '@dovetail/ui';
+
+<div className="flex max-w-xl flex-col gap-3">
+  <Alert tone="success" title="Deployed">Production is running the latest build.</Alert>
+  <Alert tone="warning" title="Beta">This feature is still stabilizing.</Alert>
+  <Alert tone="danger" title="Sync failed">Couldn't reach the server. Retrying…</Alert>
+  <Alert tone="info">Scheduled maintenance starts Saturday at 02:00 UTC.</Alert>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `'accent' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'info'` | Status colorway |
+| `title` | `string` | — | Bold lead line in the tone color |
+| `icon` | `ReactNode` | tone dot | Leading icon |
+| `className` | `string` | — | Merged last — overrides win |
+
+Renders a `<div>` with an ARIA live-region role; all div attributes pass through. Source:
+`packages/ui/src/alert.tsx`.

@@ -1,8 +1,35 @@
-import type {Config} from '@docusaurus/types';
+import path from 'node:path';
+import type {Config, Plugin} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import tailwindPostcss from '@tailwindcss/postcss';
 import {prismLight, prismDark} from './src/prism-themes';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
+
+/** Feeds Tailwind v4 into Docusaurus' existing postcss-loader pipeline and
+ *  aliases @dovetail/ui to the canonical component sources — the docs site
+ *  renders the same files consumers will copy. */
+function dovetailTailwind(): Plugin {
+  return {
+    name: 'dovetail-tailwind',
+    configurePostCss(postcssOptions) {
+      postcssOptions.plugins = [
+        ...(postcssOptions.plugins ?? []),
+        tailwindPostcss,
+      ];
+      return postcssOptions;
+    },
+    configureWebpack() {
+      return {
+        resolve: {
+          alias: {
+            '@dovetail/ui': path.resolve(__dirname, '../packages/ui/src'),
+          },
+        },
+      };
+    },
+  };
+}
 
 const config: Config = {
   title: 'Dovetail',
@@ -24,6 +51,11 @@ const config: Config = {
   projectName: 'dovetail',
 
   onBrokenLinks: 'throw',
+
+  // Live JSX playgrounds for component docs (````jsx live blocks).
+  themes: ['@docusaurus/theme-live-codeblock'],
+
+  plugins: [dovetailTailwind],
 
   i18n: {
     defaultLocale: 'en',

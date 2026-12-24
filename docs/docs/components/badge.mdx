@@ -1,0 +1,42 @@
+---
+title: Badge
+---
+
+import {Badge} from '@dovetail/ui';
+
+Compact status labels. Tones use the status token triples — `-soft` background with `-text`
+foreground, the only pairing safe for text on tints.
+
+## Usage
+
+```jsx
+import {Badge} from '@dovetail/ui';
+
+<Badge tone="success">Active</Badge>
+<Badge tone="warning">Beta</Badge>
+```
+
+## Tones
+
+````jsx live
+import {Badge} from '@dovetail/ui';
+
+<div className="flex flex-wrap items-center gap-2">
+  <Badge>Neutral</Badge>
+  <Badge tone="accent">Accent</Badge>
+  <Badge tone="success">Success</Badge>
+  <Badge tone="warning">Warning</Badge>
+  <Badge tone="danger">Danger</Badge>
+  <Badge tone="info">Info</Badge>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `'neutral' \| 'accent' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'neutral'` | Status colorway |
+| `icon` | `ReactNode` | — | Leading icon/dot |
+| `className` | `string` | — | Merged last — overrides win |
+
+Renders a `<span>`; all span attributes pass through. Source: `packages/ui/src/badge.tsx`.

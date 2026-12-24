@@ -1,0 +1,23 @@
+{
+  "name": "@dovetail/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dovetail React components — plain TypeScript + Tailwind v4, reading only --dt-* tokens. Owned by you.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

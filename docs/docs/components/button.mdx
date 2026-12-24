@@ -1,0 +1,85 @@
+---
+title: Button
+---
+
+import {Button} from '@dovetail/ui';
+
+Buttons trigger actions. Four variants cover emphasis from primary call-to-action to quiet ghost
+actions; three sizes match form-control density. Every state — hover, focus-visible, active,
+disabled, loading — is built in and token-driven.
+
+## Usage
+
+```jsx
+import {Button} from '@dovetail/ui';
+
+<Button variant="primary">Save changes</Button>
+<Button variant="secondary" size="sm">Cancel</Button>
+<Button variant="ghost" loading>Submitting…</Button>
+```
+
+## Variants
+
+````jsx live
+import {Button} from '@dovetail/ui';
+
+<div className="flex flex-wrap items-center gap-3">
+  <Button variant="primary">Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="danger">Danger</Button>
+</div>
+````
+
+## Sizes
+
+````jsx live
+import {Button} from '@dovetail/ui';
+
+<div className="flex flex-wrap items-center gap-3">
+  <Button size="sm">Small</Button>
+  <Button size="md">Medium</Button>
+  <Button size="lg">Large</Button>
+</div>
+````
+
+## States
+
+````jsx live
+import {Button} from '@dovetail/ui';
+
+<div className="flex flex-wrap items-center gap-3">
+  <Button>Default</Button>
+  <Button disabled>Disabled</Button>
+  <Button loading>Loading</Button>
+  <Button variant="secondary" loading>Saving…</Button>
+</div>
+````
+
+## With icons & full width
+
+````jsx live
+import {Button} from '@dovetail/ui';
+
+<div className="flex w-full max-w-sm flex-col gap-3">
+  <Button icon={<span aria-hidden="true">＋</span>}>New project</Button>
+  <Button variant="secondary" iconPosition="end" icon={<span aria-hidden="true">→</span>}>
+    Continue
+  </Button>
+  <Button fullWidth>Full width</Button>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'danger'` | `'primary'` | Visual weight/emphasis |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control sizing |
+| `loading` | `boolean` | `false` | Spinner, blocks interaction, `aria-busy` |
+| `fullWidth` | `boolean` | `false` | Fills container width |
+| `icon` / `iconPosition` | `ReactNode` / `'start' \| 'end'` | — / `'start'` | Icon slots |
+| `disabled` | `boolean` | `false` | Native button disabled state |
+| `className` | `string` | — | Merged last — overrides win |
+
+All native `<button>` attributes pass through. Source: `packages/ui/src/button.tsx`.

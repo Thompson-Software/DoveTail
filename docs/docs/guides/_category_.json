@@ -1,6 +1,6 @@
 {
   "label": "Guides",
-  "position": 3,
+  "position": 4,
   "link": {
     "type": "generated-index",
     "description": "How to install, theme, and build with Dovetail — including the agent skills that make AI-assisted UI consistent."

@@ -1,0 +1,59 @@
+---
+title: Input
+---
+
+import {Input} from '@dovetail/ui';
+
+Text fields with built-in label, helper text, and error wiring — `aria-invalid` and
+`aria-describedby` are handled for you. Sizes match Button so forms stay aligned.
+
+## Usage
+
+```jsx
+import {Input} from '@dovetail/ui';
+
+<Input label="Email" type="email" placeholder="you@example.com" helper="We'll never share it." />
+<Input label="Slug" error="That slug is already taken." defaultValue="dovetail" />
+```
+
+## States
+
+````jsx live
+import {Input} from '@dovetail/ui';
+
+<div className="flex max-w-sm flex-col gap-5">
+  <Input label="Name" placeholder="Ada Lovelace" />
+  <Input label="Email" type="email" placeholder="ada@example.com" helper="Used for sign-in." />
+  <Input label="Slug" defaultValue="dovetail" error="That slug is already taken." />
+  <Input label="Disabled" disabled defaultValue="Read only" />
+</div>
+````
+
+## Sizes & full width
+
+````jsx live
+import {Input} from '@dovetail/ui';
+
+<div className="flex max-w-sm flex-col gap-5">
+  <Input size="sm" label="Small" placeholder="Search…" />
+  <Input size="md" label="Medium" placeholder="Search…" />
+  <Input size="lg" label="Large" placeholder="Search…" />
+  <Input fullWidth label="Full width" placeholder="Stretches to container" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Visible label, wired via `htmlFor` |
+| `helper` | `string` | — | Helper text under the field |
+| `error` | `string` | — | Error message; sets `aria-invalid` + `role="alert"` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control sizing |
+| `fullWidth` | `boolean` | `false` | Fills container width |
+| `icon` | `ReactNode` | — | Leading icon inside the field |
+| `className` | `string` | — | Applied to the wrapper, merged last |
+
+All native `<input>` attributes pass through to the input element, except `size` — the native
+character-width attribute is omitted because `size` here means `'sm' | 'md' | 'lg'` control
+sizing. Source: `packages/ui/src/input.tsx`.

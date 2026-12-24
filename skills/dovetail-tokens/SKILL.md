@@ -94,7 +94,9 @@ same shadow.
 ## Layout
 
 - Breakpoints (min-width): `--dt-bp-sm` 640px · `--dt-bp-md` 768px · `--dt-bp-lg` 1024px ·
-  `--dt-bp-xl` 1280px. Mobile-first; these match Tailwind defaults.
+  `--dt-bp-xl` 1280px. Mobile-first; these match Tailwind defaults. Note: `var()` is invalid
+  inside `@media` queries, so the Tailwind `sm:`/`md:`/`lg:` utilities use literal values that
+  must stay in sync with `--dt-bp-*` — use the tokens only in hand-written media queries.
 - Containers: `--dt-container-sm/md/lg/xl` max-widths for page content.
 - Z-index scale: `--dt-z-base|dropdown|sticky|overlay|modal|toast|tooltip` — never arbitrary z values.
 

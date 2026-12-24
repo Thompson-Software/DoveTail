@@ -15,15 +15,15 @@ the same grid, so interfaces stay consistent and easy to understand.
   `skills/`.
 - **Docs** — this site, on GitHub Pages. **Ships today** in `docs/`.
 - **React components** — one file per component, TypeScript + Tailwind CSS v4, owned by you.
-  *In development.*
+  **Ships today** in `packages/ui` (Button, Input, Badge, Card, Alert — more follow).
 - **Blocks & templates** — assembled sections and full screens built from the components.
   *In development.*
 - **Icons** — a consistent icon set. *In development.*
 
 ## Status
 
-Tokens, agent skills, and the docs site ship today. Components, blocks, templates, icons, and the
-component registry follow. Everything is MIT licensed.
+Tokens, agent skills, the docs site, and the core React components ship today. More components,
+blocks, templates, icons, and the component registry follow. Everything is MIT licensed.
 
 ## Repository layout
 
@@ -31,7 +31,7 @@ component registry follow. Everything is MIT licensed.
 docs/       Docusaurus documentation site (deployed to GitHub Pages)
 skills/     Agent skills — the "how to build with Dovetail" knowledge
 packages/tokens/   @dovetail/tokens — the --dt-* CSS variables + Tailwind v4 @theme mapping
-packages/ui/       React components — in development
+packages/ui/       @dovetail/ui — React components (core set ships today)
 registry/   shadcn-style component registry — in development
 ```
 

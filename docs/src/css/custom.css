@@ -9,6 +9,15 @@
    resolves to the same source of truth. */
 @import "../../../packages/tokens/tokens.css";
 
+/* Tailwind v4 — theme + utilities only (no preflight: Infima is the base
+   reset). Utilities resolve to --dt-* via tokens.css @theme. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Content scanned for utility classes: the component library + docs sources. */
+@source "../../../packages/ui/src";
+@source "../**/*.{ts,tsx}";
+
 /* ==========================================================================
    Infima → Dovetail aliases.
 

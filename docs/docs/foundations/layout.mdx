@@ -17,8 +17,11 @@ Breakpoints, containers, and the z-index scale. Mobile-first: base styles target
 | `--dt-bp-xl` | 1280px | Desktops |
 | `--dt-bp-2xl` | 1536px | Large displays |
 
-These match Tailwind's defaults so utilities and tokens agree. Compose layouts with container
-queries where a component's behavior depends on *its* width, not the viewport's.
+These match Tailwind's defaults so utilities and tokens agree — with one caveat: `var()` is not
+valid inside `@media` queries, so `sm:`/`md:`/`lg:` utilities are generated from literal values
+kept in sync with these tokens. Use `--dt-bp-*` in hand-written media queries or container-query
+contexts where custom properties do resolve. Compose layouts with container queries where a
+component's behavior depends on *its* width, not the viewport's.
 
 ## Containers
 

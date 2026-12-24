@@ -1,0 +1,56 @@
+---
+title: Card
+---
+
+import {Card} from '@dovetail/ui';
+
+The surface primitive — border, radius, and elevation from tokens. Compose content inside; add
+your own padding via `className` when the default `p-6` doesn't fit.
+
+## Usage
+
+```jsx
+import {Card} from '@dovetail/ui';
+
+<Card>
+  <h3 className="text-lg font-semibold">Project status</h3>
+  <p className="mt-2 text-sm text-fg-muted">All systems operational.</p>
+</Card>
+```
+
+## Variants
+
+````jsx live
+import {Card} from '@dovetail/ui';
+import {Badge} from '@dovetail/ui';
+
+<div className="grid max-w-2xl gap-4 sm:grid-cols-2">
+  <Card>
+    <div className="flex items-center justify-between">
+      <h3 className="font-semibold">Default</h3>
+      <Badge tone="success">Live</Badge>
+    </div>
+    <p className="mt-2 text-sm text-fg-muted">
+      Surface, border, radius, and shadow all come from tokens.
+    </p>
+  </Card>
+  <Card className="shadow-md">
+    <div className="flex items-center justify-between">
+      <h3 className="font-semibold">Elevated</h3>
+      <Badge tone="info">New</Badge>
+    </div>
+    <p className="mt-2 text-sm text-fg-muted">
+      Override elevation with a utility — <code>shadow-md</code> still resolves to a token.
+    </p>
+  </Card>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | — | Merged last — padding/elevation overrides win |
+| `children` | `ReactNode` | — | Card content |
+
+Renders a `<div>`; all div attributes pass through. Source: `packages/ui/src/card.tsx`.
