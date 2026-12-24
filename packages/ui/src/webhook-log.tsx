@@ -22,7 +22,7 @@ export interface WebhookLogProps {
 /** Delivery log — event type, status pill, timestamp. */
 export function WebhookLog({events, onSelect, selectedId, className}: WebhookLogProps) {
   return (
-    <ul className={cn('flex w-full max-w-lg flex-col divide-y divide-border-soft rounded-xl border border-border bg-surface font-mono text-sm', className)}>
+    <ul className={cn('flex w-full max-w-lg list-none flex-col divide-y divide-border-soft rounded-xl border border-border bg-surface p-0 font-mono text-sm', className)}>
       {events.map((event) => {
         const ok = event.status >= 200 && event.status < 300;
         return (

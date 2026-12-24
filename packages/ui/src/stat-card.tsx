@@ -27,7 +27,7 @@ export function StatCard({label, value, delta, trend, invertTrend = false, icon,
         : 'text-danger-text';
 
   return (
-    <div className={cn('flex flex-col gap-2 rounded-xl border border-border bg-surface p-4 shadow-xs', className)}>
+    <div className={cn('flex flex-col gap-2 rounded-xl border border-border bg-surface p-4', className)}>
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium text-fg-muted">{label}</span>
         {icon && <span aria-hidden="true" className="text-fg-subtle">{icon}</span>}

@@ -55,7 +55,7 @@ export function Features({title, subtitle, items, columns = 3, id, className}: F
           {items.map((item, i) => (
             <div
               key={i}
-              className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-5 shadow-xs">
+              className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-5">
               {item.icon && (
                 <span
                   className={cn(

@@ -33,7 +33,7 @@ export function TestResults({results, summary, className}: TestResultsProps) {
         <StatusIcon status={allPassed ? 'success' : 'danger'} label={allPassed ? 'Passing' : 'Failing'} size={14} />
         {summary ?? `${passed} passed${failed ? `, ${failed} failed` : ''}`}
       </div>
-      <ul className="flex flex-col divide-y divide-border-soft">
+      <ul className="flex list-none flex-col divide-y divide-border-soft p-0">
         {results.map((result) => (
           <li key={result.id} className="flex items-center gap-2.5 px-4 py-2">
             <StatusIcon

@@ -52,10 +52,10 @@ export function Drawer({
         role="dialog"
         aria-modal="true"
         className={cn(
-          'absolute flex flex-col border-border bg-surface shadow-lg',
-          side === 'right' && 'inset-y-0 right-0 w-full max-w-sm border-l',
-          side === 'left' && 'inset-y-0 left-0 w-full max-w-sm border-r',
-          side === 'bottom' && 'inset-x-0 bottom-0 max-h-[85vh] rounded-t-xl border-t',
+          'absolute flex flex-col bg-surface shadow-overlay',
+          side === 'right' && 'inset-y-0 right-0 w-full max-w-sm',
+          side === 'left' && 'inset-y-0 left-0 w-full max-w-sm',
+          side === 'bottom' && 'inset-x-0 bottom-0 max-h-[85vh] rounded-t-xl',
           className,
         )}>
         {(title || description) && (

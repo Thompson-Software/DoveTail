@@ -93,7 +93,7 @@ export function CommandPalette({
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="relative flex w-full max-w-lg flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-lg">
+        className="relative flex w-full max-w-lg flex-col overflow-hidden rounded-xl bg-surface shadow-overlay">
         <div className="border-b border-border-soft p-3">
           <Input
             autoFocus

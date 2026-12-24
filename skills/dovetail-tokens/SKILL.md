@@ -77,11 +77,17 @@ randomly.
 
 ## Elevation
 
-`--dt-shadow-xs` · `--dt-shadow-sm` · `--dt-shadow-md` · `--dt-shadow-lg` for raised surfaces;
-`--dt-shadow-overlay` for menus/popovers/modals; `--dt-shadow-inset` for pressed/recessed states.
+Tonal first, shadow second. Resting elements (cards, tables, panels, inputs, buttons) are flat —
+they separate through the surface ladder plus a `--dt-border` hairline, never a shadow. Shadows
+mean floating: every menu, popover, dialog, drawer, toast and floating bar uses
+`--dt-shadow-overlay`, whose first layer is a 1px `--dt-edge` ring — the ring IS the border, so
+floating elements don't add a `border` class. `--dt-shadow-xs` is for control thumbs only
+(switch, slider, segmented control); `--dt-shadow-inset` for pressed states. `sm`/`md`/`lg` exist
+for consumers but library components don't use them.
 
-Elevation communicates layer, not decoration — if two elements are at the same layer they get the
-same shadow.
+Borders are alpha in both modes and the dark ladder runs stronger (border 14% white, soft 7%,
+edge 18%) — black shadows and faint hairlines both die on near-black surfaces, so dark mode
+separation comes from the border ladder, not elevation.
 
 ## Motion
 

@@ -43,7 +43,7 @@ export function ActionSheet({open, onOpenChange, title, actions, cancelLabel = '
         role="dialog"
         aria-modal="true"
         className="relative flex w-full max-w-md flex-col gap-2 p-3">
-        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-lg">
+        <div className="overflow-hidden rounded-xl bg-surface shadow-overlay">
           {title && (
             <div className="border-b border-border-soft px-4 py-3 text-center text-sm text-fg-muted">{title}</div>
           )}
@@ -70,7 +70,7 @@ export function ActionSheet({open, onOpenChange, title, actions, cancelLabel = '
         <button
           type="button"
           onClick={() => onOpenChange?.(false)}
-          className="min-h-12 w-full cursor-pointer rounded-xl border border-border bg-surface px-4 py-3 text-md font-semibold text-fg shadow-lg transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          className="min-h-12 w-full cursor-pointer rounded-xl bg-surface px-4 py-3 text-md font-semibold text-fg shadow-overlay transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           {cancelLabel}
         </button>
       </div>

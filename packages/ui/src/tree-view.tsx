@@ -67,7 +67,7 @@ export function TreeView({nodes, defaultExpanded = [], onSelect, value, 'aria-la
           <span className="truncate">{node.label}</span>
         </div>
         {hasChildren && open && (
-          <ul role="group">
+          <ul role="group" className="m-0 list-none p-0 pl-4">
             {node.children!.map((child) => renderNode(child, depth + 1))}
           </ul>
         )}

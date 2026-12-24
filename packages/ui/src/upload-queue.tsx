@@ -29,7 +29,7 @@ function formatBytes(bytes: number) {
 export function UploadQueue({items, onRemove, onRetry, className}: UploadQueueProps) {
   if (!items.length) return null;
   return (
-    <ul className={cn('flex w-full max-w-md flex-col gap-2', className)}>
+    <ul className={cn('flex w-full max-w-md list-none flex-col gap-2 p-0', className)}>
       {items.map((item) => {
         const errored = item.progress === -1 || !!item.error;
         const uploading = item.progress != null && item.progress >= 0 && item.progress < 100;

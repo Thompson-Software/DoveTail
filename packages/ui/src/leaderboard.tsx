@@ -30,7 +30,7 @@ export function Leaderboard({entries, highlightId, max = 10, className}: Leaderb
     : 'text-fg-subtle';
 
   return (
-    <ol className={cn('flex w-full max-w-md flex-col divide-y divide-border-soft rounded-xl border border-border bg-surface', className)}>
+    <ol className={cn('flex w-full max-w-md list-none flex-col divide-y divide-border-soft rounded-xl border border-border bg-surface p-0', className)}>
       {shown.map((entry, i) => {
         const rank = i + 1;
         const highlight = entry.id === highlightId;

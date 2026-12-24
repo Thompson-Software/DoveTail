@@ -23,7 +23,7 @@ export function Dock({items, trailing, className}: DockProps) {
     <nav
       aria-label="Dock"
       className={cn(
-        'mx-auto flex w-fit items-end gap-1 rounded-2xl border border-border bg-surface/80 px-2 py-1.5 shadow-lg backdrop-blur',
+        'mx-auto flex w-fit items-end gap-1 rounded-xl bg-surface/80 px-2 py-1.5 shadow-overlay backdrop-blur',
         className,
       )}>
       {items.map((item) => (

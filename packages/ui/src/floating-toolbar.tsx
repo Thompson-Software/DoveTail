@@ -14,7 +14,7 @@ export function FloatingToolbar({className, children, ref, ...rest}: FloatingToo
       ref={ref}
       role="toolbar"
       className={cn(
-        'flex w-fit items-center gap-0.5 rounded-lg border border-border bg-surface p-1 shadow-lg',
+        'flex w-fit items-center gap-0.5 rounded-lg bg-surface p-1 shadow-overlay',
         className,
       )}
       {...rest}>

@@ -30,7 +30,7 @@ function Chevron() {
 export function Breadcrumb({items, className}: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm">
+      <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-sm">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (

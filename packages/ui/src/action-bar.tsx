@@ -17,7 +17,7 @@ export function ActionBar({leading, className, children, ref, ...rest}: ActionBa
       role="toolbar"
       aria-label="Bulk actions"
       className={cn(
-        'flex w-fit items-center gap-2 rounded-xl border border-border bg-inverse px-3 py-2 text-inverse-fg shadow-lg',
+        'flex w-fit items-center gap-2 rounded-xl bg-inverse px-3 py-2 text-inverse-fg shadow-overlay',
         className,
       )}
       {...rest}>

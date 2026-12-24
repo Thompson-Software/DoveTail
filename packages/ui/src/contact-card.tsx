@@ -17,7 +17,7 @@ export interface ContactCardProps {
 /** Person tile — avatar, role, contact details. */
 export function ContactCard({name, role, avatarSrc, email, phone, actions, href, className}: ContactCardProps) {
   return (
-    <div className={cn('flex w-full max-w-xs items-center gap-3 rounded-xl border border-border bg-surface p-4 shadow-xs', className)}>
+    <div className={cn('flex w-full max-w-xs items-center gap-3 rounded-xl border border-border bg-surface p-4', className)}>
       <Avatar name={name} src={avatarSrc} size="lg" />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         {href ? (

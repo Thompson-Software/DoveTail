@@ -37,8 +37,8 @@ const base = cn(
 
 const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary: cn(
-    'border-transparent bg-accent text-accent-fg shadow-xs',
-    'hover:bg-[color-mix(in_srgb,var(--dt-accent),black_12%)] hover:shadow-sm',
+    'border-transparent bg-accent text-accent-fg',
+    'hover:bg-[color-mix(in_srgb,var(--dt-accent),black_12%)]',
     'active:bg-[color-mix(in_srgb,var(--dt-accent),black_22%)]',
   ),
   secondary: cn(
@@ -50,8 +50,8 @@ const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
     'hover:bg-subtle active:bg-muted',
   ),
   danger: cn(
-    'border-transparent bg-danger text-inverse-fg shadow-xs',
-    'hover:bg-[color-mix(in_srgb,var(--dt-danger),black_12%)] hover:shadow-sm',
+    'border-transparent bg-danger text-inverse-fg',
+    'hover:bg-[color-mix(in_srgb,var(--dt-danger),black_12%)]',
     'active:bg-[color-mix(in_srgb,var(--dt-danger),black_22%)]',
   ),
 };

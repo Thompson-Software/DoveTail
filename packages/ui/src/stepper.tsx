@@ -26,7 +26,7 @@ export function Stepper({steps, current, orientation = 'horizontal', onStepClick
     <ol
       aria-label="Progress"
       className={cn(
-        'flex',
+        'flex list-none p-0',
         vertical ? 'flex-col gap-1' : 'flex-row items-start',
         className,
       )}>

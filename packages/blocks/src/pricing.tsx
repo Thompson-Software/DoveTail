@@ -46,7 +46,7 @@ export function Pricing({title, subtitle, tiers, id, className}: PricingProps) {
               key={tier.name}
               className={cn(
                 'flex flex-col gap-4 p-6',
-                tier.highlighted && 'border-accent shadow-lg lg:-translate-y-2',
+                tier.highlighted && 'border-accent lg:-translate-y-2',
               )}>
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-lg font-semibold text-fg">{tier.name}</h3>

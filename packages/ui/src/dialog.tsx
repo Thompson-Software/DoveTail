@@ -83,7 +83,7 @@ export function Dialog({
         aria-labelledby={title ? titleId : undefined}
         aria-describedby={description ? descId : undefined}
         className={cn(
-          'relative w-full rounded-xl border border-border bg-surface shadow-lg',
+          'relative w-full rounded-xl bg-surface shadow-overlay',
           'flex flex-col gap-4 p-6',
           sizes[size],
           className,

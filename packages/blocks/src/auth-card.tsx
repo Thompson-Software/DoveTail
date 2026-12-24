@@ -17,7 +17,7 @@ export interface AuthCardProps {
 export function AuthCard({brand, title, subtitle, children, footer, className}: AuthCardProps) {
   return (
     <div className={cn('flex min-h-[28rem] w-full items-center justify-center p-4', className)}>
-      <Card className="flex w-full max-w-sm flex-col gap-5 p-8 shadow-md">
+      <Card className="flex w-full max-w-sm flex-col gap-5 p-8">
         <div className="flex flex-col items-center gap-1.5 text-center">
           <span className="text-xl font-bold text-fg">{brand}</span>
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>

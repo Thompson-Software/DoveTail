@@ -41,6 +41,21 @@ Use these names consistently so components feel like one family:
 If a component needs something outside this vocabulary, name it after what it does
 (`onConfirm`, `defaultOpen`) — never `type2`, `mode1`, or `color`.
 
+## Surface, border, and shadow rules
+
+- **Resting = flat.** Cards, panels, inputs, tables and buttons use the surface ladder plus
+  `border-border` — never a resting shadow. Shadows mean floating.
+- **Floating = `shadow-overlay`, no border class.** Menus, dialogs, drawers, toasts, popovers,
+  floating toolbars: `bg-surface shadow-overlay`. The overlay shadow's first layer is a 1px
+  `--dt-edge` ring — that ring IS the element's border, so adding `border border-border` doubles
+  it. In dark mode the ring does nearly all the separation work.
+- **Border vocabulary:** `border-border` for structure, `border-border-soft` for hairline
+  dividers inside a panel. Never arbitrary `border-[#…]` or `border-gray-*`.
+- **Radius vocabulary:** controls `rounded-md`, panels/menus `rounded-lg`, modals/large sheets
+  `rounded-xl`, pills and circular controls `rounded-full`. Nothing outside the scale.
+- Control thumbs (switch, slider, segmented control) keep `shadow-xs` — a mechanical metaphor,
+  not elevation.
+
 ## Required states
 
 Every interactive component must visibly handle:

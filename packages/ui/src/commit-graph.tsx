@@ -21,7 +21,7 @@ const laneColors = ['bg-accent', 'bg-success', 'bg-info', 'bg-warning', 'bg-dang
 /** Git history visualization — connected commit nodes in lane colors. */
 export function CommitGraph({commits, className}: CommitGraphProps) {
   return (
-    <ol className={cn('relative flex w-full max-w-xl flex-col', className)}>
+    <ol className={cn('relative flex w-full max-w-xl list-none flex-col p-0', className)}>
       {commits.map((commit, i) => {
         const lane = commit.lane ?? 0;
         const color = laneColors[lane % laneColors.length];

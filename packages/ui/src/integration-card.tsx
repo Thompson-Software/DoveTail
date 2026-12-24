@@ -23,7 +23,7 @@ export function IntegrationCard({
   name, description, icon, connected = false, category, onConnect, onDisconnect, href, className,
 }: IntegrationCardProps) {
   return (
-    <div className={cn('flex w-full max-w-sm flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-xs', className)}>
+    <div className={cn('flex w-full max-w-sm flex-col gap-3 rounded-xl border border-border bg-surface p-4', className)}>
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
           <span className="flex size-10 items-center justify-center rounded-lg bg-subtle text-lg text-fg">

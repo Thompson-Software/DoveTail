@@ -89,7 +89,7 @@ export function SidebarNav({sections, value, defaultValue, onChange, 'aria-label
           </button>
         )}
         {hasChildren && open && (
-          <ul className="mt-0.5 flex flex-col gap-0.5">
+          <ul className="mt-0.5 flex list-none flex-col gap-0.5 p-0">
             {item.children!.map((child) => renderItem(child, depth + 1))}
           </ul>
         )}
@@ -104,7 +104,7 @@ export function SidebarNav({sections, value, defaultValue, onChange, 'aria-label
           {section.label && (
             <div className="px-2.5 pb-1.5 text-xs font-semibold uppercase tracking-wide text-fg-subtle">{section.label}</div>
           )}
-          <ul className="flex flex-col gap-0.5">
+          <ul className="flex list-none flex-col gap-0.5 p-0">
             {section.items.map((item) => renderItem(item))}
           </ul>
         </div>

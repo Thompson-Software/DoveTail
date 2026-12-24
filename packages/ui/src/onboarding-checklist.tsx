@@ -53,7 +53,7 @@ export function OnboardingChecklist({title = 'Get started', items, done, onToggl
           <span className="text-xs text-fg-muted">{count} of {total} complete</span>
         </div>
       </div>
-      <ul className="flex flex-col p-1.5">
+      <ul className="flex list-none flex-col p-1.5">
         {items.map((item) => {
           const isDone = doneIds.includes(item.id);
           return (

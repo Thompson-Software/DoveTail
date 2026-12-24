@@ -14,7 +14,7 @@ interface TemplateFrameProps {
  *  The template's own sticky elements stick to this frame's top edge. */
 export default function TemplateFrame({url, className, children}: TemplateFrameProps) {
   return (
-    <div className={cn('overflow-hidden rounded-xl border border-border bg-bg shadow-md', className)}>
+    <div className={cn('overflow-hidden rounded-xl border border-border bg-bg', className)}>
       <div className="flex items-center gap-2 border-b border-border-soft bg-subtle px-4 py-2.5">
         <span className="size-2.5 rounded-full bg-border" />
         <span className="size-2.5 rounded-full bg-border" />

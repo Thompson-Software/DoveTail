@@ -104,7 +104,7 @@ export function DropdownMenuItem({icon, destructive = false, disabled = false, c
         if (!disabled && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onClick?.(e as never); }
       }}
       className={cn(
-        'flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none transition-colors motion-reduce:transition-none',
+        'flex min-h-8 cursor-pointer select-none list-none items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none transition-colors motion-reduce:transition-none',
         destructive ? 'text-danger-text' : 'text-fg',
         disabled ? 'cursor-not-allowed opacity-50' : 'hover:bg-subtle focus-visible:bg-subtle',
         className,
@@ -117,9 +117,9 @@ export function DropdownMenuItem({icon, destructive = false, disabled = false, c
 }
 
 export function DropdownMenuSeparator({className}: {className?: string}) {
-  return <li role="separator" className={cn('-mx-1.5 my-1 border-t border-border-soft', className)} />;
+  return <li role="separator" className={cn('-mx-1.5 my-1 list-none border-t border-border-soft', className)} />;
 }
 
 export function DropdownMenuLabel({className, children}: {className?: string; children: ReactNode}) {
-  return <li className={cn('px-2.5 py-1.5 text-xs font-medium text-fg-subtle', className)}>{children}</li>;
+  return <li className={cn('list-none px-2.5 py-1.5 text-xs font-medium text-fg-subtle', className)}>{children}</li>;
 }

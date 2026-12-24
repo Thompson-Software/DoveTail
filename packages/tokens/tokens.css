@@ -156,7 +156,7 @@
   --dt-fg: #1c1917;
   --dt-fg-muted: #57534e;
   --dt-fg-subtle: #6e6963;
-  --dt-border: #e7e5e4;
+  --dt-border: #0000001a;
   --dt-border-soft: #0000000f;
   --dt-edge: #00000014;
   --dt-inverse: #1c1917;
@@ -229,7 +229,13 @@
   --dt-radius-xl: 0.75rem;
   --dt-radius-full: 9999px;
 
-  /* elevation — warm-tinted, layered */
+  /* elevation — warm-tinted, layered.
+     SYSTEM RULES (both modes): resting elements are flat — cards, tables,
+     panels and inputs separate through surface steps + --dt-border only.
+     Shadows mean floating: overlays, menus, dialogs and toasts use
+     shadow-overlay (its 1px edge ring is the border — don't add another).
+     shadow-xs/sm/md/lg remain for consumers but components don't use them
+     at rest. */
   --dt-shadow-xs: 0 1px 2px rgb(28 25 23 / 0.05);
   --dt-shadow-sm: 0 1px 2px rgb(28 25 23 / 0.06), 0 2px 4px rgb(28 25 23 / 0.04);
   --dt-shadow-md: 0 1px 2px rgb(28 25 23 / 0.05), 0 6px 16px rgb(28 25 23 / 0.07);
@@ -305,9 +311,9 @@
   --dt-fg: #fafaf9;
   --dt-fg-muted: #d6d3d1;
   --dt-fg-subtle: #a8a29e;
-  --dt-border: #ffffff14;
-  --dt-border-soft: #ffffff0f;
-  --dt-edge: #ffffff14;
+  --dt-border: #ffffff24;
+  --dt-border-soft: #ffffff12;
+  --dt-edge: #ffffff2e;
   --dt-inverse: #fafaf9;
   --dt-inverse-fg: #1c1917;
   --dt-scrim: rgb(0 0 0 / 0.6);
@@ -337,8 +343,8 @@
   --dt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px rgb(0 0 0 / 0.2);
   --dt-shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.35);
   --dt-shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 16px 32px rgb(0 0 0 / 0.4);
-  --dt-shadow-overlay: 0 0 0 1px var(--dt-edge), 0 8px 16px rgb(0 0 0 / 0.35),
-    0 24px 48px rgb(0 0 0 / 0.45);
+  --dt-shadow-overlay: 0 0 0 1px var(--dt-edge), 0 8px 16px rgb(0 0 0 / 0.45),
+    0 24px 48px rgb(0 0 0 / 0.55);
   --dt-shadow-inset: inset 0 1px 2px rgb(0 0 0 / 0.4);
 }
 

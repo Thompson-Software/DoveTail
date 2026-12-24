@@ -27,7 +27,7 @@ const tones: Record<NonNullable<TimelineItem['tone']>, string> = {
 /** Vertical activity history — connected nodes with times. */
 export function Timeline({items, className}: TimelineProps) {
   return (
-    <ol className={cn('relative flex flex-col', className)}>
+    <ol className={cn('relative flex list-none flex-col p-0', className)}>
       {items.map((item, i) => (
         <li key={item.id} className="relative flex gap-3 pb-5 last:pb-0">
           {i < items.length - 1 && (

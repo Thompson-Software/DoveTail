@@ -84,7 +84,7 @@ export function Toast({toast, onDismiss, className, ref, ...rest}: ToastProps) {
       ref={ref}
       role="status"
       className={cn(
-        'pointer-events-auto flex w-80 items-start gap-3 rounded-lg border border-border bg-surface p-4 shadow-lg',
+        'pointer-events-auto flex w-80 items-start gap-3 rounded-lg bg-surface p-4 shadow-overlay',
         className,
       )}
       {...rest}>

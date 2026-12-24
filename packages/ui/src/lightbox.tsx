@@ -42,7 +42,7 @@ export function Lightbox({images, index, onIndexChange, className}: LightboxProp
       <img
         src={img.src}
         alt={img.alt}
-        className="max-h-full max-w-full rounded-lg object-contain shadow-lg"
+        className="max-h-full max-w-full rounded-lg object-contain shadow-overlay"
         onClick={(e) => e.stopPropagation()}
       />
       {images.length > 1 && (

@@ -60,7 +60,7 @@ export function CountdownTimer({to, onComplete, variant = 'segments', className}
         <span key={label} className="flex items-center gap-2">
           {i > 0 && <span aria-hidden="true" className="pb-4 text-lg font-semibold text-fg-subtle">:</span>}
           <span className="flex flex-col items-center gap-1">
-            <span className="flex h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-surface px-2 text-xl font-semibold tabular-nums text-fg shadow-xs">
+            <span className="flex h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-surface px-2 text-xl font-semibold tabular-nums text-fg">
               {pad(val)}
             </span>
             <span className="text-xs font-medium uppercase tracking-wide text-fg-subtle">{label}</span>

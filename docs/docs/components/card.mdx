@@ -4,8 +4,9 @@ title: Card
 
 import {Card} from '@dovetail/ui';
 
-The surface primitive — border, radius, and elevation from tokens. Compose content inside; add
-your own padding via `className` when the default `p-6` doesn't fit.
+The surface primitive — border, radius, and surface step from tokens. Cards are flat at rest
+(shadows mean floating — see Foundations → Elevation). Compose content inside; add your own
+padding via `className` when the default `p-6` doesn't fit.
 
 ## Usage
 
@@ -27,20 +28,20 @@ import {Badge} from '@dovetail/ui';
 <div className="grid max-w-2xl gap-4 sm:grid-cols-2">
   <Card>
     <div className="flex items-center justify-between">
-      <h3 className="font-semibold">Default</h3>
+      <h3 className="font-semibold">Surface</h3>
       <Badge tone="success">Live</Badge>
     </div>
     <p className="mt-2 text-sm text-fg-muted">
-      Surface, border, radius, and shadow all come from tokens.
+      The resting default — surface step plus border, flat in both themes.
     </p>
   </Card>
-  <Card className="shadow-md">
+  <Card className="bg-subtle">
     <div className="flex items-center justify-between">
-      <h3 className="font-semibold">Elevated</h3>
+      <h3 className="font-semibold">Sunken</h3>
       <Badge tone="info">New</Badge>
     </div>
     <p className="mt-2 text-sm text-fg-muted">
-      Override elevation with a utility — <code>shadow-md</code> still resolves to a token.
+      A <code>bg-subtle</code> step down — the tonal way to nest or de-emphasize.
     </p>
   </Card>
 </div>

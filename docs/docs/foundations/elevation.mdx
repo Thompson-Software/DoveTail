@@ -4,30 +4,52 @@ sidebar_position: 5
 
 # Elevation
 
-Shadows communicate layer, not decoration. If two elements sit at the same layer they get the same
-shadow; if a menu floats above a card, the difference is visible.
+Elevation in Dovetail is **tonal first, shadow second**. Elements separate through surface
+steps and borders; shadows are reserved for layers that physically float above the page. This is
+what keeps light and dark mode consistent — a shadow that is subtle in light mode is invisible
+on a near-black surface, but a border and a surface step read the same in both.
+
+## The rules
+
+1. **Resting elements are flat.** Cards, tables, panels, inputs and buttons sit on the page —
+   they separate through the surface ladder (`bg` → `surface` → `raised`) plus a `--dt-border`
+   hairline. No shadow.
+2. **Shadows mean floating.** Menus, popovers, dialogs, drawers, toasts, command palettes and
+   floating toolbars use `shadow-overlay` — and nothing else in the component library does.
+3. **`shadow-overlay` includes the border.** Its first layer is a `1px` `--dt-edge` ring, so
+   floating elements don't add a `border` class — the ring is the border. In dark mode the ring
+   does almost all of the separation work, since black-on-black shadows disappear.
+4. **Control mechanics are exempt.** The thumb of a switch, slider or segmented control keeps a
+   `shadow-xs` — that's a physical metaphor (the thumb rests above the track), not elevation
+   decoration.
 
 ## Tokens
 
-| Token | Light | Dark | Use |
+| Token | Use |
+| --- | --- |
+| `--dt-shadow-overlay` | Every floating layer — menus, dialogs, toasts, drawers |
+| `--dt-shadow-xs` | Control thumbs only (switch, slider, segmented control) |
+| `--dt-shadow-inset` | Pressed/recessed states |
+| `--dt-shadow-sm` / `-md` / `-lg` | Available for consumer use; the component library doesn't use them at rest |
+
+## The border ladder
+
+Borders are alpha-based in **both** modes so they adapt to whatever surface they sit on. Dark
+mode runs a slightly stronger ladder — light-on-dark contrast perception is lower, and the
+8%-white borders that look fine in Figma are invisible on a real near-black screen.
+
+| Token | Light | Dark | Role |
 | --- | --- | --- | --- |
-| `--dt-shadow-xs` | `0 1px 2px rgb(28 25 23 / .05)` | `0 1px 2px rgb(0 0 0 / .3)` | Subtle lift — inputs at rest, chips |
-| `--dt-shadow-sm` | `0 1px 2px …/.06, 0 2px 4px …/.04` | `0 1px 2px …/.3, 0 2px 4px …/.2` | Cards, raised buttons |
-| `--dt-shadow-md` | `0 1px 2px …/.05, 0 6px 16px …/.07` | `0 1px 2px …/.3, 0 6px 16px …/.35` | Hovered cards, dropdowns |
-| `--dt-shadow-lg` | `0 2px 4px …/.05, 0 16px 32px …/.1` | `0 2px 4px …/.3, 0 16px 32px …/.4` | Modals, large overlays |
-| `--dt-shadow-overlay` | hairline + `0 8px 16px …/.08, 0 24px 48px …/.12` | hairline + `0 8px 16px …/.35, 0 24px 48px …/.45` | Menus, popovers, dialogs |
-| `--dt-shadow-inset` | `inset 0 1px 2px …/.08` | `inset 0 1px 2px …/.4` | Pressed/recessed states |
+| `--dt-border` | 10% black | 14% white | Structural — cards, panels, inputs, tables |
+| `--dt-border-soft` | 6% black | 7% white | Hairlines — dividers, table rows, list separators |
+| `--dt-edge` | 8% black | 18% white | The overlay ring inside `shadow-overlay` |
 
-Light shadows tint with the warm neutral (`rgb(28 25 23 / …)`); dark shadows go deeper and rely
-more on `--dt-edge` hairlines for separation. Exact values live in `tokens.css`.
+## Why not shadows everywhere?
 
-## Rules
-
-- **Cards** get `--dt-shadow-sm` (or a `--dt-border` hairline — pick one per theme, don't stack
-  both heavily).
-- **Floating layers** (menus, popovers, dialogs) always use `--dt-shadow-overlay`.
-- **Never** stack shadows manually or invent `shadow-[…]` arbitrary values.
-- Shadows tint with the neutral ramp, not pure black — pure black shadows look dirty on warm
-  surfaces.
-- Elevation pairs with motion: raised elements enter with a small translate + fade on
-  `--dt-dur-2`, not a dramatic scale.
+- **They don't survive dark mode.** Black shadows on `#0c0a09` have nowhere darker to go.
+  Tonal steps and borders degrade gracefully; shadows don't.
+- **They don't scale.** If cards lift on hover, inputs lift at rest and menus float, you need
+  five distinguishable shadow depths and nobody can tell them apart. One floating shadow is
+  unambiguous.
+- **It's the modern reference look.** Linear, Vercel, Catalyst and UIStacks all use flat tonal
+  resting surfaces with shadows reserved for floating chrome.
