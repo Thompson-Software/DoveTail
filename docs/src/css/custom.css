@@ -190,6 +190,23 @@ html[data-theme='dark'] {
   }
 }
 
+
+/* Live playground: absolutely-positioned demo overlays (coachmarks, menus,
+   popovers) must render past the preview edge — the container's overflow:hidden
+   made them unreachable. It only existed for corner rounding, so the radius
+   moves onto the bg-filled edge pieces and content overflows visibly. */
+[class*='playgroundContainer'] {
+  overflow: visible;
+}
+[class*='playgroundContainer'] > [class*='playgroundHeader']:first-child {
+  border-start-start-radius: 6px;
+  border-start-end-radius: 6px;
+}
+[class*='playgroundContainer'] > [class*='playgroundPreview']:last-child {
+  border-end-start-radius: 6px;
+  border-end-end-radius: 6px;
+}
+
 /* Infima re-declares footer vars inside .footer--dark, which beats :root
    aliases — override at the class level. Token values self-resolve per mode,
    so the same declarations serve both themes. */

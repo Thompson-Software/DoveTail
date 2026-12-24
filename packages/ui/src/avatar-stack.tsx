@@ -6,7 +6,7 @@ export interface AvatarStackProps {
   users: {name: string; src?: string}[];
   /** Max avatars before the +N overflow chip. */
   max?: number;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   /** Trailing content — e.g. an invite IconButton. */
   trailing?: ReactNode;
   className?: string;
@@ -34,9 +34,10 @@ export function AvatarStack({users, max = 5, size = 'md', trailing, className}: 
             aria-label={`${overflow} more`}
             className={cn(
               'flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-fg-muted ring-2 ring-bg',
-              size === 'sm' && 'size-6 text-xs',
-              size === 'md' && 'size-8 text-xs',
-              size === 'lg' && 'size-10 text-sm',
+              size === 'sm' && 'size-8 text-xs',
+              size === 'md' && 'size-10 text-sm',
+              size === 'lg' && 'size-14 text-md',
+              size === 'xl' && 'size-20 text-lg',
             )}>
             +{overflow}
           </span>
