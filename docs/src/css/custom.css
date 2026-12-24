@@ -58,14 +58,15 @@ html[data-theme='dark'] {
   --ifm-menu-color: var(--dt-fg-muted);
   --ifm-blockquote-color: var(--dt-fg-muted);
 
-  /* footer — inverse-surface band, self-resolves per mode like the CtaBanner
-     block: dark warm stone in light mode, light stone in dark mode. Muted link
-     tones derive from the inverse fg so both directions keep AA contrast. */
-  --ifm-footer-background: var(--dt-inverse);
-  --ifm-footer-color: color-mix(in srgb, var(--dt-inverse-fg) 72%, transparent);
-  --ifm-footer-link-color: color-mix(in srgb, var(--dt-inverse-fg) 72%, transparent);
-  --ifm-footer-link-hover-color: var(--dt-inverse-fg);
-  --ifm-footer-title-color: var(--dt-inverse-fg);
+  /* footer — page chrome, not a destination: the canvas surface step plus the
+     normal foreground ladder, in both modes. The inverse-band treatment is for
+     content blocks (CtaBanner); chrome that flips light in dark mode reads as
+     a rendering bug, not a design choice. */
+  --ifm-footer-background: var(--dt-canvas);
+  --ifm-footer-color: var(--dt-fg-muted);
+  --ifm-footer-link-color: var(--dt-fg-muted);
+  --ifm-footer-link-hover-color: var(--dt-fg);
+  --ifm-footer-title-color: var(--dt-fg);
 
   /* sidebar links: 0.375rem padding lands at ~24px tall — the spacing token
      clears the tap-target floor and stays on the 4px scale */
@@ -190,12 +191,13 @@ html[data-theme='dark'] {
 }
 
 /* Infima re-declares footer vars inside .footer--dark, which beats :root
-   aliases — override at the class level. */
+   aliases — override at the class level. Token values self-resolve per mode,
+   so the same declarations serve both themes. */
 .footer--dark {
-  --ifm-footer-background-color: var(--dt-inverse);
-  --ifm-hero-background-color: var(--dt-inverse);
-  --ifm-footer-color: color-mix(in srgb, var(--dt-inverse-fg) 72%, transparent);
-  --ifm-footer-link-color: color-mix(in srgb, var(--dt-inverse-fg) 72%, transparent);
-  --ifm-footer-link-hover-color: var(--dt-inverse-fg);
-  --ifm-footer-title-color: var(--dt-inverse-fg);
+  --ifm-footer-background-color: var(--dt-canvas);
+  --ifm-footer-color: var(--dt-fg-muted);
+  --ifm-footer-link-color: var(--dt-fg-muted);
+  --ifm-footer-link-hover-color: var(--dt-fg);
+  --ifm-footer-title-color: var(--dt-fg);
+  border-top: 1px solid var(--dt-border-soft);
 }
