@@ -66,6 +66,7 @@ function auditPage() {
     smallTargets: [],
     missingAlt: [],
     focusIssues: [],
+    distortedShapes: [],
   };
 
   const vw = document.documentElement.clientWidth;
@@ -253,6 +254,42 @@ function auditPage() {
     }
   }
 
+  /* ---- distorted circular elements ----
+     Circular chrome (checkbox dots, avatars, swatches, stepper circles)
+     authored at equal width/height gets squashed into ellipses when it
+     participates in an over-constrained flex row without shrink-0.
+     Detection probes the compression directly: neutralize flex-shrink
+     and re-measure — if the element grows, it was squashed. This catches
+     real compression with no false positives from intentional pills. */
+  for (const el of document.querySelectorAll("body *")) {
+    if (el.closest("[inert]")) continue;
+    const s = getComputedStyle(el);
+    if (s.flexShrink === "0" || s.display === "none" || s.visibility === "hidden") continue;
+    const parent = el.parentElement;
+    if (!parent) continue;
+    const pd = getComputedStyle(parent).display;
+    if (pd !== "flex" && pd !== "inline-flex") continue;
+    const r = el.getBoundingClientRect();
+    // probe first — compression can crush an element below any size floor,
+    // so intent must be judged on the dimensions it *wants*, not the
+    // squashed ones it got.
+    el.style.flexShrink = "0";
+    const grown = el.getBoundingClientRect();
+    el.style.flexShrink = "";
+    const dw = grown.width - r.width;
+    const dh = grown.height - r.height;
+    if (dw < 1 && dh < 1) continue;
+    const gmin = Math.min(grown.width, grown.height);
+    const gmax = Math.max(grown.width, grown.height);
+    const radius = parseFloat(s.borderTopLeftRadius);
+    const circularIntent = radius >= gmin * 0.4;
+    if (!circularIntent || gmin < 4 || gmax > 96) continue;
+    push(findings.distortedShapes, {
+      detail: desc(el),
+      size: `${Math.round(r.width)}×${Math.round(r.height)}px, wants ${Math.round(grown.width)}×${Math.round(grown.height)} — add shrink-0`,
+    });
+  }
+
   /* ---- images ---- */
   for (const el of document.querySelectorAll("img")) {
     if (!isVisible(el)) continue;
@@ -279,6 +316,7 @@ const SEVERITY = {
   focusIssues: "warning",
   smallTargets: "warning",
   tinyText: "warning",
+  distortedShapes: "error",
 };
 
 for (const vpName of VIEWPORTS) {

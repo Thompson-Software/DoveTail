@@ -152,7 +152,7 @@ export function OnboardingChecklist({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'flex items-center justify-center rounded-full transition-colors motion-reduce:transition-none',
+                          'flex shrink-0 items-center justify-center rounded-full transition-colors motion-reduce:transition-none',
                           isDone ? 'bg-success text-inverse-fg' : isCurrent ? 'text-fg' : 'border-2 border-track text-transparent group-hover:border-fg-subtle hover:border-fg-subtle',
                         )}
                         style={{width: 18, height: 18}}>

@@ -27,6 +27,7 @@ Manually: copy a skill folder into your agent's skills directory. For Devin, tha
 | `dovetail-components` | Component API conventions, required states, accessibility rules, file layout. |
 | `dovetail-theming` | Light/dark mode, accent overrides, custom themes, FOUC prevention. |
 | `dovetail-check` | The page checker — a Playwright audit script plus the manual review checklist. The quality gate before "done." |
+| `dovetail-visual-quality` | The visual craft standard — zoomed inspection, geometric integrity, both-themes verification, and the anti-pattern catalog. |
 
 The core skill stays short on purpose; topic skills load only when a task touches them, so they
 take little context.

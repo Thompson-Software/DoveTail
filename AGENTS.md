@@ -64,15 +64,25 @@ Docs deps install with `npm --prefix docs install` (or `cd docs && npm install`)
 
 ## Verifying UI work
 
-After building or changing UI, run the page checker:
+UI work is not done until it is *visually* verified — measured, not glanced at. The rule:
 
-```bash
-node skills/dovetail-check/scripts/check-page.mjs http://localhost:3000
-```
+1. Run the page checker on every affected route. Zero errors, zero warnings — warnings are
+   findings, not noise:
 
-Requires `playwright` + `chromium` installed at the repo root (`npm i -D playwright &&
-npx playwright install chromium`) — the script resolves the package relative to itself. See
-`skills/dovetail-check/SKILL.md`.
+   ```bash
+   node skills/dovetail-check/scripts/check-page.mjs http://localhost:3000
+   ```
+
+   Requires `playwright` + `chromium` at the repo root. See `skills/dovetail-check/SKILL.md`.
+2. Follow the inspection routine in `skills/dovetail-visual-quality/SKILL.md`: screenshots at
+   2–3x zoom in **both themes**, crowded/narrow layout stress, every interactive state.
+3. Measure geometry that matters. Circular elements must render circular — width equals
+   height in `getBoundingClientRect()`. Any `rounded-full` element inside a flex layout needs
+   `shrink-0`, because flex compression squashes fixed-size circles into ellipses. The
+   checker catches live cases (`distortedShapes`); write the defense into the component.
+
+Do not report UI work complete with verification skipped or findings outstanding — say what
+is unverified instead.
 
 ## Git
 

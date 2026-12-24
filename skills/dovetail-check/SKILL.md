@@ -27,6 +27,8 @@ The script opens the page at 1440px and 390px in light and dark, and reports:
 - low-contrast text (WCAG ratio, flags < 4.5:1 / < 3:1 large)
 - interactive elements without an accessible name
 - interactive targets under 24×24px
+- squashed circular elements — round chrome compressed by crowded flex rows
+  (probes `flex-shrink` compression directly; fix is `shrink-0`)
 - images without `alt`
 - keyboard focus with no visible indicator
 - console errors and uncaught page errors
@@ -53,6 +55,8 @@ The script catches the measurable problems. These need eyes:
 - [ ] The screen reads correctly at 390px — nothing clipped, overlapping, or requiring
       horizontal scroll.
 - [ ] Light and dark both look intentional; no hardcoded colors fighting the theme.
+- [ ] Geometry is true at high zoom — circles circular, alignment exact. See
+      `dovetail-visual-quality` for the full inspection routine.
 - [ ] Spacing, radii, and shadows come from tokens — no stray hex/px values in classNames.
 - [ ] Empty, loading, and error states exist for every data-driven region.
 - [ ] Copy is plain and specific: no "Click here," no lorem ipsum left behind.

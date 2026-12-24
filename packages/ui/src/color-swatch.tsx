@@ -31,7 +31,7 @@ export function ColorSwatch({colors, value, defaultValue, onChange, size = 24, '
             onClick={() => { setInternal(color); onChange?.(color); }}
             style={{backgroundColor: color, width: size, height: size}}
             className={cn(
-              'cursor-pointer rounded-full transition-transform motion-reduce:transition-none',
+              'shrink-0 cursor-pointer rounded-full transition-transform motion-reduce:transition-none',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
               selected && 'ring-2 ring-accent ring-offset-2 ring-offset-bg',
             )}

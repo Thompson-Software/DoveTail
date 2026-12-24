@@ -33,7 +33,7 @@ export function AvatarStack({users, max = 5, size = 'md', trailing, className}: 
           <span
             aria-label={`${overflow} more`}
             className={cn(
-              'flex items-center justify-center rounded-full bg-muted font-medium text-fg-muted ring-2 ring-bg',
+              'flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-fg-muted ring-2 ring-bg',
               size === 'sm' && 'size-6 text-xs',
               size === 'md' && 'size-8 text-xs',
               size === 'lg' && 'size-10 text-sm',
