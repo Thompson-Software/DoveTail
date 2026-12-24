@@ -51,12 +51,19 @@ export function MegaMenu({trigger, sections, featured, className}: MegaMenuProps
         </svg>
       </button>
       {open && (
-        <div className="absolute left-1/2 top-full z-dropdown mt-2 w-[36rem] max-w-[90vw] -translate-x-1/2 rounded-xl border border-border bg-surface p-5 shadow-overlay">
-          <div className={cn('grid gap-6', featured ? 'grid-cols-[1fr_220px]' : 'grid-cols-2 sm:grid-cols-3')}>
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
+        <div className={cn(
+          'absolute left-1/2 top-full z-dropdown mt-2 max-w-[90vw] -translate-x-1/2 rounded-xl border border-border bg-surface p-5 shadow-overlay',
+          featured && sections.length >= 3 ? 'w-[44rem]' : 'w-[36rem]',
+        )}>
+          <div className="flex gap-6">
+            <div className={cn(
+              'grid flex-1 gap-5',
+              sections.length > 1 ? 'grid-cols-2' : 'grid-cols-1',
+              sections.length >= 3 && 'sm:grid-cols-3',
+            )}>
               {sections.map((section, i) => (
                 <div key={i} className="flex flex-col gap-1">
-                  <div className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-fg-subtle">{section.label}</div>
+                  <div className="whitespace-nowrap px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-fg-subtle">{section.label}</div>
                   {section.links.map((link) => (
                     <a
                       key={link.href + String(link.label)}
@@ -72,7 +79,7 @@ export function MegaMenu({trigger, sections, featured, className}: MegaMenuProps
                 </div>
               ))}
             </div>
-            {featured && <div className="border-l border-border-soft pl-5">{featured}</div>}
+            {featured && <div className="w-56 shrink-0 border-l border-border-soft pl-5">{featured}</div>}
           </div>
         </div>
       )}
