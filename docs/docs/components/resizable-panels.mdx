@@ -1,0 +1,24 @@
+---
+title: Resizable panels
+---
+
+Two panes with a draggable divider — editors, file browsers, split views. Keyboard arrows
+resize too (role=separator).
+
+## Usage
+
+````jsx live
+import {ResizablePanels} from '@dovetail/ui';
+
+<ResizablePanels
+  left={<div className="h-full bg-subtle p-4 text-sm text-fg-muted">File tree — drag the divider</div>}
+  right={<div className="h-full p-4 text-sm text-fg-muted">Editor pane</div>}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultSplit` | `number` | 50 | Initial left width % |
+| `minSplit / maxSplit` | `number` | 20 / 80 | Clamp range |

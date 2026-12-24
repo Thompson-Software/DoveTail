@@ -1,0 +1,31 @@
+---
+title: Contact card
+---
+
+Person tile — avatar, role, contact links, quick actions. For directories, team pages, and
+CRM sidebars.
+
+## Usage
+
+````jsx live
+import {ContactCard, IconButton} from '@dovetail/ui';
+
+<ContactCard
+  name="Jane Doe"
+  role="Design lead"
+  email="jane@acme.com"
+  actions={
+    <>
+      <IconButton aria-label="Email Jane" size="sm"><span>✉</span></IconButton>
+      <IconButton aria-label="Call Jane" size="sm"><span>☎</span></IconButton>
+    </>
+  }
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `actions` | `ReactNode` | — | Quick-action buttons |
+| `href` | `string` | — | Makes the name a link |

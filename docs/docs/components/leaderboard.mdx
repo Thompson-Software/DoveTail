@@ -1,0 +1,29 @@
+---
+title: Leaderboard
+---
+
+Ranked list — top 3 get medal-toned rank chips, the current user can be highlighted. For
+gamified stats and team standings.
+
+## Usage
+
+````jsx live
+import {Leaderboard} from '@dovetail/ui';
+
+<Leaderboard
+  highlightId="amy"
+  entries={[
+    {id: 'jane', name: 'Jane Doe', score: 2841, detail: '142 tasks'},
+    {id: 'amy', name: 'Amy Chen', score: 2733, detail: '138 tasks'},
+    {id: 'bob', name: 'Bob Kim', score: 2401, detail: '121 tasks'},
+    {id: 'eli', name: 'Eli Fox', score: 1980, detail: '99 tasks'},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `entries` | `LeaderboardEntry[]` | — | name, score, detail, avatarSrc |
+| `highlightId` | `string` | — | Current user row |

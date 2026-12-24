@@ -1,0 +1,28 @@
+---
+title: Commit graph
+---
+
+Git history visualization — connected nodes in lane colors with author avatars. For repo
+views, changelog pages, deploy contexts.
+
+## Usage
+
+````jsx live
+import {CommitGraph} from '@dovetail/ui';
+
+<CommitGraph
+  commits={[
+    {id: '1', message: 'Add usage meter component', author: 'Jane Doe', time: '2h ago', sha: 'a81f3c2', lane: 0},
+    {id: '2', message: 'Fix badge contrast on soft tints', author: 'Amy Chen', time: '5h ago', sha: 'b92e1d4', lane: 0},
+    {id: '3', message: 'Branch: feature/charts', author: 'Bob Kim', time: '1d ago', sha: 'c44a8f1', lane: 1},
+    {id: '4', message: 'Initial tokens pass', author: 'Jane Doe', time: '2d ago', sha: 'd17b3e9', lane: 0},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `commits` | `CommitNode[]` | — | message, author, time, sha, lane |
+| `lane` | `number` | 0 | Branch color lane |

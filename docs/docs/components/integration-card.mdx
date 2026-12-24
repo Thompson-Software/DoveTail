@@ -1,0 +1,37 @@
+---
+title: Integration card
+---
+
+Third-party app tile — connect flow, then a switch to enable/disable and a configure link.
+For integration directories and settings pages.
+
+## Usage
+
+````jsx live
+import {IntegrationCard} from '@dovetail/ui';
+
+<div className="flex flex-col gap-3">
+  <IntegrationCard
+    name="Slack"
+    category="Messaging"
+    description="Send notifications to channels and DMs."
+    icon={<span>💬</span>}
+    connected
+    href="#"
+  />
+  <IntegrationCard
+    name="Linear"
+    category="Issue tracking"
+    description="Sync tasks with your sprints."
+    icon={<span>▲</span>}
+    onConnect={() => {}}
+  />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `connected` | `boolean` | false | Shows switch + configure vs Connect |
+| `category` | `string` | — | Grouping label |

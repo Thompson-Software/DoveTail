@@ -1,0 +1,29 @@
+---
+title: Speed dial
+---
+
+Expandable floating action button — the primary action fans out labeled secondary actions.
+Closes on outside click.
+
+## Usage
+
+````jsx live
+import {SpeedDial} from '@dovetail/ui';
+
+<div className="flex h-48 items-end justify-center rounded-lg bg-subtle p-4">
+  <SpeedDial
+    actions={[
+      {id: 'doc', label: 'New document', icon: <span>📄</span>},
+      {id: 'folder', label: 'New folder', icon: <span>📁</span>},
+      {id: 'upload', label: 'Upload', icon: <span>⬆️</span>},
+    ]}
+  />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `actions` | `SpeedDialAction[]` | — | id, label, icon, onClick |
+| `direction` | `'up' | 'down' | 'left' | 'right'` | 'up' | Fan-out direction |

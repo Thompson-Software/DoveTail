@@ -1,0 +1,29 @@
+---
+title: Hover card
+---
+
+Rich preview on hover — user profiles, link previews, mention details. Like a Tooltip but for
+structured content.
+
+## Usage
+
+````jsx live
+import {Avatar, HoverCard} from '@dovetail/ui';
+
+<HoverCard trigger={<a href="#" className="font-medium text-accent-text underline">@jane</a>}>
+  <div className="flex flex-col gap-2">
+    <div className="flex items-center gap-2">
+      <Avatar name="Jane Doe" size="sm" />
+      <span className="text-sm font-semibold text-fg">Jane Doe</span>
+    </div>
+    <p className="text-xs text-fg-muted">Design lead — tokens, motion, a11y.</p>
+  </div>
+</HoverCard>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `trigger` | `ReactNode` | — | Hover target |
+| `delay` | `number` | 200 | ms before opening |

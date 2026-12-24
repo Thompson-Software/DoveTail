@@ -1,0 +1,28 @@
+---
+title: API key row
+---
+
+Key list row — masked value with reveal, copy, created/last-used metadata, scope badge, and
+revoke.
+
+## Usage
+
+````jsx live
+import {ApiKeyRow} from '@dovetail/ui';
+
+<ApiKeyRow
+  name="Production server"
+  keyValue="sk_live_4eC39HqLyjWDarjtT1zdp7dc"
+  scope="live"
+  created="Jan 4, 2026"
+  lastUsed="2h ago"
+  onRevoke={() => {}}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `keyValue` | `string` | — | Full key — only tail shows (required) |
+| `scope` | `string` | — | live/test badge |

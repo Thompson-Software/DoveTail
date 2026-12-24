@@ -1,0 +1,30 @@
+---
+title: Kbd
+---
+
+Keyboard key chip — shortcuts in menus, docs, command palettes. Use for modifiers and keys:
+⌘ ⇧ ⌥ ⌃ or platform-specific labels.
+
+## Usage
+
+````jsx live
+import {Kbd} from '@dovetail/ui';
+
+<div className="flex flex-wrap items-center gap-4">
+  <span className="flex items-center gap-1 text-sm text-fg-muted">
+    Save <Kbd>⌘</Kbd><Kbd>S</Kbd>
+  </span>
+  <span className="flex items-center gap-1 text-sm text-fg-muted">
+    Search <Kbd>/</Kbd>
+  </span>
+  <span className="flex items-center gap-1 text-sm text-fg-muted">
+    Palette <Kbd>⌘</Kbd><Kbd>K</Kbd>
+  </span>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Key label |

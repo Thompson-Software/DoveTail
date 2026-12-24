@@ -1,0 +1,28 @@
+---
+title: Test results
+---
+
+Test run output — pass/fail rows with durations, failure details, and a summary header that
+flips green/red.
+
+## Usage
+
+````jsx live
+import {TestResults} from '@dovetail/ui';
+
+<TestResults
+  results={[
+    {id: '1', name: 'tokens resolve in both themes', status: 'success', duration: '12ms'},
+    {id: '2', name: 'badge text meets contrast', status: 'success', duration: '8ms'},
+    {id: '3', name: 'dialog traps focus', status: 'danger', duration: '31ms', detail: 'Expected focus on first button, got body'},
+    {id: '4', name: 'slider clamps to min/max', status: 'pending'},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `results` | `TestResult[]` | — | name, status, duration, detail |
+| `summary` | `ReactNode` | computed | Override the header |

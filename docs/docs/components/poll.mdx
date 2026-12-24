@@ -1,0 +1,29 @@
+---
+title: Poll
+---
+
+One-question polls — vote once and results animate in as percentage bars with your pick
+highlighted.
+
+## Usage
+
+````jsx live
+import {Poll} from '@dovetail/ui';
+
+<Poll
+  question="Which token layer should ship next?"
+  options={[
+    {id: 'charts', label: 'Charts', votes: 14},
+    {id: 'forms', label: 'Advanced forms', votes: 9},
+    {id: 'ai', label: 'AI chat kit', votes: 21},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `PollOption[]` | — | id, label, votes |
+| `closed` | `boolean` | false | Results-only mode |
+| `onVote` | `(id) => void` | — | Vote callback |

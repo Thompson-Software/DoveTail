@@ -1,0 +1,33 @@
+---
+title: Context menu
+---
+
+Right-click menus — reuses the DropdownMenu item family. Positions at the cursor and closes on
+click, Escape, or scroll.
+
+## Usage
+
+````jsx live
+import {ContextMenu, ContextMenuItem, ContextMenuSeparator} from '@dovetail/ui';
+
+<ContextMenu
+  menu={
+    <>
+      <ContextMenuItem>Rename</ContextMenuItem>
+      <ContextMenuItem>Duplicate</ContextMenuItem>
+      <ContextMenuSeparator />
+      <ContextMenuItem destructive>Delete</ContextMenuItem>
+    </>
+  }
+>
+  <div className="flex h-24 w-full max-w-sm items-center justify-center rounded-lg border border-dashed border-border text-sm text-fg-muted">
+    Right-click anywhere in this box
+  </div>
+</ContextMenu>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `menu` | `ReactNode` | — | ContextMenuItem / Separator / Label content |

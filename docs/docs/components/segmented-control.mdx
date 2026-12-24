@@ -1,0 +1,43 @@
+---
+title: Segmented control
+---
+
+iOS-style segmented picker for 2–5 mutually exclusive options — view modes, time ranges. Uses
+radiogroup semantics with real radio inputs.
+
+## Usage
+
+````jsx live
+import {SegmentedControl} from '@dovetail/ui';
+
+<SegmentedControl
+  aria-label="View"
+  options={[
+    {value: 'day', label: 'Day'},
+    {value: 'week', label: 'Week'},
+    {value: 'month', label: 'Month'},
+  ]}
+/>
+````
+
+## With icons
+
+````jsx live
+import {SegmentedControl} from '@dovetail/ui';
+
+<SegmentedControl
+  aria-label="Layout"
+  options={[
+    {value: 'list', label: 'List', icon: <span>☰</span>},
+    {value: 'grid', label: 'Grid', icon: <span>⊞</span>},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `SegmentedControlOption[]` | — | value, label, icon, disabled |
+| `size` | `'sm' | 'md'` | 'md' | Density |
+| `fullWidth` | `boolean` | false | Stretch to container |

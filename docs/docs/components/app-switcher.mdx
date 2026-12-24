@@ -1,0 +1,31 @@
+---
+title: App switcher
+---
+
+Google-apps-style grid launcher — a popover of app tiles. The current app gets an accent ring.
+
+## Usage
+
+````jsx live
+import {AppSwitcher, IconButton} from '@dovetail/ui';
+
+<AppSwitcher
+  current="mail"
+  trigger={<IconButton aria-label="Apps" tooltip={null}><span className="text-lg">⊞</span></IconButton>}
+  apps={[
+    {id: 'mail', name: 'Mail', icon: <span>✉</span>},
+    {id: 'cal', name: 'Calendar', icon: <span>▦</span>},
+    {id: 'docs', name: 'Docs', icon: <span>▤</span>},
+    {id: 'chat', name: 'Chat', icon: <span>◍</span>},
+    {id: 'meet', name: 'Meet', icon: <span>▷</span>},
+    {id: 'drive', name: 'Drive', icon: <span>△</span>},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `apps` | `AppSwitcherApp[]` | — | id, name, icon, href/onClick |
+| `current` | `string` | — | Active app id |

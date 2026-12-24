@@ -1,0 +1,32 @@
+---
+title: Date picker
+---
+
+Calendar popover date input — the trigger shows the formatted date, the panel is a full month
+grid. MonthCalendar also exports standalone for inline use.
+
+## Usage
+
+````jsx live
+import {DatePicker} from '@dovetail/ui';
+
+<DatePicker aria-label="Due date" />
+````
+
+## Standalone month grid
+
+````jsx live
+import {MonthCalendar} from '@dovetail/ui';
+
+<div className="w-fit rounded-lg border border-border bg-surface p-3">
+  <MonthCalendar value={new Date()} onSelect={() => {}} />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `format` | `(date) => string` | locale MMM d, yyyy | Trigger formatter |
+| `placeholder` | `string` | 'Pick a date' | Empty trigger text |
+| `MonthCalendar.value` | `Date` | — | Selected date |

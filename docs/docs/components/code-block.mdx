@@ -1,0 +1,29 @@
+---
+title: Code block
+---
+
+Static code display — header bar with language tag and copy button, optional line numbers.
+Syntax highlighting is intentionally your choice (or none — plain reads fine).
+
+## Usage
+
+````jsx live
+import {CodeBlock} from '@dovetail/ui';
+
+<CodeBlock
+  title="tokens.css"
+  language="css"
+  code={`:root {
+  --dt-accent: #ea580c;
+  --dt-radius-md: 8px;
+}`}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `code` | `string` | — | Raw source for copy + line numbers |
+| `language` | `string` | — | Tag in the header |
+| `hideLineNumbers` | `boolean` | false | Plain rendering |

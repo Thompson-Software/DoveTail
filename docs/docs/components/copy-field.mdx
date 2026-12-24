@@ -1,0 +1,23 @@
+---
+title: Copy field
+---
+
+Read-only value in a mono chip with copy — API keys, IDs, webhook URLs. masked truncates the
+middle for secrets.
+
+## Usage
+
+````jsx live
+import {CopyField} from '@dovetail/ui';
+
+<div className="flex flex-col gap-3">
+  <CopyField value="https://api.acme.com/webhooks/inbound" label="Webhook" />
+  <CopyField value="sk_live_4eC39HqLyjWDarjtT1zdp7dc" masked label="API key" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `masked` | `boolean` | false | Truncate middle with bullets |

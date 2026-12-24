@@ -1,0 +1,41 @@
+---
+title: Dropdown menu
+---
+
+Action menus anchored to a trigger — item keyboard navigation (arrows), labels, separators, and
+destructive items. Composes with any Button or IconButton trigger.
+
+## Usage
+
+````jsx live
+import {Button, DropdownMenu, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator} from '@dovetail/ui';
+
+<DropdownMenu trigger={<Button variant="secondary">Actions</Button>}>
+  <DropdownMenuLabel>Project</DropdownMenuLabel>
+  <DropdownMenuItem>Rename…</DropdownMenuItem>
+  <DropdownMenuItem>Duplicate</DropdownMenuItem>
+  <DropdownMenuItem>Archive</DropdownMenuItem>
+  <DropdownMenuSeparator />
+  <DropdownMenuItem destructive>Delete…</DropdownMenuItem>
+</DropdownMenu>
+````
+
+## With icons & hints
+
+````jsx live
+import {DropdownMenu, DropdownMenuItem, IconButton} from '@dovetail/ui';
+
+<DropdownMenu trigger={<IconButton aria-label="More" tooltip={null}>⋮</IconButton>}>
+  <DropdownMenuItem icon={<span>✏️</span>}>Edit</DropdownMenuItem>
+  <DropdownMenuItem icon={<span>📋</span>}>Copy link</DropdownMenuItem>
+  <DropdownMenuItem disabled>Move (soon)</DropdownMenuItem>
+</DropdownMenu>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `trigger` | `ReactElement` | — | Toggle element |
+| `align` | `'start' | 'end'` | 'start' | Edge alignment |
+| `DropdownMenuItem.destructive` | `boolean` | false | Danger-colored item |

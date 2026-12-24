@@ -1,0 +1,26 @@
+---
+title: Floating toolbar
+---
+
+Detached pill toolbar — contextual editing actions, selection tools. Position it yourself with
+className; contents are usually IconButtons and separators.
+
+## Usage
+
+````jsx live
+import {FloatingToolbar, IconButton} from '@dovetail/ui';
+
+<div className="relative h-32 rounded-lg border border-border bg-subtle p-4">
+  <FloatingToolbar className="absolute bottom-3 left-1/2 -translate-x-1/2">
+    <IconButton aria-label="Bold" tooltip="Bold" size="sm"><strong>B</strong></IconButton>
+    <IconButton aria-label="Italic" tooltip="Italic" size="sm"><em>I</em></IconButton>
+    <IconButton aria-label="Underline" tooltip="Underline" size="sm"><u>U</u></IconButton>
+  </FloatingToolbar>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Toolbar controls |

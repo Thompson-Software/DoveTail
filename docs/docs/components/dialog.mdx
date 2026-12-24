@@ -1,0 +1,47 @@
+---
+title: Dialog
+---
+
+Modal dialogs interrupt for focused decisions — confirmations, forms, destructive choices. Focus
+moves inside on open, is trapped while open, and returns to the trigger on close. Escape and
+backdrop clicks dismiss.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {Button, Dialog} from '@dovetail/ui';
+
+function Demo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open dialog</Button>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Delete project?"
+        description="This removes the project and all its data. There is no undo."
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="danger" onClick={() => setOpen(false)}>Delete</Button>
+          </>
+        }
+      />
+    </>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Controlled open state (required) |
+| `onOpenChange` | `(open: boolean) => void` | — | Escape/backdrop/close dismissals |
+| `title` | `ReactNode` | — | Header — wired to aria-labelledby |
+| `description` | `ReactNode` | — | Subtext — wired to aria-describedby |
+| `footer` | `ReactNode` | — | Actions row, usually Buttons |
+| `size` | `'sm' | 'md' | 'lg'` | 'md' | Max width of the panel |

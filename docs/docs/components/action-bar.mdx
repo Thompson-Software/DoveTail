@@ -1,0 +1,26 @@
+---
+title: Action bar
+---
+
+Contextual bulk-action bar — inverse-styled pill that appears when items are selected, usually
+fixed bottom-center over a table or list.
+
+## Usage
+
+````jsx live
+import {ActionBar, Button} from '@dovetail/ui';
+
+<div className="rounded-lg bg-subtle p-6">
+  <ActionBar leading="3 selected">
+    <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Archive</Button>
+    <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Label</Button>
+    <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Delete</Button>
+  </ActionBar>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `leading` | `ReactNode` | — | Selection count or label |

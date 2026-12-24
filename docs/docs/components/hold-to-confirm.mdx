@@ -1,0 +1,24 @@
+---
+title: Hold to confirm
+---
+
+Press-and-hold for irreversible actions — the fill sweeps across while held and fires onConfirm
+when full. Releasing early resets, making accidents nearly impossible.
+
+## Usage
+
+````jsx live
+import {HoldToConfirm} from '@dovetail/ui';
+
+<div className="flex items-center gap-3">
+  <HoldToConfirm onConfirm={() => {}}>Hold to delete</HoldToConfirm>
+  <HoldToConfirm variant="primary" duration={2000} onConfirm={() => {}}>Hold 2s</HoldToConfirm>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `duration` | `number` | 1200 | ms the button must be held |
+| `variant` | `'primary' | 'danger'` | 'danger' | Button color |

@@ -1,0 +1,31 @@
+---
+title: Popover
+---
+
+Anchored floating panel for rich content — filters, pickers, menus of actions. Closes on outside
+click and Escape. The trigger's onClick is composed, so pass a real Button.
+
+## Usage
+
+````jsx live
+import {Button, Input, Popover} from '@dovetail/ui';
+
+<Popover
+  trigger={<Button variant="secondary">Open popover</Button>}
+>
+  <div className="flex w-56 flex-col gap-2 p-1">
+    <span className="text-sm font-medium text-fg">Dimensions</span>
+    <Input aria-label="Width" placeholder="Width" />
+    <Input aria-label="Height" placeholder="Height" />
+  </div>
+</Popover>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `trigger` | `ReactElement` | — | Interactive element — onClick is composed |
+| `side` | `'top' | 'bottom'` | 'bottom' | Which side of the trigger |
+| `align` | `'start' | 'center' | 'end'` | 'start' | Horizontal alignment |
+| `open` | `boolean` | — | Controlled state (omit for uncontrolled) |

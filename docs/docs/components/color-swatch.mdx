@@ -1,0 +1,24 @@
+---
+title: Color swatch
+---
+
+Color dot row — themes, variants, labels. Selection gets an accent ring; colors are arbitrary
+CSS values.
+
+## Usage
+
+````jsx live
+import {ColorSwatch} from '@dovetail/ui';
+
+<ColorSwatch
+  colors={['#ea580c', '#16a34a', '#2563eb', '#dc2626', '#78716c', '#1c1917']}
+  defaultValue="#2563eb"
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `colors` | `string[]` | — | CSS color values |
+| `size` | `number` | 24 | Swatch diameter in px |

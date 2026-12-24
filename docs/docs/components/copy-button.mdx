@@ -1,0 +1,24 @@
+---
+title: Copy button
+---
+
+Copy-to-clipboard with confirmation — swaps to a check for a moment. Handles the clipboard
+fallback for older browsers.
+
+## Usage
+
+````jsx live
+import {CopyButton} from '@dovetail/ui';
+
+<div className="flex items-center gap-4">
+  <CopyButton value="npm install @dovetail/ui" />
+  <CopyButton value="hello" variant="secondary" size="md" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Text written to clipboard (required) |
+| `timeout` | `number` | 1500 | ms the confirmation shows |

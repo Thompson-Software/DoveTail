@@ -1,0 +1,40 @@
+---
+title: Empty state
+---
+
+Zero-data placeholder — first-run screens, empty search results, cleared lists. Always offer
+the next action: create, import, or learn more.
+
+## Usage
+
+````jsx live
+import {Button, EmptyState} from '@dovetail/ui';
+
+<EmptyState
+  icon={<span className="text-xl">▦</span>}
+  title="No projects yet"
+  description="Projects group your work — create the first one to get going."
+  action={<Button size="sm">New project</Button>}
+  secondaryAction={<Button size="sm" variant="ghost">Import</Button>}
+/>
+````
+
+## Compact
+
+````jsx live
+import {EmptyState} from '@dovetail/ui';
+
+<EmptyState
+  size="sm"
+  title="No results"
+  description="Try different keywords or clear the filters."
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Heading (required) |
+| `action / secondaryAction` | `ReactNode` | — | Call to action |
+| `size` | `'sm' | 'md'` | 'md' | Padding scale |

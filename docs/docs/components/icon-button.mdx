@@ -1,0 +1,40 @@
+---
+title: Icon button
+---
+
+Square icon-only buttons for toolbars and compact actions. An accessible label is required —
+it also becomes the default tooltip. Pass tooltip={null} in dense UIs to opt out.
+
+## Variants
+
+````jsx live
+import {IconButton} from '@dovetail/ui';
+
+<div className="flex items-center gap-2">
+  <IconButton variant="primary" aria-label="Add"><span aria-hidden="true">＋</span></IconButton>
+  <IconButton variant="secondary" aria-label="Edit"><span aria-hidden="true">✎</span></IconButton>
+  <IconButton variant="ghost" aria-label="Settings"><span aria-hidden="true">⚙</span></IconButton>
+  <IconButton variant="danger" aria-label="Delete"><span aria-hidden="true">✕</span></IconButton>
+</div>
+````
+
+## Sizes
+
+````jsx live
+import {IconButton} from '@dovetail/ui';
+
+<div className="flex items-center gap-2">
+  <IconButton size="sm" aria-label="Small"><span aria-hidden="true">★</span></IconButton>
+  <IconButton size="md" aria-label="Medium"><span aria-hidden="true">★</span></IconButton>
+  <IconButton size="lg" aria-label="Large"><span aria-hidden="true">★</span></IconButton>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | — | Required — accessible name and default tooltip |
+| `variant` | `'primary' | 'secondary' | 'ghost' | 'danger'` | 'ghost' | Visual weight |
+| `size` | `'sm' | 'md' | 'lg'` | 'md' | 8/10/12 (32–48px) square |
+| `tooltip` | `ReactNode | null` | aria-label | null opts out of the tooltip |

@@ -1,0 +1,24 @@
+---
+title: Likert scale
+---
+
+Survey agreement scale — graduated circles between two end labels. For NPS-style questions
+and satisfaction surveys.
+
+## Usage
+
+````jsx live
+import {LikertScale} from '@dovetail/ui';
+
+<div className="flex flex-col gap-3">
+  <span className="text-sm font-medium text-fg">The docs were easy to follow</span>
+  <LikertScale labels={['Disagree', 'Agree']} aria-label="The docs were easy to follow" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `points` | `number` | 5 | Scale points |
+| `labels` | `[string, string]` | ['Disagree','Agree'] | End labels |

@@ -1,0 +1,28 @@
+---
+title: Filter chips
+---
+
+Horizontal filter toggles for lists and tables — statuses, categories, tags. Optional counts
+show result volume per filter.
+
+## Usage
+
+````jsx live
+import {FilterChips} from '@dovetail/ui';
+
+<FilterChips
+  chips={[
+    {id: 'open', label: 'Open', count: 12},
+    {id: 'progress', label: 'In progress', count: 5},
+    {id: 'review', label: 'In review', count: 3},
+    {id: 'done', label: 'Done', count: 48},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `chips` | `FilterChip[]` | — | id, label, icon, count, disabled |
+| `selection` | `'single' | 'multiple'` | 'multiple' | Single makes it radio-like |

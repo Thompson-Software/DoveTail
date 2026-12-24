@@ -1,0 +1,24 @@
+---
+title: Quantity stepper
+---
+
+Numeric stepper with −/+ buttons — cart quantities, seat counts. Clamps to min/max and exposes
+spinbutton semantics.
+
+## Usage
+
+````jsx live
+import {QuantityStepper} from '@dovetail/ui';
+
+<div className="flex items-center gap-4">
+  <QuantityStepper defaultValue={1} aria-label="Tickets" />
+  <QuantityStepper defaultValue={2} min={1} max={8} aria-label="Guests" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `min / max / step` | `number` | 0 / 99 / 1 | Range config |
+| `onChange` | `(value) => void` | — | Change callback |

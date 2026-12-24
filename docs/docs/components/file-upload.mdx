@@ -1,0 +1,34 @@
+---
+title: File upload
+---
+
+Drag-and-drop zone — files are handed to onFiles; the upload itself is your app's job. Pair
+with UploadQueue to show progress.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {FileUpload} from '@dovetail/ui';
+
+function Demo() {
+  const [files, setFiles] = useState([]);
+  return (
+    <div className="flex flex-col gap-3">
+      <FileUpload multiple hint="PNG, JPG, PDF up to 10MB" onFiles={(f) => setFiles(f.map((x) => x.name))} />
+      {files.length > 0 && (
+        <span className="text-sm text-fg-muted">Got: {files.join(', ')}</span>
+      )}
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `accept` | `string` | — | MIME/glob filter |
+| `multiple` | `boolean` | false | Allow multiple files |
+| `onFiles` | `(files: File[]) => void` | — | Files dropped/picked |

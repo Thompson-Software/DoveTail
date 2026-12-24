@@ -1,0 +1,59 @@
+---
+title: Drawer
+---
+
+Edge-anchored panel — side sheet for details/settings, bottom sheet for mobile-style actions.
+Escape and backdrop dismiss; body scroll locks while open.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {Button, Drawer, Input, Textarea} from '@dovetail/ui';
+
+function Demo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open drawer</Button>
+      <Drawer open={open} onOpenChange={setOpen} title="Project settings" description="Changes save automatically.">
+        <div className="flex flex-col gap-4">
+          <Input aria-label="Project name" defaultValue="Acme website" />
+          <Textarea aria-label="Description" defaultValue="Marketing site rebuild" />
+        </div>
+      </Drawer>
+    </>
+  );
+}
+render(<Demo />);
+````
+
+## Sides
+
+````jsx live noInline
+import {useState} from 'react';
+import {Button, Drawer} from '@dovetail/ui';
+
+function Demo() {
+  const [side, setSide] = useState(null);
+  return (
+    <div className="flex gap-2">
+      {['left', 'right', 'bottom'].map((s) => (
+        <Button key={s} variant="secondary" onClick={() => setSide(s)}>{s}</Button>
+      ))}
+      <Drawer open={side != null} onOpenChange={() => setSide(null)} side={side ?? 'right'} title="Details">
+        Panel content slides in from the {side}.
+      </Drawer>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `'left' | 'right' | 'bottom'` | 'right' | Edge the panel anchors to |
+| `title` | `ReactNode` | — | Header text |
+| `footer` | `ReactNode` | — | Pinned bottom actions |

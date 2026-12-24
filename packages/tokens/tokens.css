@@ -103,6 +103,14 @@
   --shadow-overlay: var(--dt-shadow-overlay);
   --shadow-inset: var(--dt-shadow-inset);
 
+  /* z-index */
+  --z-dropdown: var(--dt-z-dropdown);
+  --z-sticky: var(--dt-z-sticky);
+  --z-overlay: var(--dt-z-overlay);
+  --z-modal: var(--dt-z-modal);
+  --z-toast: var(--dt-z-toast);
+  --z-tooltip: var(--dt-z-tooltip);
+
   /* layout — MUST stay literal: var() is not valid inside @media queries,
      so breakpoint utilities can't reference --dt-bp-* at runtime. Values
      match the --dt-bp-* tokens (which remain for manual media queries). */

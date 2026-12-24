@@ -1,0 +1,25 @@
+---
+title: Slider
+---
+
+Range input with an accent-filled track — volume, price ranges, zoom levels. showValue adds a
+live formatted readout.
+
+## Usage
+
+````jsx live
+import {Slider} from '@dovetail/ui';
+
+<div className="flex flex-col gap-4">
+  <Slider aria-label="Volume" defaultValue={40} showValue />
+  <Slider aria-label="Price" defaultValue={70} min={0} max={500} showValue format={(v) => `$${v}`} />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `min / max / step` | `number` | 0 / 100 / 1 | Range config |
+| `showValue` | `boolean` | false | Readout at the end |
+| `format` | `(v) => string` | String(v) | Readout formatter |

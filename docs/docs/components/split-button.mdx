@@ -1,0 +1,33 @@
+---
+title: Split button
+---
+
+A primary action with an attached menu — "Save" plus "Save as draft / Save and close". The
+chevron segment opens a DropdownMenu.
+
+## Usage
+
+````jsx live
+import {DropdownMenuItem, SplitButton} from '@dovetail/ui';
+
+<SplitButton
+  menu={
+    <>
+      <DropdownMenuItem>Save as draft</DropdownMenuItem>
+      <DropdownMenuItem>Save and close</DropdownMenuItem>
+      <DropdownMenuItem>Save as template</DropdownMenuItem>
+    </>
+  }
+  onClick={() => {}}
+>
+  Save
+</SplitButton>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `menu` | `ReactNode` | — | DropdownMenuItem content |
+| `variant` | `'primary' | 'secondary' | 'danger'` | 'primary' | Both segments share it |
+| `onClick` | `() => void` | — | Primary action |

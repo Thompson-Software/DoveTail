@@ -1,0 +1,26 @@
+---
+title: Priority icon
+---
+
+Signal-bars priority glyph — issue trackers and task lists. Urgent burns red, low fades to
+neutral.
+
+## Usage
+
+````jsx live
+import {PriorityIcon} from '@dovetail/ui';
+
+<div className="flex items-center gap-4">
+  <PriorityIcon priority="urgent" />
+  <PriorityIcon priority="high" />
+  <PriorityIcon priority="medium" />
+  <PriorityIcon priority="low" />
+  <PriorityIcon priority="none" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `priority` | `'urgent' | 'high' | 'medium' | 'low' | 'none'` | — | Bar count + color |

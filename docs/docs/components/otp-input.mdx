@@ -1,0 +1,31 @@
+---
+title: OTP input
+---
+
+One-time-code boxes — auto-advance on type, Backspace retreats, paste fills everything.
+onComplete fires when all digits are in.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {OtpInput} from '@dovetail/ui';
+
+function Demo() {
+  const [code, setCode] = useState('');
+  return (
+    <div className="flex flex-col gap-2">
+      <OtpInput length={6} onComplete={(v) => setCode(v)} aria-label="Verification code" />
+      {code && <span className="text-sm text-success-text">Complete: {code}</span>}
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `length` | `number` | 6 | Digit count |
+| `onComplete` | `(value) => void` | — | All digits filled |

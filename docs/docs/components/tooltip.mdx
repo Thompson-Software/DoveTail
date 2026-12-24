@@ -1,0 +1,29 @@
+---
+title: Tooltip
+---
+
+Short hints on hover/focus — icon buttons, truncated labels, keyboard shortcut hints. Appears
+after a configurable delay; never use for essential content.
+
+## Usage
+
+````jsx live
+import {Button, Tooltip} from '@dovetail/ui';
+
+<div className="flex flex-wrap items-center gap-6 p-4">
+  <Tooltip content="Save (⌘S)">
+    <Button variant="secondary">Hover me</Button>
+  </Tooltip>
+  <Tooltip content="Copied to clipboard" side="bottom">
+    <Button variant="ghost">Bottom</Button>
+  </Tooltip>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `content` | `ReactNode` | — | Hint text (required) |
+| `side` | `'top' | 'bottom' | 'left' | 'right'` | 'top' | Preferred position |
+| `delay` | `number` | 300 | ms before appearing |

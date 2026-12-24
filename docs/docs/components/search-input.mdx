@@ -1,0 +1,34 @@
+---
+title: Search input
+---
+
+Search field with leading magnifier and a clear button. Hides the native webkit cancel button
+in favor of a token-styled one.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {SearchInput} from '@dovetail/ui';
+
+function Demo() {
+  const [q, setQ] = useState('');
+  return (
+    <SearchInput
+      aria-label="Search projects"
+      placeholder="Search projects…"
+      value={q}
+      onChange={(e) => setQ(e.target.value)}
+      onClear={() => setQ('')}
+    />
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'sm' | 'md' | 'lg'` | 'md' | Control density |
+| `onClear` | `() => void` | — | × button callback |

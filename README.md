@@ -15,7 +15,7 @@ the same grid, so interfaces stay consistent and easy to understand.
   `skills/`.
 - **Docs** — this site, on GitHub Pages. **Ships today** in `docs/`.
 - **React components** — one file per component, TypeScript + Tailwind CSS v4, owned by you.
-  **Ships today** in `packages/ui` — 20 components (forms, feedback, navigation, data display).
+  **Ships today** in `packages/ui` — 106 components across actions, text entry, choice, navigation, overlays, feedback, data display, and developer tools.
 - **Blocks** — assembled sections (nav, hero, features, pricing, footer, auth card, stats,
   empty states) built from the components. **Ships today** in `packages/blocks`.
 - **Templates** — full-page compositions (sign-in, dashboard) with live previews in the docs.

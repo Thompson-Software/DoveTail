@@ -180,7 +180,7 @@ const FAQS = [
   },
   {
     q: 'How is this different from shadcn/ui?',
-    a: 'Same copy-paste ownership model, but Dovetail ships the full vertical: a written token spec, 20 components, assembled blocks, page templates, and agent skills — closer to Bootstrap’s batteries-included consistency.',
+    a: 'Same copy-paste ownership model, but Dovetail ships the full vertical: a written token spec, 106 components, assembled blocks, page templates, and agent skills — closer to Bootstrap’s batteries-included consistency.',
   },
   {
     q: 'Can my AI agent build with it?',
@@ -210,7 +210,7 @@ export function FinalCta() {
     <section className={`${styles.section} border-t border-border-soft`}>
       <div className="mx-auto max-w-3xl px-4 text-center">
         <h2 className={styles.finalCtaTitle}>
-          20 components. 12 blocks. 2 templates. One token system.
+          106 components. 12 blocks. 9 templates. One token system.
         </h2>
         <p className={styles.finalCtaSub}>
           Everything on this page is live source from the repo — MIT licensed,

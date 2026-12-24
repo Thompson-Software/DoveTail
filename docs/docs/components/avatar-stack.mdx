@@ -1,0 +1,28 @@
+---
+title: Avatar stack
+---
+
+Overlapping avatar cluster — presence, assignees, collaborators. Overflow collapses into a
++N chip.
+
+## Usage
+
+````jsx live
+import {AvatarStack} from '@dovetail/ui';
+
+<AvatarStack
+  users={[
+    {name: 'Jane Doe'}, {name: 'John Smith'}, {name: 'Amy Chen'},
+    {name: 'Bob Kim'}, {name: 'Eli Fox'}, {name: 'Mia Ray'}, {name: 'Tom Ash'},
+  ]}
+  max={4}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `users` | `{name, src?}[]` | — | People to show |
+| `max` | `number` | 5 | Avatars before +N |
+| `size` | `'sm' | 'md' | 'lg'` | 'md' | Avatar size |

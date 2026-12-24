@@ -1,0 +1,26 @@
+---
+title: Usage meter
+---
+
+Quota bar — plan limits, storage, seats. Shifts to warning/danger as usage approaches the cap;
+pair with an upgrade action.
+
+## Usage
+
+````jsx live
+import {Button, UsageMeter} from '@dovetail/ui';
+
+<div className="flex flex-col gap-5">
+  <UsageMeter label="Projects" value={3} max={10} />
+  <UsageMeter label="Storage" value={7.2} max={10} unit="GB" />
+  <UsageMeter label="Seats" value={19} max={20} action={<Button size="sm" variant="ghost" className="h-7 px-2 text-xs">Upgrade</Button>} />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value / max` | `number` | — | Usage and quota (required) |
+| `unit` | `string` | — | GB, seats, projects… |
+| `warnAt / dangerAt` | `number` | 70 / 90 | Percent thresholds |

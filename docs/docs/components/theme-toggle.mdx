@@ -1,0 +1,24 @@
+---
+title: Theme toggle
+---
+
+Light/dark switcher that toggles both .dark and [data-theme] on the root — so class- and
+attribute-based consumers both work. Tracks external changes via MutationObserver.
+
+## Usage
+
+````jsx live
+import {ThemeToggle} from '@dovetail/ui';
+
+<div className="flex items-center gap-2">
+  <ThemeToggle />
+  <span className="text-sm text-fg-muted">Click to flip this page</span>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onToggle` | `(theme: 'light' | 'dark') => void` | — | Extra callback after the DOM update |
+| `theme` | `'light' | 'dark'` | — | Controlled override |

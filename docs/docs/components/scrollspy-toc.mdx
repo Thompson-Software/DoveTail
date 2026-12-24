@@ -1,0 +1,32 @@
+---
+title: Scrollspy TOC
+---
+
+Table of contents that tracks scroll position — IntersectionObserver highlights the visible
+section. For docs and long-form pages.
+
+## Usage
+
+````jsx live
+import {ScrollspyToc} from '@dovetail/ui';
+
+<div className="flex gap-6">
+  <div className="flex flex-col gap-4 text-sm text-fg-muted">
+    <h3 id="one" className="text-md font-semibold text-fg">First section</h3>
+    <p>Scroll the page — the TOC tracks which section is visible.</p>
+    <h3 id="two" className="text-md font-semibold text-fg">Second section</h3>
+    <p>Each heading needs an id matching a TocItem.</p>
+  </div>
+  <ScrollspyToc items={[
+    {id: 'one', label: 'First section'},
+    {id: 'two', label: 'Second section'},
+  ]} />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `TocItem[]` | — | id, label, depth |
+| `value` | `string` | auto | Manual active override |

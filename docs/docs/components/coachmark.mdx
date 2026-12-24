@@ -1,0 +1,32 @@
+---
+title: Coachmark
+---
+
+Onboarding hint anchored to an element — the anchor gets an accent ring, the card explains the
+feature with a step indicator and next/skip actions.
+
+## Usage
+
+````jsx live
+import {Button, Coachmark} from '@dovetail/ui';
+
+<div className="p-8">
+  <Coachmark
+    step="Step 1 of 3"
+    title="Invite your team"
+    anchor={<Button variant="secondary">Invite</Button>}
+    onNext={() => {}}
+    onDismiss={() => {}}
+  >
+    Projects are better together — invite teammates to collaborate in real time.
+  </Coachmark>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `anchor` | `ReactNode` | — | Element the hint points at |
+| `step` | `ReactNode` | — | Step indicator ("2 of 5") |
+| `onNext / onDismiss` | `() => void` | — | Flow actions |

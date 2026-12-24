@@ -1,0 +1,37 @@
+---
+title: Sidebar nav
+---
+
+App sidebar navigation — grouped sections, icons, badges, and collapsible sub-items. The active
+item gets the accent soft treatment.
+
+## Usage
+
+````jsx live
+import {SidebarNav} from '@dovetail/ui';
+
+<div className="rounded-lg border border-border bg-surface p-2">
+  <SidebarNav
+    sections={[
+      {id: 'main', items: [
+        {id: 'home', label: 'Home', icon: <span>⌂</span>},
+        {id: 'inbox', label: 'Inbox', icon: <span>✉</span>, badge: 4},
+        {id: 'projects', label: 'Projects', icon: <span>▦</span>, children: [
+          {id: 'phoenix', label: 'Phoenix'},
+          {id: 'dovetail', label: 'Dovetail'},
+        ]},
+      ]},
+      {id: 'sys', label: 'System', items: [
+        {id: 'settings', label: 'Settings', icon: <span>⚙</span>},
+      ]},
+    ]}
+  />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sections` | `SidebarNavSection[]` | — | label + items (recursive children) |
+| `value / defaultValue` | `string` | first item | Active item id |

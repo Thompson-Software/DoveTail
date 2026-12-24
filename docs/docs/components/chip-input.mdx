@@ -1,0 +1,38 @@
+---
+title: Chip input
+---
+
+Token input for lists of short values — tags, emails, invitees. Enter/comma commits, Backspace
+pops the last chip, × removes individually. validate() can reject entries.
+
+## Usage
+
+````jsx live
+import {ChipInput} from '@dovetail/ui';
+
+<ChipInput
+  aria-label="Tags"
+  placeholder="Add tags…"
+  defaultValue={['design-system', 'tokens']}
+/>
+````
+
+## Email validation
+
+````jsx live
+import {ChipInput} from '@dovetail/ui';
+
+<ChipInput
+  aria-label="Invite emails"
+  placeholder=" teammate@acme.com"
+  validate={(v) => v.includes('@')}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `separators` | `string[]` | ['Enter', ','] | Keys that commit a chip |
+| `validate` | `(chip) => boolean` | — | Return false to reject |
+| `onChange` | `(chips: string[]) => void` | — | Chips changed |

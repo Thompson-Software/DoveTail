@@ -1,0 +1,31 @@
+---
+title: JSON viewer
+---
+
+Collapsible JSON tree — API responses, webhook payloads, debug panels. Syntax-toned primitives,
+expandable objects/arrays.
+
+## Usage
+
+````jsx live
+import {JsonViewer} from '@dovetail/ui';
+
+<JsonViewer
+  defaultExpandedDepth={2}
+  data={{
+    id: 'evt_1234',
+    type: 'invoice.paid',
+    amount: 4900,
+    currency: 'usd',
+    customer: {id: 'cus_99', email: 'jane@acme.com'},
+    lines: [{name: 'Pro plan', qty: 2}],
+  }}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `unknown` | — | Any JSON-serializable value |
+| `defaultExpandedDepth` | `number` | 1 | Levels open initially |

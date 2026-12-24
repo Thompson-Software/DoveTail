@@ -1,0 +1,31 @@
+---
+title: Settings row
+---
+
+Label + control row for settings pages — consistent spacing with a description slot. Mark
+destructive rows (delete account) in danger.
+
+## Usage
+
+````jsx live
+import {Button, SettingsRow, Switch} from '@dovetail/ui';
+
+<div className="w-full max-w-lg divide-y divide-border-soft rounded-xl border border-border bg-surface px-4">
+  <SettingsRow label="Public profile" description="Anyone can see your profile page.">
+    <Switch aria-label="Public profile" defaultChecked />
+  </SettingsRow>
+  <SettingsRow label="Digest emails" description="Weekly summary of activity.">
+    <Switch aria-label="Digest emails" />
+  </SettingsRow>
+  <SettingsRow destructive label="Delete account" description="Permanently erase all data.">
+    <Button variant="danger" size="sm">Delete</Button>
+  </SettingsRow>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `destructive` | `boolean` | false | Danger-colored label |
+| `children` | `ReactNode` | — | The control |

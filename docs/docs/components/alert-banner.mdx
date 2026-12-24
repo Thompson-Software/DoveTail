@@ -1,0 +1,36 @@
+---
+title: Alert banner
+---
+
+Full-width strip for page-level announcements — incidents, maintenance, feature launches.
+Sits at the very top, above navigation.
+
+## Tones
+
+````jsx live
+import {AlertBanner} from '@dovetail/ui';
+
+<div className="flex w-full flex-col gap-2">
+  <AlertBanner tone="info">We ship on Tuesdays — changelog is in the docs.</AlertBanner>
+  <AlertBanner tone="warning">Scheduled maintenance Sunday 02:00–03:00 UTC.</AlertBanner>
+  <AlertBanner tone="danger" onDismiss={() => {}}>API latency is elevated — investigating.</AlertBanner>
+</div>
+````
+
+## With action
+
+````jsx live
+import {AlertBanner, Button} from '@dovetail/ui';
+
+<AlertBanner tone="accent" action={<Button size="sm" variant="ghost" className="h-7 text-xs">Read the post</Button>}>
+  Dovetail v0.2 is out — 85 components, all MIT.
+</AlertBanner>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `'info' | 'success' | 'warning' | 'danger' | 'accent'` | 'info' | Color family |
+| `action` | `ReactNode` | — | Trailing action button |
+| `onDismiss` | `() => void` | — | Shows the × button |

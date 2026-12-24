@@ -1,0 +1,30 @@
+---
+title: Dock
+---
+
+macOS-style floating icon bar — magnify-on-hover feel via lift, active indicators, tooltips.
+Pin it bottom-center of a canvas or app shell.
+
+## Usage
+
+````jsx live
+import {Dock} from '@dovetail/ui';
+
+<div className="flex h-32 items-end justify-center rounded-lg bg-subtle pb-3">
+  <Dock
+    items={[
+      {id: 'home', label: 'Home', icon: <span className="text-lg">⌂</span>, active: true},
+      {id: 'files', label: 'Files', icon: <span className="text-lg">▦</span>},
+      {id: 'mail', label: 'Mail', icon: <span className="text-lg">✉</span>},
+      {id: 'settings', label: 'Settings', icon: <span className="text-lg">⚙</span>},
+    ]}
+  />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `DockItem[]` | — | id, label, icon, active, onClick |
+| `trailing` | `ReactNode` | — | Pinned after a separator |

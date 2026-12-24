@@ -1,0 +1,36 @@
+---
+title: Rolling number
+---
+
+Number that tweens to its target — live stats, counters, dashboards. Respects reduced-motion
+by snapping instantly.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {Button, RollingNumber} from '@dovetail/ui';
+
+function Demo() {
+  const [n, setN] = useState(1280);
+  return (
+    <div className="flex items-center gap-4">
+      <span className="text-2xl font-semibold text-fg">
+        <RollingNumber value={n} />
+      </span>
+      <Button size="sm" variant="secondary" onClick={() => setN(Math.floor(Math.random() * 5000))}>
+        Randomize
+      </Button>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | Target number (required) |
+| `duration` | `number` | 600 | Tween length in ms |
+| `format` | `(v) => string` | rounded, localized | Display formatter |

@@ -1,0 +1,23 @@
+---
+title: Expanding search
+---
+
+Header search — collapsed to an icon, expands on click, collapses when empty and blurred.
+For nav bars where space is precious.
+
+## Usage
+
+````jsx live
+import {ExpandingSearch} from '@dovetail/ui';
+
+<div className="flex items-center justify-end gap-2 rounded-lg border border-border bg-surface p-2">
+  <span className="mr-auto pl-2 text-sm font-semibold text-fg">Acme</span>
+  <ExpandingSearch placeholder="Search…" aria-label="Search" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `collapsed` | `boolean` | true | Start as just the icon |

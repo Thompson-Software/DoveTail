@@ -1,0 +1,34 @@
+---
+title: Tree view
+---
+
+Hierarchical tree — file browsers, nested categories, org structures. Chevron disclosure,
+indentation per depth, aria tree semantics.
+
+## Usage
+
+````jsx live
+import {TreeView} from '@dovetail/ui';
+
+<TreeView
+  aria-label="Files"
+  defaultExpanded={['src']}
+  nodes={[
+    {id: 'src', label: 'src', icon: <span>📁</span>, children: [
+      {id: 'components', label: 'components', icon: <span>📁</span>, children: [
+        {id: 'button', label: 'button.tsx', icon: <span>📄</span>},
+        {id: 'input', label: 'input.tsx', icon: <span>📄</span>},
+      ]},
+      {id: 'index', label: 'index.ts', icon: <span>📄</span>},
+    ]},
+    {id: 'pkg', label: 'package.json', icon: <span>📄</span>},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `nodes` | `TreeNode[]` | — | id, label, icon, children |
+| `defaultExpanded` | `string[]` | [] | Initially open node ids |

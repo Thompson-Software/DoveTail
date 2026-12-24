@@ -1,0 +1,32 @@
+---
+title: Combobox
+---
+
+Searchable select — type to filter, arrows + Enter to pick, Escape closes. Use instead of
+Select when options exceed ~10 or need search.
+
+## Usage
+
+````jsx live
+import {Combobox} from '@dovetail/ui';
+
+<Combobox
+  placeholder="Pick a framework…"
+  options={[
+    {value: 'react', label: 'React'},
+    {value: 'vue', label: 'Vue'},
+    {value: 'svelte', label: 'Svelte'},
+    {value: 'solid', label: 'Solid', keywords: 'solidjs'},
+    {value: 'qwik', label: 'Qwik'},
+    {value: 'angular', label: 'Angular', disabled: true},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `ComboboxOption[]` | — | value, label, keywords, icon, disabled |
+| `onChange` | `(value) => void` | — | Selection callback |
+| `emptyMessage` | `ReactNode` | 'No matches.' | No-results text |

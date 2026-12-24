@@ -1,0 +1,40 @@
+---
+title: Sparkline
+---
+
+Tiny inline trend chart — pure SVG, no dependencies. Drop into stat cards, table rows,
+dashboards.
+
+## Usage
+
+````jsx live
+import {Sparkline} from '@dovetail/ui';
+
+<div className="flex flex-col gap-3">
+  <Sparkline data={[4, 8, 5, 9, 12, 10, 14, 18, 15, 21]} />
+  <Sparkline data={[20, 18, 19, 15, 12, 14, 9, 7]} tone="danger" width={80} />
+  <Sparkline data={[2, 5, 4, 8, 7, 12]} tone="success" fill={false} />
+</div>
+````
+
+## In a stat card
+
+````jsx live
+import {Sparkline, StatCard} from '@dovetail/ui';
+
+<StatCard
+  label="Signups"
+  value="1,284"
+  delta="+18%"
+  trend="up"
+  footer={<Sparkline data={[4, 6, 5, 9, 8, 12, 15, 14, 18]} height={24} />}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `number[]` | — | Y values (required) |
+| `tone` | `'accent' | 'success' | 'danger' | 'neutral'` | 'accent' | Stroke color |
+| `fill` | `boolean` | true | Area gradient |

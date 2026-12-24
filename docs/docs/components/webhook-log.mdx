@@ -1,0 +1,28 @@
+---
+title: Webhook log
+---
+
+Delivery log — event type, status pill, latency, timestamp. Rows are clickable for payload
+inspection.
+
+## Usage
+
+````jsx live
+import {WebhookLog} from '@dovetail/ui';
+
+<WebhookLog
+  events={[
+    {id: '1', type: 'invoice.paid', status: 200, time: '2m ago', duration: '84ms'},
+    {id: '2', type: 'customer.created', status: 200, time: '18m ago', duration: '121ms'},
+    {id: '3', type: 'invoice.payment_failed', status: 500, time: '1h ago', duration: '2.1s'},
+    {id: '4', type: 'charge.refunded', status: 200, time: '3h ago', duration: '96ms'},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `events` | `WebhookEvent[]` | — | type, status, time, duration |
+| `onSelect` | `(id) => void` | — | Row click for details |

@@ -1,0 +1,27 @@
+---
+title: Environment variables
+---
+
+.env display — dark terminal styling, secret masking with per-row reveal, copy per line. For
+project settings and onboarding docs.
+
+## Usage
+
+````jsx live
+import {EnvVars} from '@dovetail/ui';
+
+<EnvVars
+  vars={[
+    {key: 'DATABASE_URL', value: 'postgres://localhost:5432/acme'},
+    {key: 'STRIPE_SECRET_KEY', value: 'sk_live_4eC39HqLyjWDarjt', secret: true},
+    {key: 'NEXT_PUBLIC_APP_URL', value: 'https://acme.app'},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `vars` | `EnvVar[]` | — | key, value, secret, description |
+| `secret` | `boolean` | false | Masked until revealed |

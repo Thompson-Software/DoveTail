@@ -1,0 +1,26 @@
+---
+title: Date chip
+---
+
+Compact due-date pill — relative time ("in 3 days") with automatic overdue highlighting.
+Hover for the absolute timestamp.
+
+## Usage
+
+````jsx live
+import {DateChip} from '@dovetail/ui';
+
+<div className="flex flex-wrap items-center gap-2">
+  <DateChip date={new Date(Date.now() + 1000 * 60 * 60 * 3)} />
+  <DateChip date={new Date(Date.now() + 1000 * 60 * 60 * 72)} />
+  <DateChip date={new Date(Date.now() - 1000 * 60 * 60 * 26)} />
+  <DateChip date={new Date(Date.now() + 1000 * 60 * 60 * 24 * 5)} format="both" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `format` | `'relative' | 'absolute' | 'both'` | 'relative' | Display style |
+| `highlightOverdue` | `boolean` | true | Danger tone when past due |

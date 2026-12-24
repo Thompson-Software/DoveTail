@@ -1,0 +1,26 @@
+---
+title: Install command
+---
+
+Package install snippet with a package-manager tab switcher — npm/pnpm/yarn/bun. Dark terminal
+styling with copy built in.
+
+## Usage
+
+````jsx live
+import {InstallCommand} from '@dovetail/ui';
+
+<InstallCommand
+  commands={{
+    npm: 'npm install @dovetail/ui',
+    pnpm: 'pnpm add @dovetail/ui',
+    yarn: 'yarn add @dovetail/ui',
+  }}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `commands` | `{npm?, pnpm?, yarn?, bun?}` | — | One per manager — tabs auto-build |

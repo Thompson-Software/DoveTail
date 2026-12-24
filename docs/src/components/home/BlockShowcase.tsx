@@ -125,7 +125,7 @@ const TABS: BlockTab[] = [
                 name: 'Starter',
                 price: '$0',
                 description: 'For side projects.',
-                features: ['20 components', 'Core tokens', 'Community support'],
+                features: ['106 components', 'Core tokens', 'Community support'],
                 cta: {label: 'Start free', href: '#'},
               },
               {

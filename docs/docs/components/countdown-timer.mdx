@@ -1,0 +1,32 @@
+---
+title: Countdown timer
+---
+
+Live countdown for launches, deadlines, trials — segmented boxes drop the days column when it
+hits zero. inline fits inside text.
+
+## Segments
+
+````jsx live
+import {CountdownTimer} from '@dovetail/ui';
+
+<CountdownTimer to={Date.now() + 1000 * 60 * 60 * 26 + 1000 * 60 * 4} />
+````
+
+## Inline
+
+````jsx live
+import {CountdownTimer} from '@dovetail/ui';
+
+<span className="text-sm text-fg-muted">
+  Trial ends in <CountdownTimer variant="inline" to={Date.now() + 1000 * 60 * 9} />
+</span>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `to` | `Date | number` | — | Target time (required) |
+| `variant` | `'segments' | 'inline'` | 'segments' | Display style |
+| `onComplete` | `() => void` | — | Zero reached |

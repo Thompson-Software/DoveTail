@@ -1,0 +1,44 @@
+---
+title: Command palette
+---
+
+⌘K command menu — search, grouped results, full keyboard navigation. Items carry keywords for
+matching and hints (often Kbd) for shortcuts.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {Button, CommandPalette, Kbd} from '@dovetail/ui';
+
+function Demo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Open palette <Kbd>⌘K</Kbd>
+      </Button>
+      <CommandPalette
+        open={open}
+        onOpenChange={setOpen}
+        items={[
+          {id: 'new', label: 'New project', group: 'Create', hint: <Kbd>⌘N</Kbd>},
+          {id: 'invite', label: 'Invite teammate', group: 'Create'},
+          {id: 'settings', label: 'Open settings', group: 'Go', keywords: 'preferences'},
+          {id: 'billing', label: 'Billing', group: 'Go'},
+          {id: 'theme', label: 'Toggle dark mode', group: 'View', keywords: 'theme appearance'},
+        ]}
+      />
+    </>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `CommandItem[]` | — | id, label, keywords, icon, hint, group, onSelect |
+| `placeholder` | `string` | 'Type a command…' | Input placeholder |
+| `emptyMessage` | `ReactNode` | 'No results.' | Empty state text |

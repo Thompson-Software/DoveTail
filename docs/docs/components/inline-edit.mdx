@@ -1,0 +1,23 @@
+---
+title: Inline edit
+---
+
+Click-to-edit text — document titles, list names. Enter/blur commits, Escape reverts. The
+pencil icon signals editability on hover.
+
+## Usage
+
+````jsx live
+import {InlineEdit} from '@dovetail/ui';
+
+<div className="text-lg font-medium">
+  <InlineEdit defaultValue="Q3 marketing plan" aria-label="Document title" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `renderValue` | `(value) => ReactNode` | — | Custom read-mode rendering |
+| `onSubmit` | `(value) => void` | — | Commit callback |

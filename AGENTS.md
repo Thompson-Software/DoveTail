@@ -11,14 +11,20 @@ blocks/templates, icons, agent skills, and a Docusaurus docs site on GitHub Page
   `npx skills add Thompson-Software/dovetail` or copy into `.devin/skills/` etc.
 - `packages/tokens/` — `@dovetail/tokens`: the `--dt-*` CSS variables + Tailwind v4 `@theme`
   mapping. **This is the contract** — components and docs consume it, never hardcode values.
-- `packages/ui/` — React components (20: Button, Input, Textarea, Select, Checkbox, Radio,
-  Switch, Badge, Avatar, Card, Alert, Separator, Skeleton, Progress, Spinner, Accordion, Tabs,
-  Breadcrumb, Pagination, Table): plain TS + Tailwind v4 classes resolving only `--dt-*` tokens.
+- `packages/ui/` — React components (106 modules: the 20 originals plus overlays — Dialog,
+  Tooltip, Popover, DropdownMenu, CommandPalette, Toast, Drawer, Lightbox…, actions — IconButton,
+  SplitButton, CopyButton, Kbd…, choice — SegmentedControl, Slider, Combobox, Rating…, navigation —
+  SidebarNav, TreeView, Stepper…, feedback — AlertBanner, EmptyState, UsageMeter…, data display —
+  StatCard, Sparkline, JsonViewer…, developer — InstallCommand, EnvVars…): plain TS + Tailwind v4
+  classes resolving only `--dt-*` tokens.
   Deps install per-package (`npm --prefix packages/ui install`); docs alias `@dovetail/ui` →
   `packages/ui/src` via the local plugin in `docs/docusaurus.config.ts`.
-- `packages/blocks/` — `@dovetail/blocks`: assembled sections (SiteNav, Hero, Features,
-  Pricing, Footer, StatsRow, EmptyState, PageHeader, AuthCard) importing `@dovetail/ui`.
+- `packages/blocks/` — `@dovetail/blocks`: 12 assembled sections (SiteNav, Hero, Features,
+  Pricing, Footer, StatsRow, EmptyState, PageHeader, AuthCard, LogoCloud, Testimonials, CtaBanner) importing `@dovetail/ui`.
   Same conventions; aliased the same way in docs.
+- `packages/templates/` — `@dovetail/templates`: 9 full-page templates (MarketingLanding,
+  PricingPage, Dashboard, SettingsPage, DataTable, BlogPost, SignIn, SignUp, NotFound) plus the
+  shared AppShell. Aliased `@dovetail/templates` in docs.
 - `registry/` — shadcn-style registry. **Not built yet.**
 
 ## Commands

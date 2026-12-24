@@ -1,0 +1,47 @@
+---
+title: Stepper
+---
+
+Multi-step progress — checkout, onboarding, wizards. Completed steps show checks and can be
+clickable for back-navigation.
+
+## Horizontal
+
+````jsx live
+import {Stepper} from '@dovetail/ui';
+
+<Stepper
+  current={1}
+  steps={[
+    {id: 'cart', label: 'Cart'},
+    {id: 'shipping', label: 'Shipping'},
+    {id: 'payment', label: 'Payment'},
+    {id: 'done', label: 'Confirm'},
+  ]}
+/>
+````
+
+## Vertical with descriptions
+
+````jsx live
+import {Stepper} from '@dovetail/ui';
+
+<Stepper
+  orientation="vertical"
+  current={2}
+  steps={[
+    {id: 'account', label: 'Create account', description: 'Email and password'},
+    {id: 'profile', label: 'Profile', description: 'Name and photo'},
+    {id: 'team', label: 'Invite team', description: 'Optional — skip anytime'},
+    {id: 'start', label: 'Start building'},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `current` | `number` | — | Active step index (0-based) |
+| `orientation` | `'horizontal' | 'vertical'` | 'horizontal' | Layout direction |
+| `onStepClick` | `(index) => void` | — | Completed steps become clickable |

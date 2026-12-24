@@ -1,0 +1,30 @@
+---
+title: Upload queue
+---
+
+In-flight upload list — progress bars, error states with retry, byte formatting. Pair with
+FileUpload which hands you the files.
+
+## Usage
+
+````jsx live
+import {UploadQueue} from '@dovetail/ui';
+
+<UploadQueue
+  items={[
+    {id: '1', name: 'brand-guidelines.pdf', size: 2400000, progress: 100},
+    {id: '2', name: 'hero-video.mp4', size: 48000000, progress: 62},
+    {id: '3', name: 'logo-final-v9.svg', size: 84000, progress: -1, error: 'Network error'},
+    {id: '4', name: 'screenshots.zip', size: 12000000},
+  ]}
+  onRemove={() => {}}
+  onRetry={() => {}}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `UploadItem[]` | — | progress: undefined=queued, -1=error, 100=done |
+| `onRetry / onRemove` | `(id) => void` | — | Row actions |

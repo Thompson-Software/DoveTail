@@ -1,0 +1,24 @@
+---
+title: Number input
+---
+
+Numeric field with native spinbuttons hidden in favor of token styling — min/max clamping and
+an optional unit suffix.
+
+## Usage
+
+````jsx live
+import {NumberInput} from '@dovetail/ui';
+
+<div className="flex items-center gap-3">
+  <NumberInput aria-label="Quantity" defaultValue={3} min={0} unit="kg" />
+  <NumberInput aria-label="Seats" defaultValue={5} min={1} max={20} />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `unit` | `string` | — | Suffix inside the field |
+| `min / max / step` | `number` | — | Range config |

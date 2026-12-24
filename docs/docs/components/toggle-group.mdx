@@ -1,0 +1,45 @@
+---
+title: Toggle group
+---
+
+Joined toggle buttons — text formatting (B/I/U), alignment, view modes. single gives radio
+behavior; multiple allows independent toggles.
+
+## Single
+
+````jsx live
+import {ToggleGroup} from '@dovetail/ui';
+
+<ToggleGroup
+  aria-label="Text alignment"
+  items={[
+    {value: 'left', label: '⯇', 'aria-label': 'Align left'},
+    {value: 'center', label: '☰', 'aria-label': 'Align center'},
+    {value: 'right', label: '⯈', 'aria-label': 'Align right'},
+  ]}
+/>
+````
+
+## Multiple
+
+````jsx live
+import {ToggleGroup} from '@dovetail/ui';
+
+<ToggleGroup
+  type="multiple"
+  aria-label="Formatting"
+  defaultValue={['bold']}
+  items={[
+    {value: 'bold', label: <strong>B</strong>, 'aria-label': 'Bold'},
+    {value: 'italic', label: <em>I</em>, 'aria-label': 'Italic'},
+    {value: 'underline', label: <u>U</u>, 'aria-label': 'Underline'},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `'single' | 'multiple'` | 'single' | Radio vs independent toggles |
+| `items` | `ToggleGroupItem[]` | — | value, label, aria-label, disabled |

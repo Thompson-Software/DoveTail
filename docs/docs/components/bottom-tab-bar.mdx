@@ -1,0 +1,30 @@
+---
+title: Bottom tab bar
+---
+
+Mobile bottom navigation — fixed to the viewport with safe-area padding. Items carry icons,
+labels, and count badges.
+
+## Usage
+
+````jsx live
+import {BottomTabBar} from '@dovetail/ui';
+
+<div className="relative h-40 overflow-hidden rounded-lg border border-border bg-subtle">
+  <span className="p-4 text-sm text-fg-muted">The bar pins to the bottom (fixed in real apps).</span>
+  <BottomTabBar
+    className="absolute"
+    items={[
+      {id: 'home', label: 'Home', icon: <span>⌂</span>},
+      {id: 'inbox', label: 'Inbox', icon: <span>✉</span>, badge: 3},
+      {id: 'you', label: 'You', icon: <span>◉</span>},
+    ]}
+  />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `BottomTabBarItem[]` | — | id, label, icon, badge |

@@ -1,6 +1,7 @@
 import React from 'react';
 import * as dovetail from '@dovetail/ui';
 import * as blocks from '@dovetail/blocks';
+import * as templates from '@dovetail/templates';
 
 // Scope shared by every ````jsx live playground. @dovetail/ui and
 // @dovetail/blocks exports are spread in by name so demos can render
@@ -12,6 +13,7 @@ import * as blocks from '@dovetail/blocks';
 const modules: Record<string, unknown> = {
   '@dovetail/ui': dovetail,
   '@dovetail/blocks': blocks,
+  '@dovetail/templates': templates,
   react: React,
 };
 
@@ -26,6 +28,7 @@ const ReactLiveScope = {
   require: requireShim,
   UI: dovetail,
   Blocks: blocks,
+  Templates: templates,
   ...dovetail,
   ...blocks,
 };

@@ -1,0 +1,31 @@
+---
+title: Profile header
+---
+
+Profile top section — banner, overlapping avatar, handle, bio, stats, actions. Social profiles,
+team member pages.
+
+## Usage
+
+````jsx live
+import {Button, ProfileHeader} from '@dovetail/ui';
+
+<ProfileHeader
+  name="Jane Doe"
+  handle="@jane"
+  bio="Design lead — tokens, motion, accessibility. Previously building design systems at scale."
+  stats={[
+    {label: 'posts', value: 128},
+    {label: 'followers', value: '4.2k'},
+    {label: 'following', value: 312},
+  ]}
+  actions={<Button size="sm">Follow</Button>}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `banner` | `ReactNode` | — | Custom banner content |
+| `stats` | `{label, value}[]` | — | Follower counts etc. |

@@ -1,0 +1,35 @@
+---
+title: Mega menu
+---
+
+Full-width navigation dropdown — grouped links with descriptions plus an optional featured
+panel. For marketing sites and large apps.
+
+## Usage
+
+````jsx live
+import {MegaMenu} from '@dovetail/ui';
+
+<div className="rounded-lg border border-border bg-surface px-3 py-2">
+  <MegaMenu
+    trigger="Products"
+    sections={[
+      {label: 'Build', links: [
+        {href: '#', label: 'Components', description: '85 UI primitives'},
+        {href: '#', label: 'Blocks', description: 'Composed sections'},
+      ]},
+      {label: 'Learn', links: [
+        {href: '#', label: 'Docs', description: 'Guides and API'},
+        {href: '#', label: 'Templates', description: 'Full pages'},
+      ]},
+    ]}
+  />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sections` | `MegaMenuSection[]` | — | label + links with descriptions |
+| `featured` | `ReactNode` | — | Right column panel |

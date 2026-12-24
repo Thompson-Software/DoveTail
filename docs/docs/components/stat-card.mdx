@@ -1,0 +1,26 @@
+---
+title: Stat card
+---
+
+KPI tile — big number, label, trend delta. invertTrend flips the colors for metrics where
+down is good (churn, latency, costs).
+
+## Usage
+
+````jsx live
+import {StatCard} from '@dovetail/ui';
+
+<div className="grid grid-cols-3 gap-3">
+  <StatCard label="Revenue" value="$48.2k" delta="+12%" trend="up" />
+  <StatCard label="Churn" value="1.8%" delta="-0.4%" trend="down" invertTrend />
+  <StatCard label="Active users" value="8,431" footer="vs 7,990 last week" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `delta` | `ReactNode` | — | Change indicator |
+| `trend` | `'up' | 'down' | 'neutral'` | — | Colors the delta |
+| `invertTrend` | `boolean` | false | Down-is-good metrics |

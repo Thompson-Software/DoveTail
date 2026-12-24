@@ -1,0 +1,24 @@
+---
+title: Bell button
+---
+
+Notification bell with an unread-count badge — the standard trigger for NotificationCenter.
+
+## Usage
+
+````jsx live
+import {BellButton} from '@dovetail/ui';
+
+<div className="flex items-center gap-6">
+  <BellButton count={0} />
+  <BellButton count={3} />
+  <BellButton count={128} />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `count` | `number` | 0 | Unread count — 99+ beyond ninety-nine |
+| `aria-label` | `string` | 'Notifications…' | Auto-includes unread count |

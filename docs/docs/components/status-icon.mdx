@@ -1,0 +1,28 @@
+---
+title: Status icon
+---
+
+Compact glyph for states — checks, warnings, failures, pending spins. Always paired with a
+label for assistive tech (built into the component).
+
+## Usage
+
+````jsx live
+import {StatusIcon} from '@dovetail/ui';
+
+<div className="flex items-center gap-4">
+  <StatusIcon status="success" label="Passed" />
+  <StatusIcon status="warning" label="Warning" />
+  <StatusIcon status="danger" label="Failed" />
+  <StatusIcon status="info" label="Info" />
+  <StatusIcon status="pending" label="Running" />
+  <StatusIcon status="neutral" label="Skipped" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status` | `'success' | 'warning' | 'danger' | 'info' | 'pending' | 'neutral'` | — | Which glyph |
+| `label` | `string` | — | Accessible name (required) |

@@ -1,0 +1,28 @@
+---
+title: Key value list
+---
+
+Detail display — metadata, settings summaries, object details. rows is a bordered list; grid
+is a loose definition layout.
+
+## Rows
+
+````jsx live
+import {CopyButton, KeyValueList} from '@dovetail/ui';
+
+<KeyValueList
+  items={[
+    {key: 'Project', value: 'Phoenix'},
+    {key: 'Created', value: 'Jan 4, 2026'},
+    {key: 'Region', value: 'us-east-1'},
+    {key: 'ID', value: 'prj_x7k2p9', trailing: <CopyButton value="prj_x7k2p9" />},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `KeyValueItem[]` | — | key, value, trailing |
+| `layout` | `'rows' | 'grid'` | 'rows' | Presentation |

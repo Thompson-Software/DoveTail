@@ -1,0 +1,40 @@
+---
+title: Action sheet
+---
+
+Mobile-style bottom action list — big tap targets with a separated cancel. Use for destructive
+or contextual actions on small screens.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {ActionSheet, Button} from '@dovetail/ui';
+
+function Demo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)}>Share…</Button>
+      <ActionSheet
+        open={open}
+        onOpenChange={setOpen}
+        title="Share project"
+        actions={[
+          {id: 'copy', label: 'Copy link'},
+          {id: 'email', label: 'Email'},
+          {id: 'delete', label: 'Delete project', destructive: true},
+        ]}
+      />
+    </>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `actions` | `ActionSheetAction[]` | — | id, label, icon, destructive, disabled, onSelect |
+| `cancelLabel` | `ReactNode` | 'Cancel' | Bottom cancel button |

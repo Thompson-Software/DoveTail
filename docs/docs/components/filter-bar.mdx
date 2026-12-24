@@ -1,0 +1,31 @@
+---
+title: Filter bar
+---
+
+Toolbar row above lists and tables — search left, filters middle, actions right. A layout
+primitive that composes SearchInput, FilterChips, and DropdownMenu.
+
+## Usage
+
+````jsx live
+import {Button, FilterBar, FilterChips, SearchInput} from '@dovetail/ui';
+
+<div className="rounded-lg border border-border bg-surface p-3">
+  <FilterBar
+    search={<SearchInput aria-label="Search" placeholder="Search…" size="sm" />}
+    actions={<Button size="sm" variant="secondary">Export</Button>}
+  >
+    <FilterChips chips={[
+      {id: 'open', label: 'Open'},
+      {id: 'done', label: 'Done'},
+    ]} />
+  </FilterBar>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `search` | `ReactNode` | — | Usually SearchInput |
+| `actions` | `ReactNode` | — | Right-aligned controls |

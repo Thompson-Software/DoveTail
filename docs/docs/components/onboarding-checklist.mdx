@@ -1,0 +1,29 @@
+---
+title: Onboarding checklist
+---
+
+Getting-started checklist — progress ring header, rows that strike through as they complete.
+onComplete fires when everything is done.
+
+## Usage
+
+````jsx live
+import {OnboardingChecklist} from '@dovetail/ui';
+
+<OnboardingChecklist
+  title="Set up your workspace"
+  items={[
+    {id: 'profile', label: 'Add your photo', done: true},
+    {id: 'project', label: 'Create a project', description: 'The home for your work'},
+    {id: 'invite', label: 'Invite a teammate', description: 'Projects are better together'},
+    {id: 'integrate', label: 'Connect an integration'},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `ChecklistItem[]` | — | id, label, description, done, onClick |
+| `onComplete` | `() => void` | — | All items done |

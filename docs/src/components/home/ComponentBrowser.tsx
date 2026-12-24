@@ -10,14 +10,20 @@ import {
   Button,
   Card,
   Checkbox,
+  Combobox,
   Input,
   Pagination,
   Progress,
   Radio,
+  Rating,
+  SegmentedControl,
   Select,
   Separator,
   Skeleton,
+  Slider,
+  Sparkline,
   Spinner,
+  StatCard,
   Switch,
   Table,
   Tabs,
@@ -46,6 +52,73 @@ const GROUPS = [
 ];
 
 const COMPONENTS: ComponentEntry[] = [
+  {
+    name: 'Combobox',
+    slug: 'combobox',
+    group: 'forms',
+    preview: (
+      <Combobox
+        placeholder="Pick a framework…"
+        options={[
+          {value: 'react', label: 'React'},
+          {value: 'vue', label: 'Vue'},
+          {value: 'svelte', label: 'Svelte'},
+        ]}
+      />
+    ),
+  },
+  {
+    name: 'Segmented control',
+    slug: 'segmented-control',
+    group: 'forms',
+    preview: (
+      <SegmentedControl
+        aria-label="View"
+        options={[
+          {value: 'day', label: 'Day'},
+          {value: 'week', label: 'Week'},
+          {value: 'month', label: 'Month'},
+        ]}
+      />
+    ),
+  },
+  {
+    name: 'Slider',
+    slug: 'slider',
+    group: 'forms',
+    preview: (
+      <div className="flex flex-col gap-4">
+        <Slider aria-label="Volume" defaultValue={40} showValue />
+        <Slider aria-label="Brightness" defaultValue={75} showValue />
+      </div>
+    ),
+  },
+  {
+    name: 'Rating',
+    slug: 'rating',
+    group: 'forms',
+    preview: (
+      <div className="flex flex-col items-center gap-2">
+        <Rating defaultValue={4} aria-label="Rating" />
+        <Rating value={3.5} readOnly size="sm" />
+      </div>
+    ),
+  },
+  {
+    name: 'Stat card',
+    slug: 'stat-card',
+    group: 'display',
+    preview: (
+      <StatCard
+        label="Revenue"
+        value="$48.2k"
+        delta="+12%"
+        trend="up"
+        className="w-full max-w-56"
+        footer={<Sparkline data={[4, 6, 5, 9, 8, 12, 15]} height={20} />}
+      />
+    ),
+  },
   {
     name: 'Button',
     slug: 'button',

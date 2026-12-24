@@ -1,0 +1,26 @@
+---
+title: Reaction button
+---
+
+Slack-style reaction chips — tap to toggle, count increments while active. Group several for
+a reaction bar.
+
+## Usage
+
+````jsx live
+import {ReactionButton} from '@dovetail/ui';
+
+<div className="flex items-center gap-2">
+  <ReactionButton count={4}>👍</ReactionButton>
+  <ReactionButton count={2}>🎉</ReactionButton>
+  <ReactionButton count={1}>❤️</ReactionButton>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `count` | `number` | 0 | Base count before the user reacts |
+| `active` | `boolean` | — | Controlled pressed state |
+| `onToggle` | `(active) => void` | — | Toggle callback |

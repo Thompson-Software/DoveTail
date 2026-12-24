@@ -1,0 +1,33 @@
+---
+title: Rating
+---
+
+Star ratings — interactive input or readOnly display. Scales on hover; works as a radiogroup
+with real button semantics.
+
+## Interactive
+
+````jsx live
+import {Rating} from '@dovetail/ui';
+
+<Rating defaultValue={3} aria-label="Rate this product" />
+````
+
+## Read-only display
+
+````jsx live
+import {Rating} from '@dovetail/ui';
+
+<div className="flex flex-col gap-2">
+  <Rating value={4.5} readOnly size="sm" />
+  <Rating value={2} readOnly max={5} size="lg" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `max` | `number` | 5 | Star count |
+| `readOnly` | `boolean` | false | Display-only mode |
+| `size` | `'sm' | 'md' | 'lg'` | 'md' | Star size |

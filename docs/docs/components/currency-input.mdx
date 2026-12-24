@@ -1,0 +1,24 @@
+---
+title: Currency input
+---
+
+Money field — symbol prefix, decimal input, rounds to cents on blur. Works in major units
+(dollars, not cents).
+
+## Usage
+
+````jsx live
+import {CurrencyInput} from '@dovetail/ui';
+
+<div className="flex items-center gap-3">
+  <CurrencyInput aria-label="Price" defaultValue={29} />
+  <CurrencyInput aria-label="Budget" currency="€" placeholder="0.00" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `currency` | `string` | '$' | Prefix symbol |
+| `onChange` | `(value: number) => void` | — | Amount in major units |

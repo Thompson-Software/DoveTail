@@ -1,0 +1,49 @@
+---
+title: Toast
+---
+
+Transient notifications — bottom-right stack, auto-dismiss, screen-reader polite region. Wrap the
+app in ToastProvider and fire with useToast(); or render the Toast card standalone.
+
+## Standalone card
+
+````jsx live
+import {Toast} from '@dovetail/ui';
+
+<div className="flex flex-col gap-2">
+  <Toast toast={{id: 1, title: 'Changes saved', tone: 'success'}} />
+  <Toast toast={{id: 2, title: 'Deploy failed', description: 'Build error in src/index.ts', tone: 'danger'}} />
+</div>
+````
+
+## Imperative (provider)
+
+````jsx live noInline
+import {Button, ToastProvider, useToast} from '@dovetail/ui';
+
+function Demo() {
+  return (
+    <ToastProvider>
+      <Shooter />
+    </ToastProvider>
+  );
+}
+function Shooter() {
+  const {toast} = useToast();
+  return (
+    <Button onClick={() => toast({title: 'Project created', tone: 'success'})}>
+      Fire toast
+    </Button>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `toast` | `ToastData` | — | id, title, description, tone, duration |
+| `tone` | `'default' | 'success' | 'warning' | 'danger' | 'info'` | 'default' | Icon + color |
+| `duration` | `number` | 5000 | ms before auto-dismiss (0 sticks) |
+| `ToastProvider.limit` | `number` | 4 | Max visible toasts |
