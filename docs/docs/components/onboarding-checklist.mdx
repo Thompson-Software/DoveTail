@@ -2,28 +2,58 @@
 title: Onboarding checklist
 ---
 
-Getting-started checklist — progress ring header, rows that strike through as they complete.
-onComplete fires when everything is done.
+Getting-started checklist — segmented progress, rows that expand inline with descriptions and
+actions, per-state icons (done, current, pending, locked). `onComplete` fires when everything
+is done.
 
 ## Usage
 
-````jsx live
+````jsx live noInline
 import {OnboardingChecklist} from '@dovetail/ui';
 
-<OnboardingChecklist
-  title="Set up your workspace"
-  items={[
-    {id: 'profile', label: 'Add your photo', done: true},
-    {id: 'project', label: 'Create a project', description: 'The home for your work'},
-    {id: 'invite', label: 'Invite a teammate', description: 'Projects are better together'},
-    {id: 'integrate', label: 'Connect an integration'},
-  ]}
-/>
+function Demo() {
+  return (
+    <OnboardingChecklist
+      title="Set up Dovetail"
+      timeEstimate="about 6 min left"
+      onDismiss={() => {}}
+      items={[
+        {id: 'workspace', label: 'Create the workspace', done: true},
+        {id: 'team', label: 'Invite your team', done: true},
+        {id: 'brand', label: 'Add your logo and brand colors', done: true},
+        {
+          id: 'bank',
+          label: 'Connect a bank account',
+          meta: 'About 2 min',
+          description: 'Link Dovetail Operating so Books matches your payments for you.',
+          actionLabel: 'Connect bank',
+          skipLabel: 'Skip for now',
+          onSkip: () => {},
+        },
+        {id: 'invoices', label: 'Import last year\u2019s invoices'},
+        {id: 'autopay', label: 'Turn on autopay', meta: 'After step 4', locked: true},
+      ]}
+    />
+  );
+}
+
+render(<Demo />);
 ````
+
+Rows with a `description` or `actionLabel` expand inline when clicked; the first incomplete row
+starts expanded. Rows without expandable content toggle done on click — the circle control
+always toggles. Locked rows show a lock and ignore interaction.
 
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `items` | `ChecklistItem[]` | — | id, label, description, done, onClick |
+| `title` | `ReactNode` | `'Get started'` | Header title |
+| `items` | `ChecklistItem[]` | — | id, label, description, meta, locked, actionLabel, skipLabel, done |
+| `timeEstimate` | `ReactNode` | — | Appended to the count line — "about 6 min left" |
+| `done` | `string[]` | — | Controlled done ids (uncontrolled internal state otherwise) |
+| `onToggle` | `(id) => void` | — | Any row toggled |
 | `onComplete` | `() => void` | — | All items done |
+| `onDismiss` | `() => void` | — | Renders the header close button |
+
+`ChecklistItem` action callbacks receive the item id: `onAction(id)`, `onSkip(id)`.

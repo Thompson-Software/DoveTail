@@ -380,6 +380,8 @@
     font-variation-settings: inherit;
     letter-spacing: inherit;
     color: inherit;
+    border-width: 0;
+    border-style: solid;
     border-radius: 0;
     background-color: transparent;
     opacity: 1;
