@@ -1,0 +1,28 @@
+---
+title: Marketing landing
+sidebar_position: 1
+---
+
+import {MarketingLanding} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+A complete marketing page — nav, hero, logo cloud, features, testimonials,
+pricing, CTA band, and footer. Scroll the frame to see the whole page.
+
+<TemplateFrame url="acme.test">
+  <MarketingLanding />
+</TemplateFrame>
+
+## Anatomy
+
+- **Blocks:** `SiteNav`, `Hero`, `LogoCloud`, `Features`, `Testimonials`,
+  `Pricing`, `CtaBanner`, `Footer`
+- **Components:** `Button`
+
+## Source
+
+`packages/templates/src/marketing-landing.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/marketing-landing.tsx).
+
+Props: `brand`, `brandHref`, `className`. Everything else is demo content —
+swap the copy, tiers, logos, and quotes for your product.

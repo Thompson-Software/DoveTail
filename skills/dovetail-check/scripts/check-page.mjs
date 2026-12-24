@@ -228,6 +228,9 @@ function auditPage() {
 
   for (const el of document.querySelectorAll(CONTROL_SEL)) {
     if (!isVisible(el)) continue;
+    // inert subtrees are decorative (e.g. scaled template previews) —
+    // explicitly non-interactive, so tap-target/name checks don't apply.
+    if (el.closest("[inert]")) continue;
     if (!accessibleName(el)) {
       push(findings.unnamedControls, { detail: desc(el) });
     }

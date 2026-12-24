@@ -1,89 +1,28 @@
 ---
-title: Sign-in page
+title: Sign in
+sidebar_position: 7
 ---
 
-import {AuthCard} from '@dovetail/blocks';
-import {Button, Input} from '@dovetail/ui';
+import {SignInPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
 
-A complete authentication page — centered card on the page background, split-layout
-variant included. The playground renders the whole page; copy it as your starting point.
+A centered sign-in page — `AuthCard` on the subtle background with
+remember-me, forgot-password link, and a social sign-in option.
 
-## Centered
+<TemplateFrame url="acme.test/sign-in">
+  <SignInPage />
+</TemplateFrame>
 
-````jsx live
-import {AuthCard} from '@dovetail/blocks';
-import {Button, Checkbox, Input, Separator} from '@dovetail/ui';
+## Anatomy
 
-<div className="flex min-h-[36rem] w-full items-center justify-center bg-subtle p-4">
-  <AuthCard
-    brand="Acme"
-    title="Sign in"
-    subtitle="Welcome back — enter your credentials"
-    footer={
-      <>
-        Don't have an account?{' '}
-        <a href="#" className="font-medium text-accent-text hover:underline">Create one</a>
-      </>
-    }
-  >
-    <div className="flex flex-col gap-4">
-      <Input label="Email" type="email" placeholder="you@acme.com" />
-      <Input label="Password" type="password" placeholder="••••••••" />
-      <div className="flex items-center justify-between">
-        <Checkbox label="Remember me" />
-        <a href="#" className="py-1 text-sm font-medium text-accent-text hover:underline">Forgot?</a>
-      </div>
-      <Button fullWidth>Sign in</Button>
-      <div className="flex items-center gap-3">
-        <Separator className="flex-1" />
-        <span className="text-sm text-fg-subtle">or</span>
-        <Separator className="flex-1" />
-      </div>
-      <Button variant="secondary" fullWidth>Continue with Google</Button>
-    </div>
-  </AuthCard>
-</div>
-````
+- **Blocks:** `AuthCard`
+- **Components:** `Button`, `Checkbox`, `Input`, `Separator`
 
-## Split layout
+## Source
 
-````jsx live
-import {Button, Checkbox, Input} from '@dovetail/ui';
+`packages/templates/src/sign-in.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/sign-in.tsx).
 
-<div className="grid min-h-[36rem] w-full overflow-hidden rounded-lg border border-border md:grid-cols-2">
-  <div className="hidden flex-col justify-between bg-inverse p-8 text-inverse-fg md:flex">
-    <span className="text-lg font-bold">Acme</span>
-    <div className="flex flex-col gap-3">
-      <h2 className="text-2xl font-bold">Ship consistent products, faster.</h2>
-      <p className="text-inverse-fg/70">
-        Join 4,000+ teams building with the Dovetail design system.
-      </p>
-    </div>
-    <span className="text-sm text-inverse-fg/50">© 2026 Acme Inc.</span>
-  </div>
-  <div className="flex items-center justify-center p-8">
-    <div className="flex w-full max-w-xs flex-col gap-5">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">Create account</h1>
-        <p className="text-md text-fg-muted">Start your 14-day free trial</p>
-      </div>
-      <div className="flex flex-col gap-4">
-        <Input label="Work email" type="email" placeholder="you@acme.com" />
-        <Input label="Password" type="password" placeholder="••••••••" />
-        <Checkbox label="I agree to the terms and privacy policy" />
-        <Button fullWidth>Create account</Button>
-      </div>
-      <p className="text-center text-sm text-fg-muted">
-        Already have an account?{' '}
-        <a href="#" className="font-medium text-accent-text hover:underline">Sign in</a>
-      </p>
-    </div>
-  </div>
-</div>
-````
-
-## Notes
-
-- Swap `bg-subtle` for `bg-bg` or a brand surface; everything else is token-driven.
-- The split layout uses `bg-inverse`/`text-inverse-fg` — the dark-panel pairing.
-- Wire `onSubmit` on a wrapping `<form>` in your app; demos omit it for brevity.
+Props: `className`. The form uses a real `<form>` element — wire your auth
+handler to `onSubmit`. For the split-layout variant, see
+[Sign up](./sign-up).

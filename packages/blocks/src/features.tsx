@@ -17,6 +17,8 @@ export interface FeaturesProps {
   items: FeatureItem[];
   /** Grid columns at lg — 2 or 3 reads best. */
   columns?: 2 | 3 | 4;
+  /** Anchor target for nav links (#features). */
+  id?: string;
   className?: string;
 }
 
@@ -35,9 +37,9 @@ const toneClass: Record<FeatureTone, string> = {
 };
 
 /** Feature grid — icon + title + description cards. */
-export function Features({title, subtitle, items, columns = 3, className}: FeaturesProps) {
+export function Features({title, subtitle, items, columns = 3, id, className}: FeaturesProps) {
   return (
-    <section className={cn('px-4 py-16', className)}>
+    <section id={id} className={cn('px-4 py-16', className)}>
       <div className="mx-auto max-w-5xl">
         {(title || subtitle) && (
           <div className="mb-10 flex max-w-2xl flex-col gap-3">

@@ -1,0 +1,25 @@
+---
+title: Not found
+sidebar_position: 9
+---
+
+import {NotFoundPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+A 404 page — oversized status mark, empty-state treatment, and two ways out.
+
+<TemplateFrame url="acme.test/404">
+  <NotFoundPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Blocks:** `EmptyState`
+- **Components:** `Button`
+
+## Source
+
+`packages/templates/src/not-found.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/not-found.tsx).
+
+Props: `className`. Point the buttons at your real home and docs routes.

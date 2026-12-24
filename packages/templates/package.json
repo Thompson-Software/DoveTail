@@ -1,0 +1,23 @@
+{
+  "name": "@dovetail/templates",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dovetail templates — full-page compositions (landing, dashboard, settings, blog…) built from @dovetail/blocks and @dovetail/ui. Owned by you.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "@dovetail/blocks": "file:../blocks",
+    "@dovetail/ui": "file:../ui"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

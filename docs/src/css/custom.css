@@ -21,6 +21,7 @@
 /* Content scanned for utility classes: the component library + docs sources. */
 @source "../../../packages/ui/src";
 @source "../../../packages/blocks/src";
+@source "../../../packages/templates/src";
 @source "../**/*.{ts,tsx}";
 
 /* ==========================================================================

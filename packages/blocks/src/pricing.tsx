@@ -15,13 +15,15 @@ export interface PricingProps {
   title?: ReactNode;
   subtitle?: ReactNode;
   tiers: PricingTier[];
+  /** Anchor target for nav links (#pricing). */
+  id?: string;
   className?: string;
 }
 
 /** Pricing tiers — one highlighted card carries the accent treatment. */
-export function Pricing({title, subtitle, tiers, className}: PricingProps) {
+export function Pricing({title, subtitle, tiers, id, className}: PricingProps) {
   return (
-    <section className={cn('px-4 py-16', className)}>
+    <section id={id} className={cn('px-4 py-16', className)}>
       <div className="mx-auto max-w-5xl">
         {(title || subtitle) && (
           <div className="mb-10 flex max-w-2xl flex-col gap-3">

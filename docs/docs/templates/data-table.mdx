@@ -1,0 +1,29 @@
+---
+title: Data table
+sidebar_position: 5
+---
+
+import {DataTablePage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+A data table page — search and filter toolbar, dense rows with avatars and
+status badges, pagination footer, and an empty state when nothing matches.
+Try typing in the search box inside the frame.
+
+<TemplateFrame url="app.acme.test/customers">
+  <DataTablePage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Blocks:** `AppShell`, `PageHeader`, `EmptyState`
+- **Components:** `Avatar`, `Badge`, `Button`, `Card`, `Input`, `Pagination`,
+  `Select`, `Table`/`THead`/`TBody`/`TR`/`TH`/`TD`
+
+## Source
+
+`packages/templates/src/data-table.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/data-table.tsx).
+
+Props: `className`. The search filter is live React state — swap `ROWS` for
+your data source.

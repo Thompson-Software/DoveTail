@@ -1,0 +1,27 @@
+---
+title: Sign up
+sidebar_position: 8
+---
+
+import {SignUpPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+A split-layout sign-up page — brand panel on the left (inverts via
+`--dt-inverse`, so it flips correctly in dark mode), form column on the right.
+
+<TemplateFrame url="acme.test/sign-up">
+  <SignUpPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Blocks:** none — components + tokens only
+- **Components:** `Button`, `Checkbox`, `Input`
+
+## Source
+
+`packages/templates/src/sign-up.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/sign-up.tsx).
+
+Props: `className`. The left panel hides below `md` — on mobile the form
+column takes the full width. Swap the brand copy and trial length.

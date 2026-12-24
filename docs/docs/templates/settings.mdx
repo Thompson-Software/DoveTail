@@ -1,0 +1,28 @@
+---
+title: Settings
+sidebar_position: 4
+---
+
+import {SettingsPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+A form-heavy settings page — profile fields, notification toggles, workspace
+options, and a danger zone. The canonical "app settings" template.
+
+<TemplateFrame url="app.acme.test/settings">
+  <SettingsPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Blocks:** `AppShell`, `PageHeader`
+- **Components:** `Badge`, `Button`, `Card`, `Checkbox`, `Input`, `Switch`,
+  `Textarea`
+
+## Source
+
+`packages/templates/src/settings-page.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/settings-page.tsx).
+
+Props: `className`. Wire `onSubmit` on real forms; the demo uses controlled
+inputs with default values.

@@ -1,0 +1,27 @@
+---
+title: Pricing page
+sidebar_position: 2
+---
+
+import {PricingPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+A dedicated pricing page — compact hero, tier grid with a highlighted plan,
+FAQ accordion, closing CTA band, and footer.
+
+<TemplateFrame url="acme.test/pricing">
+  <PricingPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Blocks:** `SiteNav`, `Hero`, `Pricing`, `CtaBanner`, `Footer`,
+  `Accordion`/`AccordionItem`
+- **Components:** `Button`
+
+## Source
+
+`packages/templates/src/pricing-page.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/pricing-page.tsx).
+
+Props: `brand`, `brandHref`, `className`.

@@ -1,0 +1,22 @@
+---
+title: Overview
+sidebar_position: 0
+---
+
+import TemplateBrowser from '@site/src/components/TemplateBrowser';
+
+Every template is a **full page** — real source files in `packages/templates`,
+composed from `@dovetail/blocks` and `@dovetail/ui`. The previews below render the
+actual components, live; open any template to scroll through it and grab the source.
+
+<TemplateBrowser />
+
+## Using a template
+
+1. **Preview** — open a template page and scroll the live render.
+2. **Copy the file** — each template is a single `.tsx` file in
+   `packages/templates/src/`. Copy it into your project like any component.
+3. **Make it yours** — swap the demo copy and data; everything resolves to
+   `--dt-*` tokens, so your theme applies automatically.
+
+Templates are starting points, not dependencies — once copied, you own every line.

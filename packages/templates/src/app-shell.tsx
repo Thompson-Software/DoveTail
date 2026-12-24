@@ -1,0 +1,80 @@
+import type {ReactNode} from 'react';
+import {Avatar, Breadcrumb, cn} from '@dovetail/ui';
+import type {Crumb} from '@dovetail/ui';
+
+export interface AppShellNavItem {
+  label: string;
+  href: string;
+  active?: boolean;
+}
+
+export interface AppShellProps {
+  /** Brand mark in the sidebar header. */
+  brand?: ReactNode;
+  brandHref?: string;
+  navItems?: AppShellNavItem[];
+  /** Sidebar footer content (user card, upgrade prompt…). */
+  sidebarFooter?: ReactNode;
+  /** Breadcrumb trail in the top bar. */
+  crumbs?: Crumb[];
+  /** Top bar right side — actions, avatar… */
+  topbarActions?: ReactNode;
+  /** Signed-in user shown as the topbar avatar fallback. */
+  userName?: string;
+  children: ReactNode;
+  className?: string;
+}
+
+/** Application shell — sidebar nav, top bar, scrolling content column.
+ *  The sidebar hides below `md`; swap in a drawer for mobile. */
+export function AppShell({
+  brand = 'Acme',
+  brandHref = '/',
+  navItems = [],
+  sidebarFooter,
+  crumbs,
+  topbarActions,
+  userName = 'Ada Lovelace',
+  children,
+  className,
+}: AppShellProps) {
+  return (
+    <div className={cn('flex h-dvh overflow-hidden bg-bg text-fg', className)}>
+      <aside className="hidden w-52 shrink-0 flex-col border-r border-border bg-surface md:flex">
+        <a
+          href={brandHref}
+          className="flex h-14 items-center border-b border-border-soft px-4 text-md font-bold text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent">
+          {brand}
+        </a>
+        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto p-2" aria-label="Workspace">
+          {navItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              aria-current={item.active ? 'page' : undefined}
+              className={cn(
+                'rounded-md px-3 py-2 text-md transition',
+                item.active
+                  ? 'bg-accent-soft font-medium text-accent-text'
+                  : 'text-fg-muted hover:bg-subtle hover:text-fg',
+              )}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        {sidebarFooter && <div className="border-t border-border-soft p-3">{sidebarFooter}</div>}
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border-soft px-4">
+          {crumbs ? <Breadcrumb items={crumbs} /> : <span />}
+          <div className="flex items-center gap-3">
+            {topbarActions}
+            <Avatar size="sm" name={userName} />
+          </div>
+        </header>
+        <main className="flex-1 overflow-y-auto">{children}</main>
+      </div>
+    </div>
+  );
+}

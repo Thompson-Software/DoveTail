@@ -2,7 +2,7 @@
   "label": "Templates",
   "position": 5,
   "link": {
-    "type": "generated-index",
-    "description": "Full-page compositions — sign-in, dashboard, and more — assembled from components and blocks. The live preview is the template; copy it and make it yours."
+    "type": "doc",
+    "id": "templates/overview"
   }
 }

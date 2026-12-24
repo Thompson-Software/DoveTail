@@ -1,0 +1,27 @@
+---
+title: Blog post
+sidebar_position: 6
+---
+
+import {BlogPostPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+An article page — breadcrumb, badges, headline, author meta, prose column,
+and an author card. Components only; pair with your CMS or MDX pipeline.
+
+<TemplateFrame url="acme.test/blog/tokens-first">
+  <BlogPostPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Blocks:** none — pure components
+- **Components:** `Avatar`, `Badge`, `Breadcrumb`, `Card`, `Separator`
+
+## Source
+
+`packages/templates/src/blog-post.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/blog-post.tsx).
+
+Props: `className`. The prose is plain markup — swap in your MDX renderer's
+typography styles or keep the `text-md`/`leading-relaxed` treatment.

@@ -14,6 +14,8 @@ export interface TestimonialsProps {
   subtitle?: ReactNode;
   items: Testimonial[];
   columns?: 1 | 2 | 3;
+  /** Anchor target for nav links. */
+  id?: string;
   className?: string;
 }
 
@@ -41,10 +43,11 @@ export function Testimonials({
   subtitle,
   items,
   columns = 3,
+  id,
   className,
 }: TestimonialsProps) {
   return (
-    <section className={cn('px-4 py-16', className)}>
+    <section id={id} className={cn('px-4 py-16', className)}>
       <div className="mx-auto max-w-5xl">
         {(title || subtitle) && (
           <div className="mb-10 flex max-w-2xl flex-col gap-3">

@@ -25,6 +25,7 @@ function dovetailTailwind(): Plugin {
           alias: {
             '@dovetail/ui': path.resolve(__dirname, '../packages/ui/src'),
             '@dovetail/blocks': path.resolve(__dirname, '../packages/blocks/src'),
+            '@dovetail/templates': path.resolve(__dirname, '../packages/templates/src'),
           },
         },
       };

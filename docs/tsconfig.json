@@ -10,7 +10,8 @@
     "paths": {
       "@site/*": ["./*"],
       "@dovetail/ui": ["../packages/ui/src"],
-      "@dovetail/blocks": ["../packages/blocks/src"]
+      "@dovetail/blocks": ["../packages/blocks/src"],
+      "@dovetail/templates": ["../packages/templates/src"]
     }
   },
   "exclude": [".docusaurus", "build"]
