@@ -76,7 +76,7 @@ export function TreeView({nodes, defaultExpanded = [], onSelect, value, 'aria-la
   };
 
   return (
-    <ul role="tree" aria-label={ariaLabel} className={cn('flex w-64 flex-col', className)}>
+    <ul role="tree" aria-label={ariaLabel} className={cn('m-0 flex w-64 list-none flex-col p-0', className)}>
       {nodes.map((node) => renderNode(node, 0))}
     </ul>
   );
