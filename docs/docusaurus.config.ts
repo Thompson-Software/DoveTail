@@ -21,11 +21,6 @@ function dovetailTailwind(): Plugin {
     },
     configureWebpack(config, isServer) {
       return {
-        // Rspack's persistent filesystem cache does not survive config changes
-        // (new aliases, new deps) — it serves stale module resolutions and has
-        // repeatedly wedged the dev server. Memory-only caching is correct;
-        // dev compile time cost is a second or two.
-        cache: isServer ? false : {type: 'memory'},
         resolve: {
           alias: {
             '@dovetail/ui': path.resolve(__dirname, '../packages/ui/src'),
@@ -47,6 +42,14 @@ const config: Config = {
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    faster: {
+      // v4 turns the faster family on; keep it — EXCEPT the rspack persistent
+      // filesystem cache. It corrupts when two dev servers share the cache dir
+      // (hard panic: "should have bucket pack metas") and has repeatedly served
+      // stale module resolutions across alias/dependency changes. Memory cache
+      // in dev is within a second or two of it.
+      rspackPersistentCache: false,
+    },
   },
 
   // Set the production url of your site here
