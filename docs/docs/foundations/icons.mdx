@@ -3,26 +3,8 @@ title: Icons
 description: Stroke-based SVG icons on a 24×24 grid — owned source, no dependency.
 ---
 
-import * as icons from '@dovetail/icons';
+import IconGallery from '@site/src/components/IconGallery';
 
-export function IconGallery() {
-  const names = Object.keys(icons).filter((n) => n.endsWith('Icon')).sort();
-  return (
-    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
-      {names.map((name) => {
-        const Icon = icons[name];
-        return (
-          <div
-            key={name}
-            className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-2 py-4">
-            <Icon size={22} className="text-fg" />
-            <span className="text-center text-xs text-fg-muted">{name.replace(/Icon$/, '')}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 Dovetail ships its own icon set — original stroke-based SVGs drawn on a 24×24 grid with a
 1.75px default stroke, round caps, and `currentColor` inheritance. No dependency, no emoji
@@ -84,5 +66,8 @@ Icons render `aria-hidden` by default. If an icon alone is the control (an icon 
 accessibility story belongs to the control's `aria-label`, not the svg.
 
 ## The set
+
+Click any icon to customize size, stroke weight, and color — then copy the SVG markup,
+copy the React usage, or download the `.svg` file.
 
 <IconGallery />

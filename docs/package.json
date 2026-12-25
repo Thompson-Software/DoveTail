@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build && pagefind --site build",
+    "start": "DOCUSAURUS_NO_PERSISTENT_CACHE=1 docusaurus start",
+    "build": "DOCUSAURUS_NO_PERSISTENT_CACHE=1 docusaurus build && pagefind --site build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
