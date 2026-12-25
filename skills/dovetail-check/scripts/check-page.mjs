@@ -68,6 +68,7 @@ function auditPage() {
     missingAlt: [],
     focusIssues: [],
     distortedShapes: [],
+    iconAlignment: [],
   };
 
   const vw = document.documentElement.clientWidth;
@@ -324,6 +325,61 @@ function auditPage() {
     });
   }
 
+  /* ---- leading-icon first-line alignment ----
+     In items-start flex rows, a leading icon must center on the first
+     text line. The failure modes seen in practice: magic-number nudges
+     (mt-0.5 pushing 2px low) compounding with inline-formatting strut
+     noise (a plain span wrapper adds its own line-box metrics) for
+     measured misalignments of 2-7px. The correct construction is a flex
+     wrapper sized to the line height: `flex h-5 shrink-0 items-center`.
+     Detection measures geometry directly — svg center vs first-line
+     center — so it catches every cause, not just known patterns.
+     Restricted to icon-sized svgs (8-24px): larger leading visuals
+     (avatars) legitimately center across multi-line content instead. */
+  const measuredIcons = new Set();
+  for (const el of document.querySelectorAll("body *")) {
+    if (el.closest("[inert]")) continue;
+    const cs = getComputedStyle(el);
+    if ((cs.display !== "flex" && cs.display !== "inline-flex") ||
+        // modern engines compute flex-start as flow-start (Box Alignment
+        // spec); accept every spelling of start-aligned cross axis
+        !/^(flex|flow)-start$|^start$/.test(cs.alignItems) ||
+        cs.flexDirection.startsWith("column")) continue;
+    const first = el.firstElementChild;
+    if (!first) continue;
+    const svg = first.tagName === "svg" ? first : first.querySelector("svg");
+    if (!svg || measuredIcons.has(svg)) continue;
+    const sr = svg.getBoundingClientRect();
+    if (sr.height < 8 || sr.height > 24 || sr.width === 0) continue;
+    // first text line in the following sibling — the deepest first
+    // element with its own direct text, approximating the first line
+    const sibling = first.nextElementSibling;
+    if (!sibling) continue;
+    let lineEl = null;
+    for (const node of [sibling, ...sibling.querySelectorAll("*")]) {
+      const own = [...node.childNodes].some(
+        (n) => n.nodeType === 3 && n.textContent.trim()
+      );
+      if (own) { lineEl = node; break; }
+    }
+    if (!lineEl) continue;
+    const tr = lineEl.getBoundingClientRect();
+    if (tr.width === 0) continue;
+    // icon must actually lead the text horizontally, else it isn't a
+    // leading icon (could be a trailing or independent element)
+    if (tr.left - sr.right > 48 || tr.left < sr.left) continue;
+    const lh = parseFloat(getComputedStyle(lineEl).lineHeight);
+    if (!lh) continue;
+    measuredIcons.add(svg);
+    const delta = (sr.top + sr.height / 2) - (tr.top + lh / 2);
+    if (Math.abs(delta) > 1.5) {
+      push(findings.iconAlignment, {
+        detail: desc(el),
+        delta: `${delta.toFixed(1)}px — center the icon on the first line with a flex wrapper sized to the line height (flex h-5 items-center), not margin nudges`,
+      });
+    }
+  }
+
   /* ---- images ---- */
   for (const el of document.querySelectorAll("img")) {
     if (!isVisible(el)) continue;
@@ -352,6 +408,7 @@ const SEVERITY = {
   tinyText: "warning",
   distortedShapes: "error",
   deadZIndex: "error",
+  iconAlignment: "warning",
 };
 
 for (const vpName of VIEWPORTS) {

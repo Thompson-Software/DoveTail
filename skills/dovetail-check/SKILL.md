@@ -15,9 +15,11 @@ chromium`). Then, with the app running:
 
 ```bash
 node .devin/skills/dovetail-check/scripts/check-page.mjs http://localhost:3000
-
-Run `node skills/dovetail-check/scripts/check-fences.mjs docs/docs` (no server needed) after editing `jsx live` demo fences — they compile only in the browser, so broken syntax is invisible to tsc/builds.
 ```
+
+In the Dovetail repo itself, also run `node skills/dovetail-check/scripts/check-fences.mjs
+docs/docs` (no server needed) after editing `jsx live` demo fences — they compile only in the
+browser, so broken syntax is invisible to tsc/builds.
 
 Options: `--theme light,dark` · `--viewport desktop,mobile` · `--out <dir>` · `--max <n>` (cap
 findings per check). Defaults: both themes, both viewports, out `.dovetail-check/`.
@@ -31,12 +33,40 @@ The script opens the page at 1440px and 390px in light and dark, and reports:
 - interactive targets under 24×24px
 - squashed circular elements — round chrome compressed by crowded flex rows
   (probes `flex-shrink` compression directly; fix is `shrink-0`)
+- leading icons misaligned with the first text line — measures svg center vs
+  line-center geometry in start-aligned flex rows, so it catches every cause
+  (margin nudges, inline strut noise, size mismatches). Fix is never another
+  nudge: wrap the icon in `flex h-5 shrink-0 items-center` — a flex box sized
+  to the line height centers the icon by construction
 - images without `alt`
 - keyboard focus with no visible indicator
 - console errors and uncaught page errors
 
 It saves a screenshot of every view under `.dovetail-check/<timestamp>/` so you can look at what it
 measured. Exit code 1 means error-level findings; warnings alone exit 0.
+
+## Auto-correct mechanical anti-patterns
+
+`fix-patterns.mjs` scans component sources and rewrites the defect classes that are safe to
+fix mechanically:
+
+```bash
+node .devin/skills/dovetail-check/scripts/fix-patterns.mjs src/           # dry run — reports
+node .devin/skills/dovetail-check/scripts/fix-patterns.mjs src/ --write   # applies
+```
+
+- **list-hardening** — `<ul>`/`<ol>` without `list-none` leaks UA disc markers and 40px of
+  `padding-inline-start` in no-preflight consumers. Recognizes already-hardened lists including
+  `cn()`-wrapped class expressions; complex multi-line cases are reported for manual review
+  rather than guessed at.
+- **icon-nudge** — margin nudges (`mt-0.5`/`mt-1`) on icon-wrapper spans misalign the icon
+  with the first text line by 2-7px. Rewrites to the deterministic centering wrapper
+  `flex h-5 items-center`. Only fires on purely structural wrapper spans — a span carrying
+  visual classes (`size-*`, `rounded-full`, `bg-*`) is the visual element itself and is never
+  touched.
+
+After `--write`, verify with `check-page.mjs` — the runtime audit is the backstop for
+everything the codemod can't statically prove.
 
 ## Fix order
 
