@@ -52,6 +52,10 @@
   --dt-scrim: rgb(28 25 23 / 0.45);
   --dt-accent: #ea580c;
   --dt-accent-soft: #ea580c1a;
+  --dt-accent-soft-solid: var(--dt-accent);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-accent-soft-solid: color-mix(in srgb, var(--dt-accent) 10%, var(--dt-surface));
+  }
   --dt-accent-text: #9a3412;
   --dt-accent-fg: #1c1917;
   --dt-accent-strong: #9a3412;
@@ -61,15 +65,31 @@
   --dt-success: #16a34a;
   --dt-success-soft: #16a34a1a;
   --dt-success-text: #166534;
+  --dt-success-soft-solid: var(--dt-success);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-success-soft-solid: color-mix(in srgb, var(--dt-success) 10%, var(--dt-surface));
+  }
   --dt-warning: #d97706;
   --dt-warning-soft: #d977061a;
   --dt-warning-text: #92400e;
+  --dt-warning-soft-solid: var(--dt-warning);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-warning-soft-solid: color-mix(in srgb, var(--dt-warning) 10%, var(--dt-surface));
+  }
   --dt-danger: #dc2626;
   --dt-danger-soft: #dc26261a;
   --dt-danger-text: #991b1b;
+  --dt-danger-soft-solid: var(--dt-danger);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-danger-soft-solid: color-mix(in srgb, var(--dt-danger) 10%, var(--dt-surface));
+  }
   --dt-info: #0d9488;
   --dt-info-soft: #0d94881a;
   --dt-info-text: #115e59;
+  --dt-info-soft-solid: var(--dt-info);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-info-soft-solid: color-mix(in srgb, var(--dt-info) 10%, var(--dt-surface));
+  }
   --dt-font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --dt-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
@@ -172,6 +192,10 @@
   --dt-scrim: rgb(0 0 0 / 0.6);
   --dt-accent: #fb923c;
   --dt-accent-soft: #fb923c1f;
+  --dt-accent-soft-solid: var(--dt-accent);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-accent-soft-solid: color-mix(in srgb, var(--dt-accent) 12%, var(--dt-surface));
+  }
   --dt-accent-text: #fdba74;
   --dt-accent-fg: #1c1917;
   --dt-accent-strong: #fb923c;
@@ -180,15 +204,31 @@
   --dt-danger-strong-fg: #1c1917;
   --dt-success: #4ade80;
   --dt-success-soft: #4ade8024;
+  --dt-success-soft-solid: var(--dt-success);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-success-soft-solid: color-mix(in srgb, var(--dt-success) 14%, var(--dt-surface));
+  }
   --dt-success-text: #86efac;
   --dt-warning: #fbbf24;
   --dt-warning-soft: #fbbf241f;
+  --dt-warning-soft-solid: var(--dt-warning);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-warning-soft-solid: color-mix(in srgb, var(--dt-warning) 12%, var(--dt-surface));
+  }
   --dt-warning-text: #fcd34d;
   --dt-danger: #f87171;
   --dt-danger-soft: #f871711f;
+  --dt-danger-soft-solid: var(--dt-danger);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-danger-soft-solid: color-mix(in srgb, var(--dt-danger) 12%, var(--dt-surface));
+  }
   --dt-danger-text: #fca5a5;
   --dt-info: #2dd4bf;
   --dt-info-soft: #2dd4bf24;
+  --dt-info-soft-solid: var(--dt-info);
+  @supports (color: color-mix(in lab, red, red)) {
+    --dt-info-soft-solid: color-mix(in srgb, var(--dt-info) 14%, var(--dt-surface));
+  }
   --dt-info-text: #5eead4;
   --dt-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
   --dt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px rgb(0 0 0 / 0.2);
@@ -1325,6 +1365,9 @@
   .bg-accent-soft {
     background-color: var(--dt-accent-soft);
   }
+  .bg-accent-soft-solid {
+    background-color: var(--dt-accent-soft-solid);
+  }
   .bg-accent-soft\/40 {
     background-color: var(--dt-accent-soft);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1379,6 +1422,9 @@
   .bg-info-soft {
     background-color: var(--dt-info-soft);
   }
+  .bg-info-soft-solid {
+    background-color: var(--dt-info-soft-solid);
+  }
   .bg-inverse {
     background-color: var(--dt-inverse);
   }
@@ -1409,6 +1455,9 @@
   .bg-success-soft {
     background-color: var(--dt-success-soft);
   }
+  .bg-success-soft-solid {
+    background-color: var(--dt-success-soft-solid);
+  }
   .bg-surface {
     background-color: var(--dt-surface);
   }
@@ -1429,6 +1478,9 @@
   }
   .bg-warning-soft {
     background-color: var(--dt-warning-soft);
+  }
+  .bg-warning-soft-solid {
+    background-color: var(--dt-warning-soft-solid);
   }
   .bg-gradient-to-r {
     --tw-gradient-position: to right in oklab;

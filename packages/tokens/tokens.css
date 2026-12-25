@@ -45,6 +45,7 @@
   --color-edge: var(--dt-edge);
   --color-accent: var(--dt-accent);
   --color-accent-soft: var(--dt-accent-soft);
+  --color-accent-soft-solid: var(--dt-accent-soft-solid);
   --color-accent-text: var(--dt-accent-text);
   --color-accent-fg: var(--dt-accent-fg);
   --color-accent-strong: var(--dt-accent-strong);
@@ -53,15 +54,19 @@
   --color-danger-strong-fg: var(--dt-danger-strong-fg);
   --color-success: var(--dt-success);
   --color-success-soft: var(--dt-success-soft);
+  --color-success-soft-solid: var(--dt-success-soft-solid);
   --color-success-text: var(--dt-success-text);
   --color-warning: var(--dt-warning);
   --color-warning-soft: var(--dt-warning-soft);
+  --color-warning-soft-solid: var(--dt-warning-soft-solid);
   --color-warning-text: var(--dt-warning-text);
   --color-danger: var(--dt-danger);
   --color-danger-soft: var(--dt-danger-soft);
+  --color-danger-soft-solid: var(--dt-danger-soft-solid);
   --color-danger-text: var(--dt-danger-text);
   --color-info: var(--dt-info);
   --color-info-soft: var(--dt-info-soft);
+  --color-info-soft-solid: var(--dt-info-soft-solid);
   --color-info-text: var(--dt-info-text);
   --color-inverse: var(--dt-inverse);
   --color-inverse-fg: var(--dt-inverse-fg);
@@ -163,6 +168,12 @@
   /* accent */
   --dt-accent: #ea580c;
   --dt-accent-soft: #ea580c1a;
+  /* opaque composite of the soft tint over surface — mathematically identical
+     to the translucent wash on plain surfaces, but nothing shows through when
+     the element overlaps other content (avatars over banners). MUST be defined
+     inside each theme block: custom-property var() references compute where
+     defined, so a single :root definition would freeze the light composite. */
+  --dt-accent-soft-solid: color-mix(in srgb, var(--dt-accent) 10%, var(--dt-surface));
   /* -text tokens sit on their ~10% -soft tints — they need the 800-shade
      depth to hold 4.5:1 (the 700s measured 4.15–4.22:1) */
   --dt-accent-text: #9a3412;
@@ -183,15 +194,19 @@
   --dt-success: #16a34a;
   --dt-success-soft: #16a34a1a;
   --dt-success-text: #166534;
+  --dt-success-soft-solid: color-mix(in srgb, var(--dt-success) 10%, var(--dt-surface));
   --dt-warning: #d97706;
   --dt-warning-soft: #d977061a;
   --dt-warning-text: #92400e;
+  --dt-warning-soft-solid: color-mix(in srgb, var(--dt-warning) 10%, var(--dt-surface));
   --dt-danger: #dc2626;
   --dt-danger-soft: #dc26261a;
   --dt-danger-text: #991b1b;
+  --dt-danger-soft-solid: color-mix(in srgb, var(--dt-danger) 10%, var(--dt-surface));
   --dt-info: #0d9488;
   --dt-info-soft: #0d94881a;
   --dt-info-text: #115e59;
+  --dt-info-soft-solid: color-mix(in srgb, var(--dt-info) 10%, var(--dt-surface));
 
   /* typography */
   /* Inter Variable / Inter first — the preferred face when installed (the
@@ -327,6 +342,7 @@
   /* accent */
   --dt-accent: #fb923c;
   --dt-accent-soft: #fb923c1f;
+  --dt-accent-soft-solid: color-mix(in srgb, var(--dt-accent) 12%, var(--dt-surface));
   --dt-accent-text: #fdba74;
   --dt-accent-fg: #1c1917;
   --dt-accent-strong: #fb923c;
@@ -337,15 +353,19 @@
   /* status */
   --dt-success: #4ade80;
   --dt-success-soft: #4ade8024;
+  --dt-success-soft-solid: color-mix(in srgb, var(--dt-success) 14%, var(--dt-surface));
   --dt-success-text: #86efac;
   --dt-warning: #fbbf24;
   --dt-warning-soft: #fbbf241f;
+  --dt-warning-soft-solid: color-mix(in srgb, var(--dt-warning) 12%, var(--dt-surface));
   --dt-warning-text: #fcd34d;
   --dt-danger: #f87171;
   --dt-danger-soft: #f871711f;
+  --dt-danger-soft-solid: color-mix(in srgb, var(--dt-danger) 12%, var(--dt-surface));
   --dt-danger-text: #fca5a5;
   --dt-info: #2dd4bf;
   --dt-info-soft: #2dd4bf24;
+  --dt-info-soft-solid: color-mix(in srgb, var(--dt-info) 14%, var(--dt-surface));
   --dt-info-text: #5eead4;
 
   /* elevation — deeper, softer; edges do more of the work */

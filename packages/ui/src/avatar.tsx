@@ -20,11 +20,14 @@ const sizes: Record<NonNullable<AvatarProps['size']>, string> = {
 
 /* Deterministic initials colors — a name hashes to one of the status soft/text
    pairs so avatar lists don't render as a wall of identical orange. */
+/* solid soft variants — translucent washes would let overlapping content
+   (banners, images) bleed through the initials; solids composite identically
+   on plain surfaces but stay opaque anywhere. */
 const TONES = [
-  'bg-accent-soft text-accent-text',
-  'bg-success-soft text-success-text',
-  'bg-info-soft text-info-text',
-  'bg-warning-soft text-warning-text',
+  'bg-accent-soft-solid text-accent-text',
+  'bg-success-soft-solid text-success-text',
+  'bg-info-soft-solid text-info-text',
+  'bg-warning-soft-solid text-warning-text',
 ] as const;
 
 function toneFor(seed: string): string {
