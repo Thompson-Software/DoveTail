@@ -82,7 +82,7 @@ export function Alert({
       role={tone === 'danger' ? 'alert' : 'status'}
       className={cn('flex items-start gap-3 rounded-md p-4 text-sm', tones[tone], className)}
       {...rest}>
-      <span className="mt-0.5 shrink-0" aria-hidden="true">
+      <span className="flex h-5 shrink-0 items-center" aria-hidden="true">
         {icon ?? <ToneIcon tone={tone} />}
       </span>
       <div className="flex flex-col gap-1">
