@@ -4,62 +4,81 @@ sidebar_position: 1
 
 # Installation
 
-The foundation ships today: `packages/tokens/tokens.css` in the repo (npm publish pending),
-alongside `packages/ui` (20 components), `packages/blocks` (assembled sections), and starter
-templates. The registry is still in development — the `--dt-*` token names shown here are the
-contract and won't change.
+Dovetail components are plain `.tsx` files you copy into your project and own. They read only
+`--dt-*` design tokens and compile to the exact same pixels whether you build with **Tailwind
+CSS v4** or **plain vanilla CSS** — pick whichever your project uses.
 
-Dovetail is consumed the way modern component systems are: tokens first, components as files you
-own.
+## Choose your flavor
 
-## 1. Install the tokens
+| | Tailwind CSS | Vanilla CSS |
+| --- | --- | --- |
+| **You need** | Tailwind v4 in your build | Nothing — one static stylesheet |
+| **The CSS** | `@import` tokens, utilities compile in your build | Link `dovetail.css` — precompiled, no build step |
+| **The components** | Copy `.tsx` files as-is | Copy the *same* `.tsx` files as-is |
+| **The output** | Identical — the vanilla file *is* the compiled utilities | Identical |
 
-The foundation is a single stylesheet of CSS variables plus a Tailwind v4 `@theme` mapping:
+The class names in component source are utility-style either way; vanilla consumers simply
+never touch a Tailwind toolchain. (A semantic-class flavor — `.dt-button` style markup — is
+in development as a generated artifact.)
+
+## Path 1 — Tailwind CSS v4
+
+```css
+/* globals.css */
+@import "tailwindcss";
+@import "@dovetail/tokens";   /* or a local copy of packages/tokens/tokens.css */
+```
 
 ```bash
 # once published:
 npm install @dovetail/tokens
 
-# for now, from the repo:
+# for now, from the repo — or copy packages/tokens/tokens.css into your project:
 npm install github:Thompson-Software/dovetail/packages/tokens
-# or copy packages/tokens/tokens.css into your project
-```
-
-```css
-/* globals.css */
-@import "tailwindcss";
-@import "@dovetail/tokens";   /* or your local copy of tokens.css */
 ```
 
 That one import gives you every `--dt-*` variable in light and dark, and utilities like
-`bg-surface`, `text-fg-muted`, `rounded-md`, `shadow-card` that resolve to them. The variables
-also work without Tailwind — the `@theme` blocks are simply ignored.
+`bg-surface`, `text-fg-muted`, `rounded-md`, `shadow-card` that resolve to them. Tailwind
+scans your source and emits only the utilities you use.
 
-Requirements: the tokens alone work in any CSS project; components need React 19+ and Tailwind
-CSS v4.
+## Path 2 — Vanilla CSS
 
-## 2. Add components & blocks
+One file, no build step:
 
-Components are plain `.tsx` files — TypeScript, Tailwind v4, one file each, reading only
-tokens. Blocks are the same, composed from components. Two ways to get them:
+```html
+<link rel="stylesheet" href="dovetail.css" />
+```
 
-- **Registry (planned):** a shadcn-style registry serves each component with its dependencies:
+Grab [`dovetail.css`](/dovetail.css) from this site (or build it from the repo with
+`npm run build:vanilla`). It contains the design tokens in light and dark, the base
+hardening layer, the z-index scale, and every utility class the components use —
+statically compiled. Since it *is* the same generated CSS a Tailwind build produces,
+rendering is identical by construction.
 
-  ```bash
-  npx shadcn@latest init
-  npx shadcn add https://<docs-site>/r/button
-  ```
+## Either way — the root contract and components
 
-- **Copy:** open the component's docs page — the live playground shows the exact source — and
-  copy `packages/ui/src/<name>.tsx` (or `packages/blocks/src/<name>.tsx`) into
-  `components/dovetail/` so it stays clearly yours to edit. Components need `clsx` +
-  `tailwind-merge` for the `cn` helper; blocks additionally import `@dovetail/ui`.
+Components inherit their base text color and surface from context. Wrap your app root once:
 
-## 3. Point Tailwind at the tokens
+```jsx
+<div className="bg-bg text-fg font-sans">
+  <App />
+</div>
+```
 
-The tokens package ships an `@theme inline` block so semantic utilities map to the variables —
-`bg-surface` resolves to `var(--dt-surface)`. If you prefer explicit utilities, the mapping table
-lives in the tokens source.
+Then copy components in. Open any component's docs page — the live playground shows the exact
+source — and copy `packages/ui/src/<name>.tsx` (or `packages/blocks/src/<name>.tsx`) into
+`components/dovetail/`. Components need `clsx` + `tailwind-merge` for the `cn` helper (plain
+JavaScript — no Tailwind toolchain required); blocks additionally import `@dovetail/ui`.
+
+```bash
+npm install clsx tailwind-merge
+```
+
+## Tokens only, no utilities
+
+Writing your own CSS from scratch? `tokens.css` works as plain CSS variables on its own —
+the `@theme` blocks are ignored outside Tailwind. Reference `var(--dt-accent)`, `var(--dt-fg-muted)`,
+`var(--dt-space-4)` directly in your stylesheets, in light and dark.
 
 ## What's next
 

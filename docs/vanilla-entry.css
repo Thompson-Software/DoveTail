@@ -1,0 +1,10 @@
+/* Entry for the vanilla-CSS build — compiles the exact same pipeline the docs
+   site uses (tokens + theme + utilities, no preflight) into one static file.
+   Input for scripts/build-vanilla.mjs; not consumed at runtime. */
+@import "../packages/tokens/tokens.css";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../packages/ui/src";
+@source "../packages/blocks/src";
+@source "../packages/templates/src";
