@@ -570,6 +570,9 @@
   .ml-\[13px\] {
     margin-left: 13px;
   }
+  .ml-auto {
+    margin-left: auto;
+  }
   .line-clamp-2 {
     overflow: hidden;
     display: -webkit-box;
@@ -1169,6 +1172,9 @@
     border-top-width: calc(1px * var(--tw-divide-y-reverse));
     border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
   }
+  :where(.divide-border > :not(:last-child)) {
+    border-color: var(--dt-border);
+  }
   :where(.divide-border-soft > :not(:last-child)) {
     border-color: var(--dt-border-soft);
   }
@@ -1440,14 +1446,11 @@
       background-color: color-mix(in oklab, var(--dt-inverse-fg) 15%, transparent);
     }
   }
-  .bg-inverse-fg\/20 {
-    background-color: var(--dt-inverse-fg);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--dt-inverse-fg) 20%, transparent);
-    }
-  }
   .bg-muted {
     background-color: var(--dt-muted);
+  }
+  .bg-raised {
+    background-color: var(--dt-raised);
   }
   .bg-scrim {
     background-color: var(--dt-scrim);

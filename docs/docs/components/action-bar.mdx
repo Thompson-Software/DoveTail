@@ -2,14 +2,10 @@
 title: Action bar
 ---
 
-Contextual bulk-action bar — inverse-styled pill that appears when items are selected, usually
-fixed bottom-center over a table or list.
-
-The pill is intentionally inverse: near-black in light mode, near-white in dark mode, flipping
-with the theme. A floating bar sits over arbitrary content — rows, images, scrolled pages — so
-no surface token can guarantee contrast against all of it; inverse can. This is the same
-treatment Linear and Vercel use for their selection bars. It is not a dark-mode element leaking
-into light mode.
+Contextual bulk-action bar that appears when items are selected, usually fixed bottom-center
+over a table or list. The pill floats on the raised surface — the same tonal treatment as
+popovers and menus — with the overlay shadow's edge ring separating it from whatever scrolls
+beneath, in both themes.
 
 ## Usage
 
@@ -32,17 +28,18 @@ import {ActionBar, Button, Checkbox} from '@dovetail/ui';
     ))}
   </div>
   <div className="absolute inset-x-0 bottom-3 flex justify-center">
-    <ActionBar leading="3 selected" className="shadow-overlay">
-      <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Archive</Button>
-      <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Label</Button>
-      <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Delete</Button>
+    <ActionBar leading="3 selected">
+      <Button size="sm" variant="ghost">Archive</Button>
+      <Button size="sm" variant="ghost">Label</Button>
+      <Button size="sm" variant="ghost">Delete</Button>
     </ActionBar>
   </div>
 </div>
 ````
 
-The selected rows use `bg-accent-soft`; the bar passes over them unchanged — that readability
-over tinted content is exactly what the inverse treatment buys.
+Because the bar uses ordinary surface tokens, the ghost buttons inside it need no color
+overrides — they inherit the bar's foreground and their hover washes read correctly against
+the raised surface.
 
 ## Props
 
