@@ -49,7 +49,7 @@ export function Stepper({steps, current, orientation = 'horizontal', onStepClick
           </span>
         );
         const label = (
-          <span className="flex flex-col gap-0.5 pt-0.5">
+          <span className={cn('flex flex-col gap-0.5 pt-0.5', !vertical && 'items-center text-center')}>
             <span className={cn('text-sm font-medium', state === 'pending' ? 'text-fg-subtle' : 'text-fg')}>
               {step.label}
             </span>
@@ -62,8 +62,17 @@ export function Stepper({steps, current, orientation = 'horizontal', onStepClick
           <li
             key={step.id}
             aria-current={state === 'active' ? 'step' : undefined}
-            className={cn('flex', vertical ? 'flex-row items-start gap-3' : 'flex-1 flex-col gap-2')}>
-            <span className={cn('flex items-center gap-3', vertical ? '' : 'w-full')}>
+            className={cn('m-0 flex', vertical ? 'flex-row items-start gap-3' : 'flex-1 flex-col items-center gap-2')}>
+            <span className={cn('flex items-center', vertical ? 'gap-3' : 'w-full gap-3')}>
+              {!vertical && (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'h-0.5 flex-1',
+                    i === 0 ? 'bg-transparent' : i - 1 < current ? 'bg-accent' : 'bg-border',
+                  )}
+                />
+              )}
               {clickable ? (
                 <button
                   type="button"
@@ -73,8 +82,14 @@ export function Stepper({steps, current, orientation = 'horizontal', onStepClick
                   {circle}
                 </button>
               ) : circle}
-              {!vertical && i < steps.length - 1 && (
-                <span aria-hidden="true" className={cn('h-0.5 flex-1 rounded-full', i < current ? 'bg-accent' : 'bg-border')} />
+              {!vertical && (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'h-0.5 flex-1',
+                    i === steps.length - 1 ? 'bg-transparent' : i < current ? 'bg-accent' : 'bg-border',
+                  )}
+                />
               )}
             </span>
             {vertical ? (

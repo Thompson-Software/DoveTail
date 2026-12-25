@@ -93,3 +93,5 @@ A component is visually done when, in both themes at desktop and mobile widths:
 
 If any of those is unverified, the work is unfinished — say so rather than shipping "probably
 fine."
+
+- **Infima typography leaking into demos** — the docs theme's `.markdown li + li { margin-top }` prose rule hits every `li` inside live RESULT panes, silently shifting non-first items in steppers, tree views, and menus. Neutralized in custom.css for playground previews, but remember it when a demo's spacing looks phantom-shifted: suspect host-page typography before suspecting the component. Copyable components with strict geometry (stepper) also carry explicit `m-0` as defense, since consumers drop them into prose-styled containers too.

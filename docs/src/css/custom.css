@@ -226,3 +226,11 @@ html[data-theme='dark'] {
 .theme-layout-navbar {
   z-index: var(--dt-z-sticky);
 }
+
+/* Infima's prose rule `.markdown li + li { margin-top }` leaks into live-playground
+   RESULT panes (they render inside .markdown), silently shifting every non-first
+   li in component demos — tree views, menus, steppers. Component items manage
+   their own spacing explicitly, so neutralize it inside previews. */
+.markdown [class*='playgroundPreview'] li + li {
+  margin-top: 0;
+}
