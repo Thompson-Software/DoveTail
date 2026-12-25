@@ -51,6 +51,27 @@ import {PencilIcon, CopyIcon, TrashIcon} from '@dovetail/icons';
 </DropdownMenu>
 ````
 
+## Color and thickness
+
+Icons inherit `currentColor` — recolor with any `text-*` utility or a parent’s color,
+and tune weight with `strokeWidth`:
+
+````jsx live
+import {HeartIcon, BellIcon, SettingsIcon, StarIcon} from '@dovetail/icons';
+
+<div className="flex items-center gap-6">
+  <HeartIcon size={22} className="text-danger-text" />
+  <BellIcon size={22} className="text-accent-text" />
+  <StarIcon size={22} className="text-fg-subtle" />
+  <SettingsIcon size={22} className="text-fg" strokeWidth={1.2} />
+  <SettingsIcon size={22} className="text-fg" strokeWidth={1.75} />
+  <SettingsIcon size={22} className="text-fg" strokeWidth={2.5} />
+</div>
+````
+
+Every icon also accepts standard SVG props (`style`, `onClick`, …) via rest spread,
+so `style={{color: '#0ea5e9'}}` works for one-off values outside the token scale.
+
 ## Props
 
 | Prop | Type | Default | Description |
