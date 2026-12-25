@@ -207,6 +207,9 @@
   }
 }
 @layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
   button, input, select, optgroup, textarea, ::file-selector-button {
     font: inherit;
     font-feature-settings: inherit;

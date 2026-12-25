@@ -1,0 +1,11 @@
+/* card.css — generated semantic flavor. Do not edit by hand;
+   regenerate with scripts/build-semantic.mjs */
+
+.dt-card {
+  border-radius: var(--dt-radius-lg);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  border-color: var(--dt-border);
+  background-color: var(--dt-surface);
+  padding: calc(var(--dt-space-1) * 6);
+}

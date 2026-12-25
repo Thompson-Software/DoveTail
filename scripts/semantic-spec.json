@@ -1,0 +1,372 @@
+{
+  "button": {
+    "out": "button",
+    "classes": {
+      "dt-button": {
+        "tokens": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border font-medium transition motion-reduce:transition-none select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60"
+      },
+      "dt-button--primary": {
+        "tokens": "border-transparent bg-accent-strong text-accent-strong-fg hover:bg-[color-mix(in_srgb,var(--dt-accent-strong),black_12%)] active:bg-[color-mix(in_srgb,var(--dt-accent-strong),black_22%)]"
+      },
+      "dt-button--secondary": {
+        "tokens": "border-border bg-surface text-fg hover:bg-subtle active:bg-muted"
+      },
+      "dt-button--ghost": {
+        "tokens": "border-transparent bg-transparent text-fg hover:bg-subtle active:bg-muted"
+      },
+      "dt-button--danger": {
+        "tokens": "border-transparent bg-danger-strong text-danger-strong-fg hover:bg-[color-mix(in_srgb,var(--dt-danger-strong),black_12%)] active:bg-[color-mix(in_srgb,var(--dt-danger-strong),black_22%)]"
+      },
+      "dt-button--sm": {
+        "tokens": "h-8 px-3 text-sm"
+      },
+      "dt-button--md": {
+        "tokens": "h-10 px-4 text-md"
+      },
+      "dt-button--lg": {
+        "tokens": "h-12 px-6 text-lg"
+      },
+      "dt-button-spinner": {
+        "tokens": "size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+      },
+      "dt-button--full": {
+        "tokens": "w-full"
+      },
+      "dt-button--disabled-link": {
+        "tokens": "pointer-events-none"
+      }
+    },
+    "edits": [
+      {
+        "find": "'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border font-medium'",
+        "replace": "'dt-button'"
+      },
+      {
+        "find": "'transition motion-reduce:transition-none select-none cursor-pointer'",
+        "replace": "''"
+      },
+      {
+        "find": "'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'",
+        "replace": "''"
+      },
+      {
+        "find": "'disabled:cursor-not-allowed disabled:opacity-60'",
+        "replace": "''"
+      },
+      {
+        "find": "'border-transparent bg-accent-strong text-accent-strong-fg'",
+        "replace": "'dt-button--primary'"
+      },
+      {
+        "find": "'hover:bg-[color-mix(in_srgb,var(--dt-accent-strong),black_12%)]'",
+        "replace": "''"
+      },
+      {
+        "find": "'active:bg-[color-mix(in_srgb,var(--dt-accent-strong),black_22%)]'",
+        "replace": "''"
+      },
+      {
+        "find": "'border-border bg-surface text-fg'",
+        "replace": "'dt-button--secondary'"
+      },
+      {
+        "find": "'hover:bg-subtle active:bg-muted'",
+        "replace": "''"
+      },
+      {
+        "find": "'border-transparent bg-transparent text-fg'",
+        "replace": "'dt-button--ghost'"
+      },
+      {
+        "find": "'hover:bg-subtle active:bg-muted'",
+        "replace": "''"
+      },
+      {
+        "find": "'border-transparent bg-danger-strong text-danger-strong-fg'",
+        "replace": "'dt-button--danger'"
+      },
+      {
+        "find": "'hover:bg-[color-mix(in_srgb,var(--dt-danger-strong),black_12%)]'",
+        "replace": "''"
+      },
+      {
+        "find": "'active:bg-[color-mix(in_srgb,var(--dt-danger-strong),black_22%)]'",
+        "replace": "''"
+      },
+      {
+        "find": "'h-8 px-3 text-sm'",
+        "replace": "'dt-button--sm'"
+      },
+      {
+        "find": "'h-10 px-4 text-md'",
+        "replace": "'dt-button--md'"
+      },
+      {
+        "find": "'h-12 px-6 text-lg'",
+        "replace": "'dt-button--lg'"
+      },
+      {
+        "find": "className=\"size-4 animate-spin rounded-full border-2 border-current border-t-transparent\"",
+        "replace": "className=\"dt-button-spinner\""
+      },
+      {
+        "find": "fullWidth && 'w-full'",
+        "replace": "fullWidth && 'dt-button--full'"
+      },
+      {
+        "find": "href && disabled && 'pointer-events-none'",
+        "replace": "href && disabled && 'dt-button--disabled-link'"
+      }
+    ]
+  },
+  "card": {
+    "out": "card",
+    "classes": {
+      "dt-card": {
+        "tokens": "rounded-lg border border-border bg-surface p-6"
+      }
+    },
+    "edits": [
+      {
+        "find": "'rounded-lg border border-border bg-surface p-6'",
+        "replace": "'dt-card'"
+      }
+    ]
+  },
+  "badge": {
+    "out": "badge",
+    "classes": {
+      "dt-badge": {
+        "tokens": "inline-flex items-center gap-1.5 rounded-full font-medium"
+      },
+      "dt-badge--sm": {
+        "tokens": "px-1.5 py-0 text-xs"
+      },
+      "dt-badge--md": {
+        "tokens": "px-2.5 py-0.5 text-xs"
+      },
+      "dt-badge--neutral": {
+        "tokens": "bg-muted text-fg"
+      },
+      "dt-badge--accent": {
+        "tokens": "bg-accent-soft text-accent-text"
+      },
+      "dt-badge--success": {
+        "tokens": "bg-success-soft text-success-text"
+      },
+      "dt-badge--warning": {
+        "tokens": "bg-warning-soft text-warning-text"
+      },
+      "dt-badge--danger": {
+        "tokens": "bg-danger-soft text-danger-text"
+      },
+      "dt-badge--info": {
+        "tokens": "bg-info-soft text-info-text"
+      }
+    },
+    "edits": [
+      {
+        "find": "'inline-flex items-center gap-1.5 rounded-full font-medium'",
+        "replace": "'dt-badge'"
+      },
+      {
+        "find": "size === 'sm' ? 'px-1.5 py-0 text-xs' : 'px-2.5 py-0.5 text-xs'",
+        "replace": "size === 'sm' ? 'dt-badge--sm' : 'dt-badge--md'"
+      },
+      {
+        "find": "neutral: 'bg-muted text-fg'",
+        "replace": "neutral: 'dt-badge--neutral'"
+      },
+      {
+        "find": "accent: 'bg-accent-soft text-accent-text'",
+        "replace": "accent: 'dt-badge--accent'"
+      },
+      {
+        "find": "success: 'bg-success-soft text-success-text'",
+        "replace": "success: 'dt-badge--success'"
+      },
+      {
+        "find": "warning: 'bg-warning-soft text-warning-text'",
+        "replace": "warning: 'dt-badge--warning'"
+      },
+      {
+        "find": "danger: 'bg-danger-soft text-danger-text'",
+        "replace": "danger: 'dt-badge--danger'"
+      },
+      {
+        "find": "info: 'bg-info-soft text-info-text'",
+        "replace": "info: 'dt-badge--info'"
+      }
+    ]
+  },
+  "input": {
+    "out": "input",
+    "classes": {
+      "dt-input-wrapper": {
+        "tokens": "flex flex-col gap-2"
+      },
+      "dt-input-wrapper--full": {
+        "tokens": "w-full"
+      },
+      "dt-input-label": {
+        "tokens": "text-sm font-medium text-fg"
+      },
+      "dt-input-icon": {
+        "tokens": "pointer-events-none absolute inset-y-0 left-3 flex items-center text-fg-subtle"
+      },
+      "dt-input": {
+        "tokens": "w-full rounded-md border bg-surface text-fg placeholder:text-fg-subtle transition motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60",
+        "extra": "border-border"
+      },
+      "dt-input--sm": {
+        "tokens": "h-8 px-3 text-sm"
+      },
+      "dt-input--md": {
+        "tokens": "h-10 px-4 text-md"
+      },
+      "dt-input--lg": {
+        "tokens": "h-12 px-5 text-lg"
+      },
+      "dt-input--with-icon": {
+        "tokens": "pl-9"
+      },
+      "dt-input--error": {
+        "tokens": "border-danger"
+      },
+      "dt-input-error": {
+        "tokens": "text-sm text-danger-text"
+      },
+      "dt-input-helper": {
+        "tokens": "text-sm text-fg-muted"
+      }
+    },
+    "edits": [
+      {
+        "find": "'flex flex-col gap-2'",
+        "replace": "'dt-input-wrapper'"
+      },
+      {
+        "find": "fullWidth && 'w-full'",
+        "replace": "fullWidth && 'dt-input-wrapper--full'"
+      },
+      {
+        "find": "className=\"text-sm font-medium text-fg\"",
+        "replace": "className=\"dt-input-label\""
+      },
+      {
+        "find": "className=\"pointer-events-none absolute inset-y-0 left-3 flex items-center text-fg-subtle\"",
+        "replace": "className=\"dt-input-icon\""
+      },
+      {
+        "find": "sm: 'h-8 px-3 text-sm'",
+        "replace": "sm: 'dt-input--sm'"
+      },
+      {
+        "find": "md: 'h-10 px-4 text-md'",
+        "replace": "md: 'dt-input--md'"
+      },
+      {
+        "find": "lg: 'h-12 px-5 text-lg'",
+        "replace": "lg: 'dt-input--lg'"
+      },
+      {
+        "find": "'w-full rounded-md border bg-surface text-fg',\n            'placeholder:text-fg-subtle transition motion-reduce:transition-none',\n            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',\n            'disabled:cursor-not-allowed disabled:opacity-60',",
+        "replace": "'dt-input',"
+      },
+      {
+        "find": "icon && 'pl-9'",
+        "replace": "icon && 'dt-input--with-icon'"
+      },
+      {
+        "find": "error ? 'border-danger' : 'border-border'",
+        "replace": "error && 'dt-input--error'"
+      },
+      {
+        "find": "className=\"text-sm text-danger-text\"",
+        "replace": "className=\"dt-input-error\""
+      },
+      {
+        "find": "className=\"text-sm text-fg-muted\"",
+        "replace": "className=\"dt-input-helper\""
+      }
+    ]
+  },
+  "checkbox": {
+    "out": "checkbox",
+    "anchors": {
+      "peer": "dt-checkbox-input",
+      "group": "dt-checkbox-row"
+    },
+    "classes": {
+      "dt-checkbox-wrapper": {
+        "tokens": "flex flex-col gap-1.5"
+      },
+      "dt-checkbox-row": {
+        "tokens": "flex items-start gap-3 cursor-pointer"
+      },
+      "dt-checkbox-row--disabled": {
+        "tokens": "cursor-not-allowed opacity-60"
+      },
+      "dt-checkbox-input": {
+        "tokens": "sr-only"
+      },
+      "dt-checkbox-box": {
+        "tokens": "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-sm border transition peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-disabled:cursor-not-allowed peer-disabled:opacity-60 border-border bg-surface text-transparent group-has-[:checked]:border-accent-strong group-has-[:checked]:bg-accent-strong group-has-[:checked]:text-accent-strong-fg"
+      },
+      "dt-checkbox-box--error": {
+        "tokens": "border-danger"
+      },
+      "dt-checkbox-label": {
+        "tokens": "text-md text-fg"
+      },
+      "dt-checkbox-helper": {
+        "tokens": "pl-7 text-sm text-fg-muted"
+      },
+      "dt-checkbox-check": {
+        "tokens": "size-3"
+      }
+    },
+    "edits": [
+      {
+        "find": "const boxBase = cn(\n  'mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-sm border transition',\n  'peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-accent',\n  'peer-disabled:cursor-not-allowed peer-disabled:opacity-60',\n);\n\n",
+        "replace": ""
+      },
+      {
+        "find": "            boxBase,\n            'border-border bg-surface text-transparent',\n            'group-has-[:checked]:border-accent-strong group-has-[:checked]:bg-accent-strong',\n            'group-has-[:checked]:text-accent-strong-fg',",
+        "replace": "            'dt-checkbox-box',"
+      },
+      {
+        "find": "error && 'border-danger'",
+        "replace": "error && 'dt-checkbox-box--error'"
+      },
+      {
+        "find": "'group flex items-start gap-3'",
+        "replace": "'dt-checkbox-row'"
+      },
+      {
+        "find": "disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'",
+        "replace": "disabled && 'dt-checkbox-row--disabled'"
+      },
+      {
+        "find": "className=\"peer sr-only\"",
+        "replace": "className=\"dt-checkbox-input\""
+      },
+      {
+        "find": "'flex flex-col gap-1.5'",
+        "replace": "'dt-checkbox-wrapper'"
+      },
+      {
+        "find": "className=\"text-md text-fg\"",
+        "replace": "className=\"dt-checkbox-label\""
+      },
+      {
+        "find": "className=\"pl-7 text-sm text-fg-muted\"",
+        "replace": "className=\"dt-checkbox-helper\""
+      },
+      {
+        "find": "className=\"size-3\"",
+        "replace": "className=\"dt-checkbox-check\""
+      }
+    ]
+  }
+}

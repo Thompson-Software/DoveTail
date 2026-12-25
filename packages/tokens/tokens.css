@@ -379,6 +379,15 @@
    ========================================================================== */
 
 @layer base {
+  /* border-box is component contract, not page opinion: h-10 means total
+     height. Without this every sized control renders border+padding too tall
+     for consumers without a reset of their own. */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   button,
   input,
   select,

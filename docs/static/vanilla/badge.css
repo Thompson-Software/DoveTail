@@ -1,0 +1,55 @@
+/* badge.css — generated semantic flavor. Do not edit by hand;
+   regenerate with scripts/build-semantic.mjs */
+
+.dt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--dt-space-1) * 1.5);
+  border-radius: var(--dt-radius-full);
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+}
+
+.dt-badge--sm {
+  padding-inline: calc(var(--dt-space-1) * 1.5);
+  padding-block: 0px;
+  font-size: var(--dt-text-xs);
+  line-height: var(--tw-leading, var(--dt-text-xs--line-height));
+}
+
+.dt-badge--md {
+  padding-inline: calc(var(--dt-space-1) * 2.5);
+  padding-block: calc(var(--dt-space-1) * 0.5);
+  font-size: var(--dt-text-xs);
+  line-height: var(--tw-leading, var(--dt-text-xs--line-height));
+}
+
+.dt-badge--neutral {
+  background-color: var(--dt-muted);
+  color: var(--dt-fg);
+}
+
+.dt-badge--accent {
+  background-color: var(--dt-accent-soft);
+  color: var(--dt-accent-text);
+}
+
+.dt-badge--success {
+  background-color: var(--dt-success-soft);
+  color: var(--dt-success-text);
+}
+
+.dt-badge--warning {
+  background-color: var(--dt-warning-soft);
+  color: var(--dt-warning-text);
+}
+
+.dt-badge--danger {
+  background-color: var(--dt-danger-soft);
+  color: var(--dt-danger-text);
+}
+
+.dt-badge--info {
+  background-color: var(--dt-info-soft);
+  color: var(--dt-info-text);
+}

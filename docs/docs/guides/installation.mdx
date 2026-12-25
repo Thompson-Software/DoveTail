@@ -10,16 +10,16 @@ CSS v4** or **plain vanilla CSS** — pick whichever your project uses.
 
 ## Choose your flavor
 
-| | Tailwind CSS | Vanilla CSS |
-| --- | --- | --- |
-| **You need** | Tailwind v4 in your build | Nothing — one static stylesheet |
-| **The CSS** | `@import` tokens, utilities compile in your build | Link `dovetail.css` — precompiled, no build step |
-| **The components** | Copy `.tsx` files as-is | Copy the *same* `.tsx` files as-is |
-| **The output** | Identical — the vanilla file *is* the compiled utilities | Identical |
+| | Tailwind CSS | Vanilla CSS — utilities | Vanilla CSS — semantic |
+| --- | --- | --- | --- |
+| **You need** | Tailwind v4 in your build | Nothing — one static stylesheet | Nothing — small per-component stylesheets |
+| **The CSS** | `@import` tokens, utilities compile in your build | Link `dovetail.css` — precompiled, no build step | `dt-foundation.css` once + each component's `.css` |
+| **The components** | Copy `.tsx` files as-is | Copy the *same* `.tsx` files as-is | Copy the **semantic** `.tsx` files — `.dt-button` style class names |
+| **Runtime deps** | `clsx` + `tailwind-merge` | `clsx` + `tailwind-merge` | None — the generated `cn` helper is self-contained |
+| **The output** | Identical | Identical — the stylesheet *is* the compiled utilities | Identical — the semantic CSS is extracted *from* the compiled utilities |
 
-The class names in component source are utility-style either way; vanilla consumers simply
-never touch a Tailwind toolchain. (A semantic-class flavor — `.dt-button` style markup — is
-in development as a generated artifact.)
+All three render pixel-for-pixel the same — verified by computed-style comparison in the
+repo's own test harness. Pick by how you like your CSS to read, not by output.
 
 ## Path 1 — Tailwind CSS v4
 
@@ -41,7 +41,7 @@ That one import gives you every `--dt-*` variable in light and dark, and utiliti
 `bg-surface`, `text-fg-muted`, `rounded-md`, `shadow-card` that resolve to them. Tailwind
 scans your source and emits only the utilities you use.
 
-## Path 2 — Vanilla CSS
+## Path 2 — Vanilla CSS, utility stylesheet
 
 One file, no build step:
 
@@ -53,7 +53,45 @@ Grab [`dovetail.css`](/dovetail.css) from this site (or build it from the repo w
 `npm run build:vanilla`). It contains the design tokens in light and dark, the base
 hardening layer, the z-index scale, and every utility class the components use —
 statically compiled. Since it *is* the same generated CSS a Tailwind build produces,
-rendering is identical by construction.
+rendering is identical by construction. Components are the same `.tsx` files the
+Tailwind flavor uses — the class strings just resolve against the static stylesheet.
+
+## Path 3 — Vanilla CSS, semantic flavor
+
+Prefer traditional, human-readable CSS? The semantic flavor is the same components with
+utility strings rewritten as semantic class names — real BEM-ish CSS you can read, inspect,
+and override predictably:
+
+```jsx
+// what you copy — packages/ui/vanilla/button.tsx
+className={cn('dt-button', 'dt-button--primary', 'dt-button--md')}
+```
+
+```css
+/* what ships — packages/ui/vanilla/button.css */
+.dt-button--primary:hover {
+  background-color: color-mix(in srgb, var(--dt-accent-strong), black 12%);
+}
+```
+
+Per component you copy two files — e.g. `button.tsx` + `button.css` — plus once per project:
+
+1. `dt-foundation.css` — tokens (light/dark), base hardening, and the custom-property
+   machinery, loaded before any component CSS. Grab it
+   [here](/vanilla/dt-foundation.css) or from `packages/ui/vanilla/`.
+2. `cn.ts` — a dependency-free class joiner (no clsx, no tailwind-merge — semantic classes
+   have nothing to merge).
+3. `globals.d.ts` — lets TypeScript accept the `.css` imports.
+
+Each component's `.tsx` imports its own stylesheet (`import './button.css'`), so any bundler
+wires the CSS automatically. Coverage is rolling out component by component — **button, card,
+badge, input, and checkbox** are available today, with the rest generated as their specs land.
+
+This is a generated artifact, not a hand-maintained fork: the generator reads the compiled
+utility CSS and re-keys every declaration — hover media queries, reduced-motion overrides,
+`@supports` fallbacks, even structural relationships like the checkbox's
+`:is(:where(.dt-checkbox-input):focus-visible ~ .dt-checkbox-box)` — so it cannot drift
+from the Tailwind flavor's rendering.
 
 ## Either way — the root contract and components
 
