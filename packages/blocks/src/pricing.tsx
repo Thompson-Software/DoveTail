@@ -57,7 +57,7 @@ export function Pricing({title, subtitle, tiers, id, className}: PricingProps) {
                 {tier.period && <span className="text-md text-fg-muted">{tier.period}</span>}
               </div>
               {tier.description && <p className="text-md text-fg-muted">{tier.description}</p>}
-              <ul className="flex flex-col gap-2 text-md text-fg">
+              <ul className="m-0 list-none p-0 flex flex-col gap-2 text-md text-fg">
                 {tier.features.map((f, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <svg

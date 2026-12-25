@@ -28,7 +28,7 @@ export function Footer({brand, tagline, columns = [], bottom, className}: Footer
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2">
               <h3 className="text-sm font-semibold text-fg">{col.title}</h3>
-              <ul className="flex flex-col gap-1.5">
+              <ul className="m-0 list-none p-0 flex flex-col gap-1.5">
                 {col.links.map((link, i) => (
                   <li key={i}>
                     <a

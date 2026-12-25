@@ -90,7 +90,7 @@ export function SiteNav({brand, brandHref = '/', links = [], actions, className}
           id={menuId}
           aria-label="Primary mobile"
           className="border-t border-border-soft px-4 py-3 md:hidden">
-          <ul className="flex flex-col">
+          <ul className="m-0 list-none p-0 flex flex-col">
             {links.map((link, i) => (
               <li key={i}>
                 <a

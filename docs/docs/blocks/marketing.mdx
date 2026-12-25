@@ -60,7 +60,10 @@ import {Button} from '@dovetail/ui';
 ## LogoCloud
 
 Muted wordmarks that brighten on hover — for customer, press, or integration logos.
-`label` accepts any ReactNode, so real SVG marks work too.
+Pass `src` for image logos (rendered at fixed height with a grayscale treatment that
+lifts on hover) or `label` for text wordmarks and custom SVG marks — mix freely in
+one row. The `/dovetail/` prefix in the demo paths is this site's baseUrl — drop it for
+your own asset paths.
 
 ````jsx live
 import {LogoCloud} from '@dovetail/blocks';
@@ -68,11 +71,11 @@ import {LogoCloud} from '@dovetail/blocks';
 <LogoCloud
   title="Powering product teams at"
   logos={[
+    {src: '/dovetail/img/demo-logos/aperture.svg', alt: 'Aperture'},
     {label: 'Vercelia'},
-    {label: 'Northwind'},
+    {src: '/dovetail/img/demo-logos/boltcore.svg', alt: 'Boltcore'},
     {label: 'Acme Corp'},
-    {label: 'Globex'},
-    {label: 'Initech'},
+    {src: '/dovetail/img/demo-logos/northloop.svg', alt: 'Northloop'},
     {label: 'Umbrella'},
   ]}
 />
