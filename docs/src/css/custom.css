@@ -234,3 +234,21 @@ html[data-theme='dark'] {
 .markdown [class*='playgroundPreview'] li + li {
   margin-top: 0;
 }
+
+/* Navbar color-mode toggle: Docusaurus ships its icon hide/show rules inside
+   @layer docusaurus.theme-classic, but the bundler orders dovetail's `base`
+   layer later — so tokens.css's `svg { display: inline-block }` reset (meant
+   for consumers without a preflight) outranks the layered `.toggleIcon {
+   display: none }` and all three mode icons render side by side. Layers beat
+   specificity outright, so no selector trick inside the layers can repair it —
+   re-implement the mechanism unlayered. The class hashes are stable substrings
+   (lightToggleIcon_pyhR etc.), and data-theme-choice lives on <html>. */
+[class*='ToggleIcon'] {
+  display: none;
+}
+[data-theme-choice='system'] [class*='systemToggleIcon'],
+[data-theme-choice='light'] [class*='lightToggleIcon'],
+[data-theme-choice='dark'] [class*='darkToggleIcon'] {
+  display: inline-block;
+  vertical-align: middle;
+}
