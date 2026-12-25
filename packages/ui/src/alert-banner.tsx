@@ -34,7 +34,7 @@ export function AlertBanner({tone = 'info', action, onDismiss, icon, className, 
           type="button"
           aria-label="Dismiss"
           onClick={onDismiss}
-          className="shrink-0 cursor-pointer rounded-md p-1 transition-colors hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current">
+          className="shrink-0 cursor-pointer rounded-md p-1.5 transition-colors hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>

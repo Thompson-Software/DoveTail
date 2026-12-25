@@ -43,7 +43,7 @@ function Row({keyName, value, depth, defaultExpandedDepth}: {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex cursor-pointer items-center gap-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="flex min-h-6 cursor-pointer items-center gap-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         style={{paddingLeft: depth * 16}}>
         <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true"
           className={cn('text-fg-subtle transition-transform motion-reduce:transition-none', open && 'rotate-90')}>

@@ -27,7 +27,7 @@ export function LikertScale({
 
   return (
     <div role="radiogroup" aria-label={ariaLabel} className={cn('flex items-center gap-3', className)}>
-      <span className="min-w-16 text-right text-xs text-fg-muted">{labels[0]}</span>
+      <span className="min-w-0 text-right text-xs text-fg-muted">{labels[0]}</span>
       {Array.from({length: points}, (_, i) => {
         const n = i + 1;
         const selected = n === current;
@@ -47,7 +47,7 @@ export function LikertScale({
           />
         );
       })}
-      <span className="min-w-16 text-xs text-fg-muted">{labels[1]}</span>
+      <span className="min-w-0 text-xs text-fg-muted">{labels[1]}</span>
     </div>
   );
 }
