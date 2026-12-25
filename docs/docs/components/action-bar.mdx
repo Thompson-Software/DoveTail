@@ -5,19 +5,44 @@ title: Action bar
 Contextual bulk-action bar — inverse-styled pill that appears when items are selected, usually
 fixed bottom-center over a table or list.
 
+The pill is intentionally inverse: near-black in light mode, near-white in dark mode, flipping
+with the theme. A floating bar sits over arbitrary content — rows, images, scrolled pages — so
+no surface token can guarantee contrast against all of it; inverse can. This is the same
+treatment Linear and Vercel use for their selection bars. It is not a dark-mode element leaking
+into light mode.
+
 ## Usage
 
 ````jsx live
-import {ActionBar, Button} from '@dovetail/ui';
+import {ActionBar, Button, Checkbox} from '@dovetail/ui';
 
-<div className="rounded-lg bg-subtle p-6">
-  <ActionBar leading="3 selected">
-    <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Archive</Button>
-    <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Label</Button>
-    <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Delete</Button>
-  </ActionBar>
+<div className="relative overflow-hidden rounded-lg border border-border bg-surface">
+  <div className="divide-y divide-border pb-16">
+    {[
+      ['Website redesign', 'Ada Lovelace', true],
+      ['Mobile app v2', 'Grace Hopper', true],
+      ['API migration', 'Alan Turing', true],
+      ['Docs refresh', 'Katherine Johnson', false],
+    ].map(([name, owner, selected]) => (
+      <div key={name} className={`flex items-center gap-3 px-4 py-2.5 text-sm ${selected ? 'bg-accent-soft' : ''}`}>
+        <Checkbox aria-label={`Select ${name}`} defaultChecked={selected} />
+        <span className="font-medium text-fg">{name}</span>
+        <span className="ml-auto text-xs text-fg-muted">{owner}</span>
+      </div>
+    ))}
+  </div>
+  <div className="absolute inset-x-0 bottom-3 flex justify-center">
+    <ActionBar leading="3 selected" className="shadow-overlay">
+      <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Archive</Button>
+      <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Label</Button>
+      <Button size="sm" variant="ghost" className="text-inverse-fg hover:bg-inverse-fg/10">Delete</Button>
+    </ActionBar>
+  </div>
 </div>
 ````
+
+The selected rows use `bg-accent-soft`; the bar passes over them unchanged — that readability
+over tinted content is exactly what the inverse treatment buys.
 
 ## Props
 
