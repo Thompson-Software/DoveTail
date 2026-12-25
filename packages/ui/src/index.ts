@@ -1,4 +1,5 @@
 export {cn} from './cn';
+export {maskValue} from './mask';
 
 export {Button} from './button';
 export type {ButtonProps} from './button';

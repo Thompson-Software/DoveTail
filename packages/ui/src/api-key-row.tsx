@@ -1,12 +1,13 @@
 import {useState} from 'react';
 import {cn} from './cn';
+import {maskValue} from './mask';
 import {Badge} from './badge';
 import {CopyButton} from './copy-button';
 import {IconButton} from './icon-button';
 
 export interface ApiKeyRowProps {
   name: string;
-  /** Full key — only the tail is shown. */
+  /** Full key — masked at rest (first/last 4 visible), revealed on demand. */
   keyValue: string;
   created?: string;
   lastUsed?: string;
@@ -19,7 +20,6 @@ export interface ApiKeyRowProps {
 /** API key list row — masked value, copy, metadata, revoke. */
 export function ApiKeyRow({name, keyValue, created, lastUsed, scope, onRevoke, className}: ApiKeyRowProps) {
   const [revealed, setRevealed] = useState(false);
-  const tail = keyValue.slice(-4);
 
   return (
     <div className={cn('flex flex-wrap items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3', className)}>
@@ -29,7 +29,7 @@ export function ApiKeyRow({name, keyValue, created, lastUsed, scope, onRevoke, c
           {scope && <Badge size="sm" tone={scope === 'live' ? 'warning' : 'neutral'}>{scope}</Badge>}
         </span>
         <code className="font-mono text-xs text-fg-muted">
-          {revealed ? keyValue : `••••••••••••${tail}`}
+          {revealed ? keyValue : maskValue(keyValue)}
         </code>
       </div>
       <div className="hidden flex-col text-right text-xs text-fg-subtle sm:flex">
