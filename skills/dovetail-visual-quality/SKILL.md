@@ -150,3 +150,30 @@ If any of those is unverified, the work is unfinished — say so rather than shi
 fine."
 
 - **Infima typography leaking into demos** — the docs theme's `.markdown li + li { margin-top }` prose rule hits every `li` inside live RESULT panes, silently shifting non-first items in steppers, tree views, and menus. Neutralized in custom.css for playground previews, but remember it when a demo's spacing looks phantom-shifted: suspect host-page typography before suspecting the component. Copyable components with strict geometry (stepper) also carry explicit `m-0` as defense, since consumers drop them into prose-styled containers too.
+
+## Dark-mode standards (measured, non-negotiable)
+
+Dark themes fail in predictable ways. Judge them by measurement, not vibes:
+
+- **Primary text**: pure white (#fafaf9/#fff) at 16:1+ is harsh for sustained
+  reading. Target ~13-14:1 (stone-200 class) per Material/Apple high-emphasis
+  practice. Keep role separation: muted ~2x below primary, subtle never below 4.5:1.
+- **Overlay edge rings**: an edge ring measuring above ~2:1 against its surface
+  reads as a chrome rim (the "beveled window" defect). Target 1.4-1.6:1 — quiet
+  hairlines that separate floating layers without drawing attention.
+- **Hairline borders**: above ~2.5:1 effective contrast they read as a grid of
+  chrome lines. Target ~2.0 for borders, ~1.4 for soft borders.
+- **Filled accent buttons**: pastel fills with dark text read neon on dark pages.
+  The professional consensus (GitHub/Linear dark) is deep saturated fills with
+  light text — the same treatment the light theme uses. Must still pass the 6.0
+  chromatic-fill bar (mid-tones fail it; the 800-shade class passes).
+- **Surface ladder**: steps below ~1.1:1 luminance ratio blend into each other.
+  Small absolute lifts are perceptually amplified in near-black — prefer several
+  small steps over one big jump.
+- **Bright accents are for strokes, not fills**: thin accent highlights (progress
+  fills, focus rings, links, icons) SHOULD stay lightened/saturated in dark mode —
+  they are the one place brightness belongs.
+
+When changing dark tokens, edit ONLY inside the dark theme block — custom
+properties compute where defined — and re-measure the contrast checker output
+in dark mode before committing.
