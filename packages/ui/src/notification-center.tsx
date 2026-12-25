@@ -45,7 +45,7 @@ export function NotificationCenter({trigger, items, onMarkAllRead, emptyMessage 
             type="button"
             onClick={item.onClick}
             className="flex min-h-10 w-full cursor-pointer items-start gap-3 rounded-md px-2.5 py-2.5 text-left transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-            {item.icon && <span aria-hidden="true" className="mt-0.5 shrink-0 text-fg-subtle">{item.icon}</span>}
+            {item.icon && <span aria-hidden="true" className="flex h-5 shrink-0 items-center text-fg-subtle">{item.icon}</span>}
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="flex items-center gap-2">
                 <span className={cn('flex-1 truncate text-sm', item.unread ? 'font-semibold text-fg' : 'text-fg')}>

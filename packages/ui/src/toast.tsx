@@ -88,7 +88,7 @@ export function Toast({toast, onDismiss, className, ref, ...rest}: ToastProps) {
         className,
       )}
       {...rest}>
-      {tone !== 'default' && <span className={cn('mt-0.5 shrink-0', toneClass[tone])}>{toneIcon[tone]}</span>}
+      {tone !== 'default' && <span className={cn('flex h-5 shrink-0 items-center', toneClass[tone])}>{toneIcon[tone]}</span>}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="text-sm font-medium text-fg">{toast.title}</div>
         {toast.description && <div className="text-sm text-fg-muted">{toast.description}</div>}
