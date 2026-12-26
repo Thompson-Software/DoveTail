@@ -30,11 +30,11 @@ const NAV = [
 ];
 
 const ROWS = [
-  {name: 'Acme Corp', plan: 'Enterprise', mrr: '$1,240', status: 'Active', tone: 'success' as const, owner: 'Ada Lovelace'},
-  {name: 'Northwind', plan: 'Pro', mrr: '$420', status: 'Active', tone: 'success' as const, owner: 'Grace Hopper'},
-  {name: 'Globex', plan: 'Pro', mrr: '$380', status: 'Trial', tone: 'warning' as const, owner: 'Alan Turing'},
-  {name: 'Initech', plan: 'Starter', mrr: '$0', status: 'Churned', tone: 'danger' as const, owner: 'Katherine Johnson'},
-  {name: 'Umbrella', plan: 'Team', mrr: '$890', status: 'Active', tone: 'success' as const, owner: 'Dorothy Vaughan'},
+  {name: 'Acme Corp', plan: 'Enterprise', mrr: '$1,240', status: 'Active', tone: 'success' as const, owner: 'Dean Winchester'},
+  {name: 'Northwind', plan: 'Pro', mrr: '$420', status: 'Active', tone: 'success' as const, owner: 'Sam Winchester'},
+  {name: 'Globex', plan: 'Pro', mrr: '$380', status: 'Trial', tone: 'warning' as const, owner: 'Castiel'},
+  {name: 'Initech', plan: 'Starter', mrr: '$0', status: 'Churned', tone: 'danger' as const, owner: 'Bobby Singer'},
+  {name: 'Umbrella', plan: 'Team', mrr: '$890', status: 'Active', tone: 'success' as const, owner: 'Mary Winchester'},
 ];
 
 /** Data table page — toolbar with search + filters, dense table,

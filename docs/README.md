@@ -1,7 +1,9 @@
 # Dovetail docs
 
-Docusaurus site for Dovetail — deployed to GitHub Pages at
-`https://thompson-software.github.io/dovetail/`.
+Docusaurus site for Dovetail — deployed to GitHub Pages under the repository's
+project path. GitHub Actions passes the exact repository name (including casing)
+as `PROJECT_NAME`; local builds default to `/dovetail/`. To preview a different
+repository name locally, run for example `PROJECT_NAME=DoveTail npm run build`.
 
 ```bash
 npm install

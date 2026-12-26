@@ -17,8 +17,8 @@ export function InstallCommand({commands, className}: InstallCommandProps) {
   const command = commands[active as keyof typeof commands] ?? '';
 
   return (
-    <div className={cn('overflow-hidden rounded-lg border border-border bg-inverse', className)}>
-      <div className="flex items-center justify-between border-b border-inverse-fg/10 px-2 py-1">
+    <div className={cn('overflow-hidden rounded-lg border border-border bg-subtle', className)}>
+      <div className="flex items-center justify-between border-b border-border-soft bg-surface px-2 py-1">
         <div className="flex">
           {managers.map((pm) => (
             <button
@@ -29,17 +29,17 @@ export function InstallCommand({commands, className}: InstallCommandProps) {
               className={cn(
                 'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors motion-reduce:transition-none',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                pm === active ? 'bg-inverse-fg/15 text-inverse-fg' : 'text-inverse-fg/50 hover:text-inverse-fg',
+                pm === active ? 'bg-subtle text-fg' : 'text-fg-subtle hover:bg-subtle hover:text-fg',
               )}>
               {PM_LABELS[pm] ?? pm}
             </button>
           ))}
         </div>
-        <CopyButton value={command} size="sm" className="h-7 w-7 text-inverse-fg/70 hover:bg-inverse-fg/10" />
+        <CopyButton value={command} size="sm" className="h-7 w-7" />
       </div>
       <div className="overflow-x-auto px-4 py-3">
-        <code className="font-mono text-sm text-inverse-fg [background:none]">
-          <span aria-hidden="true" className="select-none text-inverse-fg/40">$ </span>
+        <code className="font-mono text-sm text-fg [background:none]">
+          <span aria-hidden="true" className="select-none text-fg-subtle">$ </span>
           {command}
         </code>
       </div>

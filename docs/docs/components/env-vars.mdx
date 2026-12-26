@@ -2,7 +2,7 @@
 title: Environment variables
 ---
 
-.env display — dark terminal styling, secret masking with per-row reveal, copy per line. For
+Theme-aware .env display — secret masking with per-row reveal, copy per line. For
 project settings and onboarding docs.
 
 ## Usage
@@ -13,7 +13,7 @@ import {EnvVars} from '@dovetail/ui';
 <EnvVars
   vars={[
     {key: 'DATABASE_URL', value: 'postgres://localhost:5432/acme'},
-    {key: 'STRIPE_SECRET_KEY', value: 'sk_live_4eC39HqLyjWDarjt', secret: true},
+    {key: 'STRIPE_SECRET_KEY', value: 'demo-api-key-K2f9xQ7mP4wR8tZ3nB6cV1yL', secret: true},
     {key: 'NEXT_PUBLIC_APP_URL', value: 'https://acme.app'},
   ]}
 />

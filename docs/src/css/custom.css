@@ -227,12 +227,92 @@ html[data-theme='dark'] {
   z-index: var(--dt-z-sticky);
 }
 
-/* Infima's prose rule `.markdown li + li { margin-top }` leaks into live-playground
-   RESULT panes (they render inside .markdown), silently shifting every non-first
-   li in component demos — tree views, menus, steppers. Component items manage
-   their own spacing explicitly, so neutralize it inside previews. */
-.markdown [class*='playgroundPreview'] li + li {
-  margin-top: 0;
+/* Live-playground canvas reset. The docs deliberately run without Tailwind
+   preflight (Infima is the site base), but consumers' apps ship it — so the
+   canvas must reproduce preflight inside previews or component internals
+   inherit UA/Infima typography: 40px figure margins, padded blockquotes,
+   bulleted lists, Infima-colored links. Every selector is fully wrapped in
+   :where(), so the rules sit at zero specificity inside the `utilities`
+   layer: they outrank Infima and the UA sheet outright (later layer, author
+   origin), yet any utility class a component puts on the element still wins.
+   (Replaces the older unlayered `li + li` hack, which outranked component
+   utilities — the opposite of what a canvas reset should do.) */
+@layer utilities {
+  :where(.dt-live-canvas) :where(blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre, fieldset) {
+    margin: 0;
+  }
+  :where(.dt-live-canvas) :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+  :where(.dt-live-canvas) :where(ul, ol, menu) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  :where(.dt-live-canvas) :where(li) {
+    margin: 0;
+  }
+  :where(.dt-live-canvas) :where(fieldset, legend) {
+    padding: 0;
+  }
+  :where(.dt-live-canvas) :where(fieldset) {
+    border: 0;
+  }
+  :where(.dt-live-canvas) :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :where(.dt-live-canvas) :where(button, input, optgroup, select, textarea) {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+  :where(.dt-live-canvas) :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+  :where(.dt-live-canvas) :where(textarea) {
+    resize: vertical;
+  }
+  /* Infima decorations consumers never see — neutralize them outright: */
+  :where(.dt-live-canvas) :where(blockquote) {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    color: inherit;
+  }
+  :where(.dt-live-canvas) :where(table) {
+    display: table;
+    margin: 0;
+    overflow: visible;
+    border: 0;
+  }
+  :where(.dt-live-canvas) :where(thead, tbody, tfoot, tr) {
+    border: 0;
+    background: transparent;
+  }
+  :where(.dt-live-canvas) :where(th, td) {
+    padding: 0;
+    border: 0;
+  }
+  :where(.dt-live-canvas) :where(code) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    font-size: inherit;
+  }
+  :where(.dt-live-canvas) :where(pre) {
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
 }
 
 /* Navbar color-mode toggle: Docusaurus ships its icon hide/show rules inside

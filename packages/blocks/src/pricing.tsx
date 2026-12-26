@@ -60,17 +60,19 @@ export function Pricing({title, subtitle, tiers, id, className}: PricingProps) {
               <ul className="m-0 list-none p-0 flex flex-col gap-2 text-md text-fg">
                 {tier.features.map((f, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="mt-0.5 size-4 shrink-0 text-success">
-                      <path d="m3 8.5 3.5 3.5L13 5" />
-                    </svg>
+                    <span className="flex h-6 shrink-0 items-center">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="size-4 text-success">
+                        <path d="m3 8.5 3.5 3.5L13 5" />
+                      </svg>
+                    </span>
                     <span>{f}</span>
                   </li>
                 ))}

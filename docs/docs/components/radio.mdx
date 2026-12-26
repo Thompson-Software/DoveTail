@@ -21,8 +21,8 @@ navigation within the group is native browser behavior.
 ````jsx live
 import {Radio} from '@dovetail/ui';
 
-<fieldset className="flex max-w-sm flex-col gap-3">
-  <legend className="mb-2 text-sm font-medium text-fg">Seat count</legend>
+<fieldset className="flex max-w-sm flex-col gap-3 rounded-lg border border-border bg-surface p-4">
+  <legend className="px-1 text-sm font-medium text-fg">Seat count</legend>
   <Radio name="seats" value="1" label="Just me" helper="Single-player plan" />
   <Radio name="seats" value="5" label="Small team" helper="Up to 5 seats" defaultChecked />
   <Radio name="seats" value="25" label="Company" helper="Up to 25 seats" />

@@ -69,6 +69,7 @@ function auditPage() {
     focusIssues: [],
     distortedShapes: [],
     iconAlignment: [],
+    renderErrors: [],
   };
 
   const vw = document.documentElement.clientWidth;
@@ -120,34 +121,134 @@ function auditPage() {
   }
 
   /* ---- text + contrast ---- */
+  // Parses every color serialization modern browsers emit: legacy comma
+  // rgb()/rgba(), modern space rgb(255 255 255 / 0.5), color(srgb …) — how
+  // color-mix() results serialize — and hex (gradient stops). Returns
+  // {r,g,b,a} in 0–255/0–1 or null.
   const parseColor = (str) => {
-    const m = str.match(/rgba?\(([^)]+)\)/);
+    if (!str) return null;
+    str = str.trim();
+    let m = str.match(/^rgba?\(([^)]+)\)$/);
+    if (m) {
+      const parts = m[1]
+        .replace(/[,/]/g, " ")
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((p, i) => (p.endsWith("%") ? (parseFloat(p) / 100) * (i < 3 ? 255 : 1) : parseFloat(p)));
+      if (parts.length < 3 || parts.slice(0, 3).some(Number.isNaN)) return null;
+      return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+    }
+    m = str.match(/^color\(srgb\s+([^)]+)\)$/);
+    if (m) {
+      const tokens = m[1].replace(/\//g, " ").split(/\s+/).filter(Boolean);
+      const chan = tokens.map((t, i) => {
+        const v = parseFloat(t);
+        if (Number.isNaN(v)) return NaN;
+        if (i < 3) return t.endsWith("%") ? (v / 100) * 255 : v * 255;
+        return t.endsWith("%") ? v / 100 : v;
+      });
+      if (chan.length < 3 || chan.slice(0, 3).some(Number.isNaN)) return null;
+      return { r: chan[0], g: chan[1], b: chan[2], a: chan.length > 3 ? chan[3] : 1 };
+    }
+    m = str.match(/^#([0-9a-f]{3,8})$/i);
+    if (m) {
+      let h = m[1];
+      if (h.length === 3 || h.length === 4) h = [...h].map((c) => c + c).join("");
+      const r = parseInt(h.slice(0, 2), 16);
+      const g = parseInt(h.slice(2, 4), 16);
+      const b = parseInt(h.slice(4, 6), 16);
+      const a = h.length >= 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1;
+      return { r, g, b, a };
+    }
+    return null;
+  };
+
+  // Alpha compositing: `top` over `under`, both {r,g,b,a}.
+  const over = (top, under) => {
+    const a = top.a + under.a * (1 - top.a);
+    if (a === 0) return { r: 0, g: 0, b: 0, a: 0 };
+    return {
+      r: (top.r * top.a + under.r * under.a * (1 - top.a)) / a,
+      g: (top.g * top.a + under.g * under.a * (1 - top.a)) / a,
+      b: (top.b * top.a + under.b * under.a * (1 - top.a)) / a,
+      a,
+    };
+  };
+
+  // Split a CSS list on top-level commas, respecting parens.
+  const splitTopLevel = (str) => {
+    const parts = [];
+    let depth = 0;
+    let cur = "";
+    for (const ch of str) {
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      if (ch === "," && depth === 0) {
+        parts.push(cur);
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) parts.push(cur);
+    return parts.map((s) => s.trim());
+  };
+
+  // Approximate one gradient layer as a single color: the alpha-weighted
+  // mean of its color stops. Text sits on the gradient, not beside it — for
+  // the gentle fills UI uses (flat tints, sheens, two-stop blends) the mean
+  // is the honest backdrop; sharp multi-stop art gradients approximate.
+  const gradientColor = (layer) => {
+    const m = layer.match(/gradient\((.*)\)$/s);
     if (!m) return null;
-    const parts = m[1].split(",").map((p) => parseFloat(p));
-    return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+    const stops = splitTopLevel(m[1])
+      .map((stop) => {
+        const cm = stop.match(/^(rgba?\([^)]*\)|color\(srgb[^)]*\)|#[0-9a-fA-F]{3,8})/);
+        return cm ? parseColor(cm[1]) : null;
+      })
+      .filter(Boolean);
+    if (!stops.length) return null;
+    const sum = stops.reduce(
+      (acc, c) => ({ r: acc.r + c.r * c.a, g: acc.g + c.g * c.a, b: acc.b + c.b * c.a, a: acc.a + c.a }),
+      { r: 0, g: 0, b: 0, a: 0 }
+    );
+    if (sum.a === 0) return { r: 0, g: 0, b: 0, a: 0 };
+    return { r: sum.r / sum.a, g: sum.g / sum.a, b: sum.b / sum.a, a: Math.min(1, sum.a / stops.length) };
+  };
+
+  // The fill an element actually paints: background-image layers (gradients
+  // included) composited top-down over its background-color.
+  const fillOf = (node) => {
+    const cs = getComputedStyle(node);
+    let fill = parseColor(cs.backgroundColor) || { r: 0, g: 0, b: 0, a: 0 };
+    const bgImage = cs.backgroundImage;
+    if (bgImage && bgImage !== "none" && bgImage.includes("gradient(")) {
+      for (const layer of splitTopLevel(bgImage)) {
+        if (!layer.includes("gradient(")) continue;
+        const gc = gradientColor(layer);
+        if (gc) fill = over(gc, fill);
+      }
+    }
+    return fill;
   };
 
   const effBg = (el) => {
-    // Collect background layers from the element up to <html>, then composite
-    // them bottom-up. Translucent tints (e.g. rgba(255,255,255,.1) code pills)
-    // blend over the page instead of being mistaken for the backdrop.
+    // Collect painted fills from the element up to <html>, then composite
+    // them bottom-up. Translucent tints blend over the page; gradient fills
+    // count — measuring background-color alone calls black-gradient buttons
+    // white-on-white.
     const layers = [];
     let node = el;
     while (node) {
-      const bg = parseColor(getComputedStyle(node).backgroundColor);
-      if (bg && bg.a > 0) layers.push(bg);
+      const fill = fillOf(node);
+      if (fill.a > 0) layers.push(fill);
       node = node.parentElement;
     }
-    let base = { r: 255, g: 255, b: 255 }; // assume white page behind everything
+    let base = { r: 255, g: 255, b: 255, a: 1 }; // assume white page behind everything
     for (let i = layers.length - 1; i >= 0; i--) {
-      const L = layers[i];
-      base = {
-        r: Math.round(L.r * L.a + base.r * (1 - L.a)),
-        g: Math.round(L.g * L.a + base.g * (1 - L.a)),
-        b: Math.round(L.b * L.a + base.b * (1 - L.a)),
-      };
+      base = over(layers[i], base);
     }
-    return base;
+    return { r: Math.round(base.r), g: Math.round(base.g), b: Math.round(base.b) };
   };
 
   const lum = ({ r, g, b }) => {
@@ -170,6 +271,15 @@ function auditPage() {
     if (scanned++ > 2500) break;
     if (!isVisible(el)) continue;
 
+    // visually-hidden text (the sr-only pattern: clipped to ~1px, or
+    // clip-path: inset(50%)) is for assistive tech — it is not painted
+    // text, so contrast and size rules do not apply to it.
+    const rect = el.getBoundingClientRect();
+    const clippedAway =
+      (rect.width <= 1 && rect.height <= 1) ||
+      getComputedStyle(el).clipPath.startsWith("inset(50%");
+    if (clippedAway) continue;
+
     // own direct text only — avoids double-counting nested markup
     const ownText = [...el.childNodes]
       .filter((n) => n.nodeType === 3)
@@ -182,10 +292,17 @@ function auditPage() {
     const size = parseFloat(cs.fontSize);
 
     if (size < 12) {
-      push(findings.tinyText, {
-        detail: desc(el),
-        size: `${size}px`,
-      });
+      // SVG text inside an aria-hidden glyph is iconography (the "15" inside
+      // a skip glyph) — it is part of a picture, held to non-text contrast,
+      // not to document text size.
+      const inHiddenSvg =
+        el.tagName.toLowerCase() === "text" && el.closest('svg[aria-hidden="true"], svg[aria-hidden]');
+      if (!inHiddenSvg) {
+        push(findings.tinyText, {
+          detail: desc(el),
+          size: `${size}px`,
+        });
+      }
     }
 
     const fg = parseColor(cs.color);
@@ -262,6 +379,7 @@ function auditPage() {
     return false;
   };
 
+  const undersized = [];
   for (const el of document.querySelectorAll(CONTROL_SEL)) {
     if (!isVisible(el)) continue;
     // inert subtrees are decorative (e.g. scaled template previews) —
@@ -282,6 +400,37 @@ function auditPage() {
       (el.labels && el.labels.length > 0) || !!el.closest("label");
     const exemptHidden = clippedTiny && labelTarget;
     if (!inlineLink && !exemptHidden && (r.width < 24 || r.height < 24)) {
+      undersized.push({ el, r });
+    }
+  }
+
+  /* WCAG 2.5.8 spacing exception: an undersized target passes when a 24px
+     diameter circle centered on its bounding box intersects neither another
+     target's box nor another undersized target's circle. Switches, inline
+     steppers and dense chips are designed around exactly this spacing. */
+  const allTargets = [...document.querySelectorAll(CONTROL_SEL)]
+    .filter((el) => isVisible(el) && !el.closest("[inert]"))
+    .map((el) => ({ el, r: el.getBoundingClientRect() }));
+  const circleHits = ({ el, r }) => {
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    return allTargets.some((other) => {
+      if (other.el === el) return false;
+      const o = other.r;
+      const undersizedOther = o.width < 24 || o.height < 24;
+      if (undersizedOther) {
+        const dx = cx - (o.left + o.width / 2);
+        const dy = cy - (o.top + o.height / 2);
+        return Math.hypot(dx, dy) < 24;
+      }
+      // circle vs box: closest point on the box to the circle center
+      const nx = Math.max(o.left, Math.min(cx, o.right));
+      const ny = Math.max(o.top, Math.min(cy, o.bottom));
+      return Math.hypot(cx - nx, cy - ny) < 12;
+    });
+  };
+  for (const { el, r } of undersized) {
+    if (circleHits({ el, r })) {
       push(findings.smallTargets, {
         detail: desc(el),
         size: `${Math.round(r.width)}×${Math.round(r.height)}px`,
@@ -349,6 +498,21 @@ function auditPage() {
     if (!first) continue;
     const svg = first.tagName === "svg" ? first : first.querySelector("svg");
     if (!svg || measuredIcons.has(svg)) continue;
+    // An icon inside a painted tile (a rounded chip, a small button) is not
+    // a bare leading icon: the tile is the visual unit and it legitimately
+    // spans more than one text line. Detect the paint on the first child —
+    // any background fill or visible border — and leave tile alignment to
+    // the designer's eye.
+    if (first !== svg) {
+      const fcs = getComputedStyle(first);
+      const painted =
+        (parseColor(fcs.backgroundColor)?.a ?? 0) > 0 ||
+        (fcs.backgroundImage && fcs.backgroundImage !== "none") ||
+        ((parseFloat(fcs.borderWidth) > 0 || parseFloat(fcs.borderTopWidth) > 0) &&
+          (parseColor(fcs.borderTopColor)?.a ?? 0) > 0) ||
+        (fcs.boxShadow && fcs.boxShadow !== "none");
+      if (painted) continue;
+    }
     const sr = svg.getBoundingClientRect();
     if (sr.height < 8 || sr.height > 24 || sr.width === 0) continue;
     // first text line in the following sibling — the deepest first
@@ -388,6 +552,24 @@ function auditPage() {
     }
   }
 
+  /* ---- live-eval / render failures ----
+     A playground or error boundary that failed renders its error text into
+     the page instead of the component — and nothing renders means no other
+     rule has anything to measure, so a clean report would be a lie. Matched
+     narrowly to avoid demo-content false positives: a visible <pre> whose
+     text starts with an Error constructor name (react-live's LiveError
+     output shape). */
+  for (const pre of document.querySelectorAll("pre")) {
+    if (!isVisible(pre)) continue;
+    const t = (pre.textContent || "").trim();
+    if (/^(EvalError|RangeError|ReferenceError|SyntaxError|TypeError|URIError)\b/.test(t)) {
+      push(findings.renderErrors, {
+        detail: desc(pre),
+        error: t.slice(0, 120),
+      });
+    }
+  }
+
   return findings;
 }
 
@@ -409,6 +591,7 @@ const SEVERITY = {
   distortedShapes: "error",
   deadZIndex: "error",
   iconAlignment: "warning",
+  renderErrors: "error",
 };
 
 for (const vpName of VIEWPORTS) {

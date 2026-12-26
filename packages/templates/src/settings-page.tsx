@@ -52,8 +52,8 @@ export function SettingsPage({className}: SettingsPageProps) {
 
         <Section title="Profile" description="How you appear to teammates.">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input label="Display name" defaultValue="Ada Lovelace" />
-            <Input label="Email" type="email" defaultValue="ada@acme.com" />
+            <Input label="Display name" defaultValue="Dean Winchester" />
+            <Input label="Email" type="email" defaultValue="dean@acme.com" />
           </div>
           <Textarea label="Bio" rows={3} placeholder="A short bio shown on your profile…" />
         </Section>

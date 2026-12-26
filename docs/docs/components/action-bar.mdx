@@ -15,10 +15,10 @@ import {ActionBar, Button, Checkbox} from '@dovetail/ui';
 <div className="relative overflow-hidden rounded-lg border border-border bg-surface">
   <div className="divide-y divide-border pb-16">
     {[
-      ['Website redesign', 'Ada Lovelace', true],
-      ['Mobile app v2', 'Grace Hopper', true],
-      ['API migration', 'Alan Turing', true],
-      ['Docs refresh', 'Katherine Johnson', false],
+      ['Website redesign', 'Dean Winchester', true],
+      ['Mobile app v2', 'Sam Winchester', true],
+      ['API migration', 'Castiel', true],
+      ['Docs refresh', 'Bobby Singer', false],
     ].map(([name, owner, selected]) => (
       <div key={name} className={`flex items-center gap-3 px-4 py-2.5 text-sm ${selected ? 'bg-accent-soft' : ''}`}>
         <Checkbox aria-label={`Select ${name}`} defaultChecked={selected} />

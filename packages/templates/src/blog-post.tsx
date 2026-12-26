@@ -27,8 +27,8 @@ export function BlogPostPage({className}: BlogPostPageProps) {
             Why we ship tokens before components
           </h1>
           <div className="flex items-center gap-3 text-sm text-fg-muted">
-            <Avatar name="Maya Chen" size="sm" />
-            <span className="font-medium text-fg">Maya Chen</span>
+            <Avatar name="Charlie Bradbury" size="sm" />
+            <span className="font-medium text-fg">Charlie Bradbury</span>
             <span aria-hidden="true">·</span>
             <time dateTime="2026-12-20">Dec 20, 2026</time>
             <span aria-hidden="true">·</span>
@@ -85,9 +85,9 @@ export function BlogPostPage({className}: BlogPostPageProps) {
         <Separator className="my-8" />
 
         <Card className="flex items-center gap-4 p-5">
-          <Avatar name="Maya Chen" size="lg" />
+          <Avatar name="Charlie Bradbury" size="lg" />
           <div className="flex flex-col gap-1">
-            <span className="text-md font-semibold text-fg">Written by Maya Chen</span>
+            <span className="text-md font-semibold text-fg">Written by Charlie Bradbury</span>
             <span className="text-sm text-fg-muted">
               Design systems lead. Previously built component libraries at two
               startups and one very large company.

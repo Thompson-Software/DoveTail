@@ -55,12 +55,22 @@ Docs deps install with `npm --prefix docs install` (or `cd docs && npm install`)
 - **Theming** is `.dark` class / `[data-theme]` attribute + `--dt-*` overrides only. See
   `skills/dovetail-theming/SKILL.md`.
 - **Live playgrounds.** ````jsx live fences render via `@docusaurus/theme-live-codeblock` +
-  react-live. Two overrides in `docs/src/theme/` make `@dovetail/ui`/`@dovetail/blocks`
-  imports work: `ReactLiveScope` injects all exports (plus a `require` shim) into eval scope,
-  and `Playground` strips `import` lines before evaluation (they stay visible in the editor
-  for copying — react-live cannot eval import declarations inline). Playground code must be
-  a **single JSX expression** — no `const`/`function` statements (inline arrays/objects are
-  fine). If a demo needs a new module, extend `ReactLiveScope`.
+  react-live. Three overrides in `docs/src/theme/` shape them: `ReactLiveScope` injects all
+  exports (plus a `require` shim and a curated lucide set) into eval scope, `Playground`
+  strips `import` lines before evaluation (they stay visible in the editor for copying —
+  react-live cannot eval import declarations inline), and `Playground/Preview` wraps the
+  result pane in `.dt-live-canvas`. Inline playgrounds must be a **single JSX expression** —
+  no `const`/`function` statements; ````jsx live noInline fences may use statements and must
+  end in `render(<Demo />)`. If a demo needs a new module or lucide icon, extend
+  `ReactLiveScope`. String literals in demos cannot span lines — use `\n` escapes.
+- **The canvas reset.** The docs run without Tailwind preflight (Infima is the site base),
+  but consumers' apps ship it — so `custom.css` carries a `@layer utilities` reset scoped
+  to `.dt-live-canvas` that reproduces preflight inside previews (element margins, list
+  bullets, Infima's blockquote/table/code decorations). Everything is `:where()`-wrapped at
+  zero specificity: it beats UA/Infima defaults by layer order, and component utility
+  classes always beat it. Components must never rely on docs prose styles — if a bare
+  semantic element looks wrong only inside playgrounds, extend the canvas reset, not the
+  component.
 
 ## Verifying UI work
 

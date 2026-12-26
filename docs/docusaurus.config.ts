@@ -34,6 +34,13 @@ function dovetailTailwind(): Plugin {
   };
 }
 
+// GitHub Pages project sites are served below the exact repository name,
+// including its casing. CI passes PROJECT_NAME from the repository metadata so
+// a rename does not require a docs change; local builds use the lowercase name.
+const organizationName = process.env.ORGANIZATION_NAME ?? 'Thompson-Software';
+const projectName = process.env.PROJECT_NAME ?? 'dovetail';
+const baseUrl = `/${projectName}/`;
+
 const config: Config = {
   title: 'Dovetail',
   tagline: 'Interfaces that fit together.',
@@ -52,14 +59,12 @@ const config: Config = {
     },
   },
 
-  // Set the production url of your site here
-  url: 'https://thompson-software.github.io',
-  // GitHub Pages serves project sites under /<projectName>/
-  baseUrl: '/dovetail/',
+  url: `https://${organizationName.toLowerCase()}.github.io`,
+  baseUrl,
 
-  // GitHub pages deployment config.
-  organizationName: 'Thompson-Software',
-  projectName: 'dovetail',
+  // GitHub Pages deployment config.
+  organizationName,
+  projectName,
 
   onBrokenLinks: 'throw',
 
@@ -105,8 +110,7 @@ const config: Config = {
     image: 'img/docusaurus-social-card.jpg',
     announcementBar: {
       id: 'dovetail-launch',
-      content:
-        'Now with blocks, templates &amp; agent skills — MIT licensed, free forever. <a href="/dovetail/docs/intro" style="font-weight:600">Read the docs →</a>',
+      content: `Now with blocks, templates &amp; agent skills — MIT licensed, free forever. <a href="${baseUrl}docs/intro" style="font-weight:600">Read the docs →</a>`,
       backgroundColor: '#1c1917',
       textColor: '#fafaf9',
       isCloseable: true,

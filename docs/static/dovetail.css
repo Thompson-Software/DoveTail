@@ -41,6 +41,7 @@
   --dt-subtle: #f5f5f4;
   --dt-muted: #e7e5e4;
   --dt-track: #d6d3d1;
+  --dt-track-strong: #bfbab7;
   --dt-fg: #1c1917;
   --dt-fg-muted: #57534e;
   --dt-fg-subtle: #635c54;
@@ -90,6 +91,14 @@
   @supports (color: color-mix(in lab, red, red)) {
     --dt-info-soft-solid: color-mix(in srgb, var(--dt-info) 10%, var(--dt-surface));
   }
+  --dt-series-1: #ea580c;
+  --dt-series-2: #0d9488;
+  --dt-series-3: #78716c;
+  --dt-series-4: #d97706;
+  --dt-series-5: #16a34a;
+  --dt-series-6: #dc2626;
+  --dt-feature: #1c1917;
+  --dt-on-feature: #fafaf9;
   --dt-font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --dt-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
@@ -132,6 +141,21 @@
   --dt-shadow-overlay: 0 0 0 1px var(--dt-edge), 0 8px 16px rgb(28 25 23 / 0.08),
     0 24px 48px rgb(28 25 23 / 0.12);
   --dt-shadow-inset: inset 0 1px 2px rgb(28 25 23 / 0.08);
+  --dt-shadow-card: 0 0 0 1px rgb(28 25 23 / 0.1), 0 1px 2px rgb(28 25 23 / 0.05),
+    0 4px 12px rgb(28 25 23 / 0.05), 0 12px 24px rgb(28 25 23 / 0.05);
+  --dt-shadow-control: 0 0 0 1px var(--dt-border);
+  --dt-shadow-hairline: 0 0 0 1px var(--dt-edge);
+  --dt-shadow-btn-secondary: 0 0 0 1px rgb(28 25 23 / 0.06),
+    0 8px 8px -3px rgb(28 25 23 / 0.04), 0 3px 3px -1.5px rgb(28 25 23 / 0.04),
+    0 2px 2px -1px rgb(28 25 23 / 0.03), 0 1px 1px -0.5px rgb(28 25 23 / 0.04),
+    0 0.5px 0.5px rgb(28 25 23 / 0.04);
+  --dt-shadow-btn-primary: inset 0 1px 2px -0.5px rgb(255 255 255 / 0.12),
+    inset 0 0.5px 0.5px rgb(255 255 255 / 0.22),
+    inset 0 8px 24px -4px rgb(255 255 255 / 0.08),
+    0 8px 8px -3px rgb(28 25 23 / 0.06), 0 5px 5px -2.5px rgb(28 25 23 / 0.06),
+    0 3px 3px -1.5px rgb(28 25 23 / 0.06), 0 2px 2px -1px rgb(28 25 23 / 0.06),
+    0 1px 1px -0.5px rgb(28 25 23 / 0.08), 0 0.5px 0.5px rgb(28 25 23 / 0.1);
+  --dt-grad-primary: linear-gradient(180deg, var(--dt-inverse) 0%, var(--dt-inverse) 100%);
   --dt-dur-1: 100ms;
   --dt-dur-2: 150ms;
   --dt-dur-3: 200ms;
@@ -181,6 +205,7 @@
   --dt-subtle: #252120;
   --dt-muted: #373230;
   --dt-track: #453f39;
+  --dt-track-strong: #5b554f;
   --dt-fg: #e7e5e4;
   --dt-fg-muted: #b0aba6;
   --dt-fg-subtle: #8f8a85;
@@ -230,6 +255,14 @@
     --dt-info-soft-solid: color-mix(in srgb, var(--dt-info) 14%, var(--dt-surface));
   }
   --dt-info-text: #5eead4;
+  --dt-series-1: #fb923c;
+  --dt-series-2: #2dd4bf;
+  --dt-series-3: #a8a29e;
+  --dt-series-4: #fbbf24;
+  --dt-series-5: #4ade80;
+  --dt-series-6: #f87171;
+  --dt-feature: #1c1917;
+  --dt-on-feature: #fafaf9;
   --dt-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
   --dt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px rgb(0 0 0 / 0.2);
   --dt-shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.35);
@@ -237,6 +270,17 @@
   --dt-shadow-overlay: 0 0 0 1px var(--dt-edge), 0 8px 16px rgb(0 0 0 / 0.45),
     0 24px 48px rgb(0 0 0 / 0.55);
   --dt-shadow-inset: inset 0 1px 2px rgb(0 0 0 / 0.4);
+  --dt-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.13);
+  --dt-shadow-control: 0 0 0 1px var(--dt-border);
+  --dt-shadow-hairline: 0 0 0 1px var(--dt-edge);
+  --dt-shadow-btn-secondary: inset 0 0.5px 0.5px rgb(255 255 255 / 0.14),
+    inset 0 1px 3px rgb(255 255 255 / 0.06),
+    inset 0 -4px 12px -4px rgb(255 255 255 / 0.08);
+  --dt-shadow-btn-primary: inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 1px rgb(0 0 0 / 0.16), inset 0 -3px 6px -2px rgb(0 0 0 / 0.06);
+  --dt-grad-primary: linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%,
+    rgb(255 255 255 / 0) 50%, rgb(0 0 0 / 0.07) 100%),
+    linear-gradient(var(--dt-inverse), var(--dt-inverse));
 }
 @keyframes dt-shimmer {
   from {
@@ -1335,12 +1379,6 @@
       border-color: color-mix(in oklab, var(--dt-info) 30%, transparent);
     }
   }
-  .border-inverse-fg\/10 {
-    border-color: var(--dt-inverse-fg);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--dt-inverse-fg) 10%, transparent);
-    }
-  }
   .border-success {
     border-color: var(--dt-success);
   }
@@ -1439,12 +1477,6 @@
   }
   .bg-inverse {
     background-color: var(--dt-inverse);
-  }
-  .bg-inverse-fg\/15 {
-    background-color: var(--dt-inverse-fg);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--dt-inverse-fg) 15%, transparent);
-    }
   }
   .bg-muted {
     background-color: var(--dt-muted);
@@ -1799,6 +1831,10 @@
   .text-\[15px\] {
     font-size: 15px;
   }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
+  }
   .leading-relaxed {
     --tw-leading: var(--leading-relaxed);
     line-height: var(--leading-relaxed);
@@ -1888,12 +1924,6 @@
   .text-inverse-fg {
     color: var(--dt-inverse-fg);
   }
-  .text-inverse-fg\/40 {
-    color: var(--dt-inverse-fg);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--dt-inverse-fg) 40%, transparent);
-    }
-  }
   .text-inverse-fg\/50 {
     color: var(--dt-inverse-fg);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1904,18 +1934,6 @@
     color: var(--dt-inverse-fg);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--dt-inverse-fg) 70%, transparent);
-    }
-  }
-  .text-inverse-fg\/80 {
-    color: var(--dt-inverse-fg);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--dt-inverse-fg) 80%, transparent);
-    }
-  }
-  .text-inverse-fg\/90 {
-    color: var(--dt-inverse-fg);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--dt-inverse-fg) 90%, transparent);
     }
   }
   .text-success {
@@ -1932,6 +1950,9 @@
   }
   .text-warning-text {
     color: var(--dt-warning-text);
+  }
+  .lowercase {
+    text-transform: lowercase;
   }
   .uppercase {
     text-transform: uppercase;
@@ -1966,6 +1987,10 @@
   }
   .shadow {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-card {
+    --tw-shadow: var(--dt-shadow-card);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-inset {
@@ -2303,14 +2328,6 @@
     .hover\:bg-danger-soft:hover {
       background-color: var(--dt-danger-soft);
     }
-    .hover\:bg-inverse-fg\/10:hover {
-      background-color: var(--dt-inverse-fg);
-    }
-    @supports (color: color-mix(in lab, red, red)) {
-      .hover\:bg-inverse-fg\/10:hover {
-        background-color: color-mix(in oklab, var(--dt-inverse-fg) 10%, transparent);
-      }
-    }
     .hover\:bg-subtle:hover {
       background-color: var(--dt-subtle);
     }
@@ -2322,9 +2339,6 @@
     }
     .hover\:text-fg-muted:hover {
       color: var(--dt-fg-muted);
-    }
-    .hover\:text-inverse-fg:hover {
-      color: var(--dt-inverse-fg);
     }
     .hover\:underline:hover {
       text-decoration-line: underline;

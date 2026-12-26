@@ -15,10 +15,10 @@ const NAV = [
 ];
 
 const PROJECTS = [
-  {name: 'Website redesign', owner: 'Ada Lovelace', status: 'Live', tone: 'success' as const},
-  {name: 'Mobile app v2', owner: 'Grace Hopper', status: 'Review', tone: 'warning' as const},
-  {name: 'Docs refresh', owner: 'Alan Turing', status: 'Draft', tone: 'info' as const},
-  {name: 'Billing migration', owner: 'Katherine Johnson', status: 'Live', tone: 'success' as const},
+  {name: 'Website redesign', owner: 'Dean Winchester', status: 'Live', tone: 'success' as const},
+  {name: 'Mobile app v2', owner: 'Sam Winchester', status: 'Review', tone: 'warning' as const},
+  {name: 'Docs refresh', owner: 'Castiel', status: 'Draft', tone: 'info' as const},
+  {name: 'Billing migration', owner: 'Bobby Singer', status: 'Live', tone: 'success' as const},
 ];
 
 /** Analytics dashboard — sidebar shell, page header, stat cards, project table. */

@@ -1,4 +1,4 @@
-/* Homepage — UIStacks-style marketing surface built on --dt-* tokens. */
+/* Homepage marketing surface built on --dt-* tokens. */
 
 @keyframes heroIn {
   from {
@@ -120,7 +120,7 @@
 }
 
 .terminalCmdPrompt {
-  color: color-mix(in srgb, var(--dt-bg) 55%, transparent);
+  color: color-mix(in srgb, var(--dt-bg) 65%, transparent);
   user-select: none;
 }
 

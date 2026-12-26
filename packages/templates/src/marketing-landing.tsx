@@ -93,17 +93,17 @@ export function MarketingLanding({
           items={[
             {
               quote: 'We replaced three internal libraries with these blocks. Reviews that used to take days now take minutes.',
-              name: 'Maya Chen',
+              name: 'Charlie Bradbury',
               role: 'Design Lead, Northwind',
             },
             {
               quote: 'The token layer means our marketing site and app finally look like the same product.',
-              name: 'Jonas Weber',
+              name: 'Kevin Tran',
               role: 'Founder, Acme Corp',
             },
             {
               quote: 'Our agent builds entire pages from the skills. The check step catches what review used to.',
-              name: 'Priya Nair',
+              name: 'Jody Mills',
               role: 'Staff Engineer, Globex',
             },
           ]}

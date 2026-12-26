@@ -311,10 +311,10 @@ const COMPONENTS: ComponentEntry[] = [
     group: 'display',
     preview: (
       <div className="flex items-center gap-2">
-        <Avatar name="Ada Lovelace" />
-        <Avatar name="Grace Hopper" size="lg" />
-        <Avatar name="Alan Turing" />
-        <Avatar name="Katherine Johnson" size="sm" />
+        <Avatar name="Dean Winchester" />
+        <Avatar name="Sam Winchester" size="lg" />
+        <Avatar name="Castiel" />
+        <Avatar name="Bobby Singer" size="sm" />
       </div>
     ),
   },

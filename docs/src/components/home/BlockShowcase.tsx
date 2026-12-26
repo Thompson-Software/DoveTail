@@ -106,12 +106,12 @@ const TABS: BlockTab[] = [
             items={[
               {
                 quote: 'Our marketing site and app finally look like the same product.',
-                name: 'Jonas Weber',
+                name: 'Kevin Tran',
                 role: 'Founder, Acme Corp',
               },
               {
                 quote: 'The check step catches what code review used to.',
-                name: 'Priya Nair',
+                name: 'Jody Mills',
                 role: 'Staff Engineer, Globex',
               },
             ]}
@@ -204,17 +204,17 @@ const TABS: BlockTab[] = [
             <TBody>
               <TR>
                 <TD>Marketing site</TD>
-                <TD><span className="flex items-center gap-2"><Avatar name="Ada Lovelace" size="sm" />Ada</span></TD>
+                <TD><span className="flex items-center gap-2"><Avatar name="Dean Winchester" size="sm" />Dean</span></TD>
                 <TD><Badge tone="success">Live</Badge></TD>
               </TR>
               <TR>
                 <TD>Billing redesign</TD>
-                <TD><span className="flex items-center gap-2"><Avatar name="Grace Hopper" size="sm" />Grace</span></TD>
+                <TD><span className="flex items-center gap-2"><Avatar name="Sam Winchester" size="sm" />Sam</span></TD>
                 <TD><Badge tone="warning">In review</Badge></TD>
               </TR>
               <TR>
                 <TD>Mobile app</TD>
-                <TD><span className="flex items-center gap-2"><Avatar name="Alan Turing" size="sm" />Alan</span></TD>
+                <TD><span className="flex items-center gap-2"><Avatar name="Castiel" size="sm" />Castiel</span></TD>
                 <TD><Badge tone="neutral">Planned</Badge></TD>
               </TR>
             </TBody>

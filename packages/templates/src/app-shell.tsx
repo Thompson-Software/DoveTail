@@ -34,7 +34,7 @@ export function AppShell({
   sidebarFooter,
   crumbs,
   topbarActions,
-  userName = 'Ada Lovelace',
+  userName = 'Dean Winchester',
   children,
   className,
 }: AppShellProps) {

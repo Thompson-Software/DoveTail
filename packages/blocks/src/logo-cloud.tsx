@@ -33,19 +33,22 @@ export function LogoCloud({title, logos, className}: LogoCloudProps) {
               <img
                 src={logo.src}
                 alt={logo.alt ?? ''}
-                className="h-6 w-auto opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
+                className="block h-6 w-auto opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
               />
             ) : (
-              <span className="text-xl font-bold tracking-tight text-fg-subtle opacity-70 transition hover:text-fg hover:opacity-100">
+              <span className="text-xl font-bold leading-none tracking-tight text-fg-subtle opacity-70 transition hover:text-fg hover:opacity-100">
                 {logo.label}
               </span>
             );
             return (
-              <li key={i}>
+              // flex items-center on the item itself: without it the logo rides
+              // the inline baseline and the line-box strut pushes images ~4px
+              // above center while text stays centered — the row looks broken.
+              <li key={i} className="flex items-center">
                 {logo.href ? (
                   <a
                     href={logo.href}
-                    className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    className="flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                     {inner}
                   </a>
                 ) : (
