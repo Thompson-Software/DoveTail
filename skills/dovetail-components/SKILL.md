@@ -97,3 +97,9 @@ Every interactive component must visibly handle:
 - Compose (new component using existing ones) when the request is a new pattern.
 - If unsure whether something belongs in Dovetail at all: it belongs if three unrelated projects
   would use it unchanged.
+
+## Roadmap
+
+Before designing a component API, check `roadmap.md` in this folder: the component may already
+be specced with its composition notes and wave ordering. Build what's specced the way it's
+specced; update the roadmap when a decision gate is settled or a component ships.
