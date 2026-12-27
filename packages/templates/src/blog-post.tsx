@@ -44,7 +44,8 @@ export function BlogPostPage({className}: BlogPostPageProps) {
             decisions live? In a component library, the answer is usually
             scattered — a button hardcodes its radius, a card invents its own
             shadow, and six months later the product has eleven kinds of
-            "secondary button."
+            "secondary button." Banish one and two more crawl out of the
+            woodwork.
           </p>
           <p className="text-pretty">
             Dovetail starts one level lower. A single <code>tokens.css</code> file
@@ -67,7 +68,7 @@ export function BlogPostPage({className}: BlogPostPageProps) {
           <p className="text-pretty">
             The payoff shows up in review: a diff that changes{' '}
             <code>--dt-radius-md</code> is obviously a design decision, not a
-            surprise. And because everything is a CSS variable, theming is a
+            hex. And because everything is a CSS variable, theming is a
             cascade — dark mode, scoped themes, and accent overrides all work
             without touching component code.
           </p>
@@ -76,9 +77,11 @@ export function BlogPostPage({className}: BlogPostPageProps) {
           </h2>
           <p className="text-pretty">
             Agents are unusually good at working inside a constrained system and
-            unusually bad at inventing consistent design from scratch. A written
-            token spec plus owned component files gives them exactly what they
-            need: the rules, the vocabulary, and a way to check their work.
+            unusually bad at inventing consistent design from scratch. Left
+            unwarded, they will improvise six new grays and a radius no one has
+            ever seen. A written token spec plus owned component files gives
+            them exactly what they need: the rules, the vocabulary, and a way to
+            check their work.
           </p>
         </div>
 
@@ -89,8 +92,9 @@ export function BlogPostPage({className}: BlogPostPageProps) {
           <div className="flex flex-col gap-1">
             <span className="text-md font-semibold text-fg">Written by Charlie Bradbury</span>
             <span className="text-sm text-fg-muted">
-              Design systems lead. Previously built component libraries at two
-              startups and one very large company.
+              Design systems lead. Hacker, hunter, queen of the geek realm.
+              Built component libraries at two startups, one very large
+              company, and one apocalypse.
             </span>
           </div>
         </Card>
