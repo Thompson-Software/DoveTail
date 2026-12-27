@@ -6,6 +6,8 @@ export interface AppShellNavItem {
   label: string;
   href: string;
   active?: boolean;
+  /** Leading icon — sized ~16px, inherits the item color. */
+  icon?: ReactNode;
 }
 
 export interface AppShellProps {
@@ -26,7 +28,10 @@ export interface AppShellProps {
 }
 
 /** Application shell — sidebar nav, top bar, scrolling content column.
- *  The sidebar hides below `md`; swap in a drawer for mobile. */
+ *  The sidebar hides below `md`; swap in a drawer for mobile.
+ *  Heights: `h-dvh` fills the viewport in a real app; `max-h-full` caps it
+ *  inside fixed-height embeds (docs frames, split panes) so the sidebar
+ *  footer stays reachable. */
 export function AppShell({
   brand = 'Acme',
   brandHref = '/',
@@ -39,7 +44,7 @@ export function AppShell({
   className,
 }: AppShellProps) {
   return (
-    <div className={cn('flex h-dvh overflow-hidden bg-bg text-fg', className)}>
+    <div className={cn('flex h-dvh max-h-full overflow-hidden bg-bg text-fg', className)}>
       <aside className="hidden w-52 shrink-0 flex-col border-r border-border bg-surface md:flex">
         <a
           href={brandHref}
@@ -53,11 +58,12 @@ export function AppShell({
               href={item.href}
               aria-current={item.active ? 'page' : undefined}
               className={cn(
-                'rounded-md px-3 py-2 text-md transition',
+                'flex items-center gap-2.5 rounded-md px-3 py-2 text-md transition',
                 item.active
                   ? 'bg-accent-soft font-medium text-accent-text'
                   : 'text-fg-muted hover:bg-subtle hover:text-fg',
               )}>
+              {item.icon && <span aria-hidden="true" className="flex size-4 items-center justify-center">{item.icon}</span>}
               {item.label}
             </a>
           ))}

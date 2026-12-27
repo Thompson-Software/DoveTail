@@ -6,9 +6,10 @@ sidebar_position: 3
 import {Dashboard} from '@dovetail/templates';
 import TemplateFrame from '@site/src/components/TemplateFrame';
 
-An app dashboard — sidebar navigation, top bar with breadcrumb, page header,
-stat cards, and a project table. Scroll the frame; the sidebar and top bar
-stay pinned inside it.
+An analytics dashboard — sidebar navigation with icons and a plan-usage footer,
+KPI cards with sparklines, a period-switched revenue chart (try the 7D/30D/90D
+control — it's live), a project table, and an activity/usage rail. Scroll the
+frame; the sidebar and top bar stay pinned inside it.
 
 <TemplateFrame url="app.acme.test">
   <Dashboard />
@@ -16,14 +17,26 @@ stay pinned inside it.
 
 ## Anatomy
 
-- **Blocks:** `AppShell` (sidebar + top bar), `PageHeader`, `StatsRow`
+- **Blocks:** `AppShell` (sidebar + top bar + sidebar footer), `PageHeader`
 - **Components:** `Avatar`, `Badge`, `Breadcrumb` (via `AppShell`), `Button`,
-  `Card`, `Table`/`THead`/`TBody`/`TR`/`TH`/`TD`
+  `Card`, `SegmentedControl`, `Sparkline`, `StatCard`,
+  `Table`/`THead`/`TBody`/`TR`/`TH`/`TD`, `Timeline`, `UsageMeter`
+
+## Layout behavior
+
+The content column is a `@container`, so the grids respond to the space the
+template actually renders in rather than the browser viewport: stat cards go
+2-up then 4-up, and the table/rail row splits at `@4xl`. That's what makes the
+template survive embedding — narrow frames, split panes, resizable layouts —
+without media-query lies. The chart sparkline uses a fixed viewBox with
+`className="h-auto w-full"` so it scales fluidly at any width.
 
 ## Source
 
 `packages/templates/src/dashboard.tsx` (+ `app-shell.tsx`) —
 [view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/dashboard.tsx).
 
-Props: `className`. The shell's `navItems`, `crumbs`, and `topbarActions` are
-where you wire your own routes and actions.
+Props: `className`. The shell's `navItems`, `crumbs`, `topbarActions`, and
+`sidebarFooter` are where you wire your own routes and actions. Nav items take
+an optional `icon`. The revenue chart's period switching is plain `useState`
+over three series literals — swap the `SERIES` record for your API data.

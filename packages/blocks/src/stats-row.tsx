@@ -28,7 +28,7 @@ export function StatsRow({stats, className}: StatsRowProps) {
       {stats.map((stat, i) => (
         <Card key={i} className="flex flex-col gap-1 p-5">
           <span className="text-sm text-fg-muted">{stat.label}</span>
-          <span className="flex items-baseline gap-2">
+          <span className="flex flex-wrap items-baseline gap-x-2">
             <span className="text-3xl font-bold tracking-tight text-fg">{stat.value}</span>
             {stat.delta && (
               <span className={cn('text-sm font-medium', deltaTone[stat.deltaTone ?? 'neutral'])}>
