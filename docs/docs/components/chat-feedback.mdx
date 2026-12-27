@@ -1,0 +1,41 @@
+---
+title: Chat feedback
+---
+
+Thumbs up/down on a response, with an optional reason popover when the answer missed.
+Clicking the active thumb again clears it.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {ChatFeedback} from '@dovetail/ui';
+
+function Demo() {
+  const [rating, setRating] = useState(null);
+  return (
+    <div className="flex flex-col gap-2">
+      <ChatFeedback
+        value={rating}
+        onChange={setRating}
+        reasons={['Inaccurate', 'Too long', 'Wrong tone', 'Unsafe or harmful']}
+        onReason={(r) => alert('Reason: ' + r)}
+      />
+      <span className="text-xs text-fg-subtle">Pick thumbs-down to see the reason popover.</span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `'up' \| 'down' \| null` | null | Picked rating |
+| `onChange` | `(value) => void` | — | Rating changed or cleared |
+| `reasons` | `string[]` | — | Chips in the thumbs-down popover |
+| `onReason` | `(reason: string) => void` | — | Reason picked |
+
+The popover closes on Escape, outside click, or selection. Ratings are signals for your
+eval pipeline — what you do with them is the product.

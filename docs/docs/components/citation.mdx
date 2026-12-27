@@ -1,0 +1,48 @@
+---
+title: Citation
+---
+
+Numbered source markers in the text flow — compact [n] chips with a hover preview of the
+source — plus the numbered source list under a response. Both link out when the source has
+a url.
+
+## Usage
+
+````jsx live
+import {ChatMessage, Citation, CitationSources} from '@dovetail/ui';
+
+<div className="flex flex-col gap-3">
+  <ChatMessage role="assistant">
+    {'Dovetail uses CSS variables as the contract between design and code'}
+    <Citation index={1} source={{id: 1, title: 'Design tokens', site: 'docs', snippet: 'Everything visual resolves to --dt-* variables.'}} />
+    {' so a theme is one block of CSS'}
+    <Citation index={2} source={{id: 2, title: 'Theming guide', site: 'docs', snippet: 'Light and dark ship in the box.'}} />
+    {'.'}
+  </ChatMessage>
+  <CitationSources
+    sources={[
+      {id: 1, title: 'Design tokens', site: 'docs', snippet: 'Everything visual resolves to --dt-* variables.'},
+      {id: 2, title: 'Theming guide', site: 'docs', snippet: 'Light and dark ship in the box.'},
+    ]}
+  />
+</div>
+````
+
+## Props
+
+`Citation` — the inline marker:
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `index` | `number` | — | 1-based number shown (required) |
+| `source` | `CitationSource` | — | `{id, title, url?, snippet?, site?}` |
+
+`CitationSources` — the list under the response:
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sources` | `CitationSource[]` | — | Numbered in array order |
+| `label` | `ReactNode` | Sources | Pass null to hide the heading |
+
+Numbers are positional — the list orders by array index, so keep markers and array in the
+same order.

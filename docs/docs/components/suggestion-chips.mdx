@@ -1,0 +1,28 @@
+---
+title: Suggestion chips
+---
+
+Follow-up prompt chips — the "you might ask next" affordance under a response or beside an
+empty composer.
+
+## Usage
+
+````jsx live
+import {SuggestionChips} from '@dovetail/ui';
+
+<SuggestionChips
+  suggestions={['Summarize this in one line', 'Make it more formal', 'Translate to Spanish']}
+  onSelect={(s) => alert(s)}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `suggestions` | `string[]` | — | Prompts to offer (required) |
+| `onSelect` | `(suggestion: string) => void` | — | Fill or send the composer |
+| `disabled` | `boolean` | false | Blocks all chips |
+
+Chips are buttons, not input — generating good suggestions is the app's job, often from the
+same model that wrote the response.

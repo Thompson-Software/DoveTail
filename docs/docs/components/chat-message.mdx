@@ -1,0 +1,61 @@
+---
+title: Chat message
+---
+
+One message in a conversation — the atom of chat UIs. User messages sit right in a bubble,
+assistant messages flow full-width with an optional glyph and actions row, system messages
+are quiet centered lines. Content is a free slot: render text, markdown, or custom blocks.
+
+## Usage
+
+````jsx live
+import {ChatMessage} from '@dovetail/ui';
+
+<div className="flex flex-col gap-5">
+  <ChatMessage role="user">What is the difference between a token and a component?</ChatMessage>
+  <ChatMessage role="assistant" avatar={<Bot size={18} className="text-fg-subtle" />}>
+    A token is a single design decision — a color, a radius, a duration. A component is a
+    working piece of UI built entirely from those decisions, so restyling the tokens restyles
+    every component at once.
+  </ChatMessage>
+  <ChatMessage role="system">Conversation started</ChatMessage>
+</div>
+````
+
+## Streaming and error states
+
+While content is still arriving, `streaming` appends a pulsing caret and hides the actions
+row. `error` shifts to danger chrome — put retry in the actions slot.
+
+````jsx live
+import {ChatMessage, CopyButton} from '@dovetail/ui';
+
+<div className="flex flex-col gap-5">
+  <ChatMessage role="assistant" streaming avatar={<Bot size={18} className="text-fg-subtle" />}>
+    Tokens are the contract between design and code
+  </ChatMessage>
+  <ChatMessage
+    role="assistant"
+    error
+    avatar={<Bot size={18} className="text-fg-subtle" />}
+    actions={<CopyButton value="retry text" tooltip="Copy" />}
+    meta="Failed · retry"
+  >
+    The response could not be completed.
+  </ChatMessage>
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `role` | `'user' \| 'assistant' \| 'system'` | — | Layout and chrome (required) |
+| `avatar` | `ReactNode` | — | Leading mark for assistant messages |
+| `streaming` | `boolean` | false | Caret after partial content |
+| `error` | `boolean` | false | Danger styling |
+| `actions` | `ReactNode` | — | Copy, retry, feedback row |
+| `meta` | `ReactNode` | — | Timestamp, model name |
+
+The component renders what it is given — partial content while streaming is the app's to
+produce, at whatever cadence the model provides.

@@ -1,0 +1,44 @@
+---
+title: Branch switcher
+---
+
+Prev/next chevrons with an n/m counter — moves across regenerated variants of one message.
+Renders nothing when there is only one variant.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {BranchSwitcher, ChatMessage} from '@dovetail/ui';
+
+const variants = [
+  'Tokens are the contract — restyle them and every component follows.',
+  'A token is one design decision as a CSS variable; components read only those.',
+  'Think of tokens as the API of your design system.',
+];
+
+function Demo() {
+  const [index, setIndex] = useState(1);
+  return (
+    <ChatMessage
+      role="assistant"
+      avatar={<Bot size={18} className="text-fg-subtle" />}
+      actions={<BranchSwitcher index={index} count={3} onChange={setIndex} />}
+    >
+      {variants[index - 1]}
+    </ChatMessage>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `index` | `number` | — | 1-based visible variant (required) |
+| `count` | `number` | — | Total variants (required) |
+| `onChange` | `(index: number) => void` | — | New 1-based index |
+
+Chevrons disable at the ends — regeneration adds variants, so `count` usually grows while
+the conversation stays put.

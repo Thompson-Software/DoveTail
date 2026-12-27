@@ -1,0 +1,33 @@
+---
+title: Starter cards
+---
+
+Example-prompt grid for the empty conversation — replaces the blank screen with things worth
+asking. Clicking a card hands back its prompt, ready to fill or send the composer.
+
+## Usage
+
+````jsx live
+import {StarterCards} from '@dovetail/ui';
+
+<StarterCards
+  onSelect={(p) => alert(p)}
+  prompts={[
+    {title: 'Explain a concept', prompt: 'Explain design tokens like I am new to them', icon: <Sparkles size={15} />},
+    {title: 'Draft an email', prompt: 'Draft a friendly follow-up about the invoice', icon: <Mail size={15} />},
+    {title: 'Review my code', prompt: 'Review this function for edge cases'},
+    {title: 'Plan a launch', prompt: 'Outline a two-week launch plan for a small feature'},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `prompts` | `StarterPrompt[]` | — | `{title, prompt?, icon?}` (required) |
+| `onSelect` | `(prompt: string) => void` | — | Receives prompt ?? title |
+| `disabled` | `boolean` | false | Blocks all cards |
+
+Pair with `PromptInput` in the empty state: cards fill the composer on select, and disappear
+once the first message sends.
