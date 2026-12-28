@@ -15,7 +15,7 @@ export interface SignInOptionsProps {
   onProvider?: (id: string) => void;
   /** Fired with the email — wire your magic-link/passwordless flow. */
   onEmail?: (email: string) => void;
-  emailLabel?: ReactNode;
+  emailLabel?: string;
   submitLabel?: string;
   className?: string;
 }

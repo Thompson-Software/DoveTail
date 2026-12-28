@@ -1,0 +1,31 @@
+---
+title: Cost estimate
+---
+
+The pre-run estimate — tokens, time, cost — shown before an agent run starts. Token
+counts animate in place via `RollingNumber` as estimates refine.
+
+## Usage
+
+````jsx live
+import {CostEstimate} from '@dovetail/ui';
+
+<CostEstimate
+  tokens={48200}
+  duration="≈ 2–4 min"
+  cost="$0.11"
+  note="gpt-5-mini · estimates update as the plan firms up"
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tokens` | `number` | — | Estimated total tokens; counts in place on change |
+| `duration` | `ReactNode` | — | Estimated wall-clock time |
+| `cost` | `ReactNode` | — | Estimated cost |
+| `note` | `ReactNode` | — | Fine print — model, assumptions |
+| `className` | `string` | — | Merged last — overrides win |
+
+Omit any metric to drop its cell. Source: `packages/ui/src/cost-estimate.tsx`.

@@ -57,23 +57,23 @@ under the hood — the app streams, the component renders.
 Software that acts needs surfaces that ask, show, and answer for it. Roughly in build order —
 the last two are the hard ones.
 
-- [ ] `tool-call` — expandable row: tool icon + name, one-line input summary, status
+- [x] `tool-call` — expandable row: tool icon + name, one-line input summary, status
   (queued/running/done/error), duration; expanded shows input and output payloads.
-- [ ] `approval-request` — proposed action with its parameters laid out, approve/deny, optional
+- [x] `approval-request` — proposed action with its parameters laid out, approve/deny, optional
   "remember for this session."
-- [ ] `diff-block` — before/after with per-hunk accept and reject; composes `CodeBlock`.
-- [ ] `plan-steps` — numbered intended steps, each pending/active/done/skipped.
-- [ ] `run-card` — one run end to end: status, duration, cost, step count, expands into its
+- [x] `diff-block` — before/after with per-hunk accept and reject; composes `CodeBlock`.
+- [x] `plan-steps` — numbered intended steps, each pending/active/done/skipped.
+- [x] `run-card` — one run end to end: status, duration, cost, step count, expands into its
   tool calls.
-- [ ] `checks-list` — preflight rows: queued/running/passed/failed, blocking vs advisory.
-- [ ] `cost-estimate` — pre-run tokens/time/cost; deltas count in place via `RollingNumber`.
-- [ ] `run-log` — streaming log console: level filters with counts, search, follow-the-tail
+- [x] `checks-list` — preflight rows: queued/running/passed/failed, blocking vs advisory.
+- [x] `cost-estimate` — pre-run tokens/time/cost; deltas count in place via `RollingNumber`.
+- [x] `run-log` — streaming log console: level filters with counts, search, follow-the-tail
   that pauses when the user scrolls up.
-- [ ] `human-checkpoint` — paused-run card: what happened so far, the one decision needed,
+- [x] `human-checkpoint` — paused-run card: what happened so far, the one decision needed,
   choice input, resume.
-- [ ] `agent-inbox` — everything blocked on a person, urgency-ordered, answerable in the row.
-- [ ] `tool-catalog` — grouped available tools with enable switches and permission notes.
-- [ ] `trace-waterfall` — nested spans on a time axis, running spans shimmer, click to inspect.
+- [x] `agent-inbox` — everything blocked on a person, urgency-ordered, answerable in the row.
+- [x] `tool-catalog` — grouped available tools with enable switches and permission notes.
+- [x] `trace-waterfall` — nested spans on a time axis, running spans shimmer, click to inspect.
   The centerpiece; do it last in the wave, do it well.
 
 ## Wave 3 — dataviz foundation + core charts
