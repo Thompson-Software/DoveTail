@@ -1,0 +1,48 @@
+---
+title: Footer
+position: 10
+---
+
+import {Footer} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+Brand column plus link columns and a bottom bar.
+
+````jsx live
+import {Footer} from '@dovetail/blocks';
+
+<Footer
+  brand="Dovetail"
+  tagline="Interfaces that fit together. Open source, MIT licensed."
+  columns={[
+    {
+      title: 'Product',
+      links: [
+        {label: 'Components', href: '#'},
+        {label: 'Blocks', href: '#'},
+        {label: 'Templates', href: '#'},
+      ],
+    },
+    {
+      title: 'Resources',
+      links: [
+        {label: 'Documentation', href: '#'},
+        {label: 'Agent skills', href: '#'},
+        {label: 'Changelog', href: '#'},
+      ],
+    },
+    {
+      title: 'Project',
+      links: [
+        {label: 'GitHub', href: '#'},
+        {label: 'Contributing', href: '#'},
+        {label: 'License', href: '#'},
+      ],
+    },
+  ]}
+  bottom="© 2026 Thompson Software LLC — MIT licensed."
+/>
+````
+
+Source: `packages/blocks/src/footer.tsx`.

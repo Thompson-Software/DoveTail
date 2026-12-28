@@ -1,0 +1,55 @@
+---
+title: CommentThread
+position: 5
+---
+
+import {CommentThread} from '@dovetail/blocks';
+
+The application-screen kit — page headers, dashboard stats, empty states, and the table to fill them with. These blocks assume an app shell (sidebar/topbar) you provide.
+
+Composer plus one-level threaded replies with resolve state. Presentational —
+wire `onSubmit` and `onResolve` to your backend. The demo below is live:
+post a comment, resolve the first thread.
+
+````jsx live noInline
+import {useState} from 'react';
+import {CommentThread} from '@dovetail/blocks';
+
+function Demo() {
+  const [comments, setComments] = useState([
+    {
+      id: '1',
+      author: 'Castiel',
+      time: '2h ago',
+      body: 'The empty state reads oddly when the filter is cleared — should it reset the search too?',
+      replies: [
+        {id: '1a', author: 'Charlie Bradbury', time: '1h ago', body: 'Yes — clearing one should clear both. Otherwise the zero-results copy makes no sense.'},
+      ],
+    },
+    {
+      id: '2',
+      author: 'Dean Winchester',
+      time: '45m ago',
+      body: 'Ship it. The hunters need their dashboard.',
+    },
+  ]);
+  const [resolved, setResolved] = useState([]);
+  const [count, setCount] = useState(3);
+
+  return (
+    <CommentThread
+      comments={comments}
+      resolvedIds={resolved}
+      onResolve={(id) => setResolved((r) => [...r, id])}
+      onSubmit={(body) => {
+        setComments((c) => [...c, {id: String(count), author: 'You', time: 'Just now', body}]);
+        setCount((n) => n + 1);
+      }}
+    />
+  );
+}
+
+render(<Demo />);
+````
+
+Source: `packages/blocks/src/comment-thread.tsx`.

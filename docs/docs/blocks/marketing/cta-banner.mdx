@@ -1,0 +1,29 @@
+---
+title: CtaBanner
+position: 8
+---
+
+import {CtaBanner} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+Closing call-to-action on the inverse surface — a dark band in light mode, light in dark.
+Prefer `primary`/`secondary` button variants inside it (ghost inherits page foreground).
+
+````jsx live
+import {CtaBanner} from '@dovetail/blocks';
+import {Button} from '@dovetail/ui';
+
+<CtaBanner
+  title="Ready to build interfaces that fit together?"
+  subtitle="Copy the components, install the skills, and ship consistent UI from day one."
+  actions={
+    <>
+      <Button size="lg">Start building</Button>
+      <Button size="lg" variant="secondary">Read the docs</Button>
+    </>
+  }
+/>
+````
+
+Source: `packages/blocks/src/cta-banner.tsx`.

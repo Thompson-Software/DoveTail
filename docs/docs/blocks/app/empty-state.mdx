@@ -1,0 +1,30 @@
+---
+title: EmptyState
+position: 3
+---
+
+import {EmptyState} from '@dovetail/blocks';
+
+The application-screen kit — page headers, dashboard stats, empty states, and the table to fill them with. These blocks assume an app shell (sidebar/topbar) you provide.
+
+Centered zero-data screen — icon tile, copy, and actions.
+
+````jsx live
+import {EmptyState} from '@dovetail/blocks';
+import {Button} from '@dovetail/ui';
+
+<EmptyState
+  icon={
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-6" aria-hidden="true">
+      <path d="M2 13V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z" />
+      <path d="M5 7h6M5 10h4" strokeLinecap="round" />
+    </svg>
+  }
+  title="No projects yet"
+  description="Create your first project to start tracking work, members, and progress."
+  action={<Button>Create project</Button>}
+  secondaryAction={<Button variant="ghost">Import from CSV</Button>}
+/>
+````
+
+Source: `packages/blocks/src/empty-state.tsx`.

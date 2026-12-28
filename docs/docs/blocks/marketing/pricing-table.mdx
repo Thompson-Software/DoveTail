@@ -1,0 +1,33 @@
+---
+title: PricingTable
+position: 7
+---
+
+import {PricingTable} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+The detailed tier comparison — prices and CTAs in the header row over a
+feature matrix, composed from `ComparisonTable`. Pair with `Pricing` (cards)
+for the simple version: cards sell, the matrix answers objections.
+
+````jsx live
+import {PricingTable} from '@dovetail/blocks';
+
+<PricingTable
+  tiers={[
+    {id: 'free', name: 'Hobby', price: '$0', cta: {label: 'Start free'}},
+    {id: 'pro', name: 'Pro', price: '$20', period: '/seat/mo', highlighted: true, cta: {label: 'Start trial'}},
+    {id: 'team', name: 'Team', price: '$32', period: '/seat/mo', cta: {label: 'Contact us'}},
+  ]}
+  features={[
+    {label: 'Projects', values: ['3', '25', 'Unlimited']},
+    {label: 'Version history', values: ['7 days', '90 days', 'Unlimited']},
+    {label: 'SSO / SCIM', values: [false, false, true]},
+    {label: 'Audit log', values: [false, true, true]},
+    {label: 'Priority support', values: [false, true, true]},
+  ]}
+/>
+````
+
+Source: `packages/blocks/src/pricing-table.tsx`.

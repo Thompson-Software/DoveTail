@@ -1,0 +1,8 @@
+{
+  "label": "Auth",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Sign-in and sign-up building blocks \u2014 the centered auth card and provider/email sign-in options."
+  }
+}

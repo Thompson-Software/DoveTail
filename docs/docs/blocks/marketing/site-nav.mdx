@@ -1,0 +1,33 @@
+---
+title: SiteNav
+position: 1
+---
+
+import {SiteNav} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+Sticky top navigation with brand, link list, and action slot. On small screens the
+links collapse into a disclosure menu — no extra wiring needed.
+
+````jsx live
+import {SiteNav} from '@dovetail/blocks';
+import {Button} from '@dovetail/ui';
+
+<SiteNav
+  brand="Dovetail"
+  links={[
+    {label: 'Components', href: '#components'},
+    {label: 'Pricing', href: '#pricing'},
+    {label: 'Docs', href: '#docs'},
+  ]}
+  actions={
+    <>
+      <Button variant="ghost" size="sm">Sign in</Button>
+      <Button size="sm">Get started</Button>
+    </>
+  }
+/>
+````
+
+Source: `packages/blocks/src/site-nav.tsx`.

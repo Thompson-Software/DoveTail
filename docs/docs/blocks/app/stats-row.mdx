@@ -1,0 +1,25 @@
+---
+title: StatsRow
+position: 2
+---
+
+import {StatsRow} from '@dovetail/blocks';
+
+The application-screen kit — page headers, dashboard stats, empty states, and the table to fill them with. These blocks assume an app shell (sidebar/topbar) you provide.
+
+Dashboard metric cards — label, large value, optional delta and hint.
+
+````jsx live
+import {StatsRow} from '@dovetail/blocks';
+
+<StatsRow
+  stats={[
+    {label: 'Monthly revenue', value: '$48.2k', delta: '+12.4%', deltaTone: 'positive', hint: 'vs last month'},
+    {label: 'Active users', value: '8,431', delta: '+3.1%', deltaTone: 'positive', hint: 'vs last month'},
+    {label: 'Churn rate', value: '1.8%', delta: '-0.4%', deltaTone: 'positive', hint: 'vs last month'},
+    {label: 'Open tickets', value: '23', delta: '+5', deltaTone: 'negative', hint: 'needs triage'},
+  ]}
+/>
+````
+
+Source: `packages/blocks/src/stats-row.tsx`.

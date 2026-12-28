@@ -1,0 +1,28 @@
+---
+title: WaitlistForm
+position: 9
+---
+
+import {WaitlistForm} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+Email capture that flips to a confirmation with queue position. State is
+internal; `onSubmit` wires your API. The demo really submits (to nowhere).
+
+````jsx live noInline
+import {WaitlistForm} from '@dovetail/blocks';
+
+function Demo() {
+  return (
+    <WaitlistForm
+      position={142}
+      onSubmit={(email) => console.log('waitlist:', email)}
+    />
+  );
+}
+
+render(<Demo />);
+````
+
+Source: `packages/blocks/src/waitlist-form.tsx`.

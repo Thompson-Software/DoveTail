@@ -1,0 +1,40 @@
+---
+title: ChangelogEntry
+position: 11
+---
+
+import {ChangelogEntry} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+One versioned release-notes unit — version badge, date, labeled item groups.
+Section tones fall back by label: Added is green, Fixed is blue, Changed is
+amber, Removed is red. Stack entries for a full changelog page.
+
+````jsx live
+import {ChangelogEntry} from '@dovetail/blocks';
+
+<ChangelogEntry
+  version="v0.4.0"
+  title="The conversation release"
+  date="Dec 27, 2026"
+  sections={[
+    {
+      label: 'Added',
+      items: [
+        'Twelve conversation-interface components — composer, messages, citations, branches',
+        'Multi-page dashboard template with client-side navigation',
+      ],
+    },
+    {
+      label: 'Fixed',
+      items: [
+        'Tables no longer collapse when global CSS restyles bare table elements',
+        'Sidebar footer now reachable inside embedded frames',
+      ],
+    },
+  ]}
+/>
+````
+
+Source: `packages/blocks/src/changelog-entry.tsx`.

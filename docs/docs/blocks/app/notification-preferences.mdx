@@ -1,0 +1,54 @@
+---
+title: NotificationPreferences
+position: 7
+---
+
+import {NotificationPreferences} from '@dovetail/blocks';
+
+The application-screen kit — page headers, dashboard stats, empty states, and the table to fill them with. These blocks assume an app shell (sidebar/topbar) you provide.
+
+Channel × topic switch matrix. Controlled — `value` maps topic ids to enabled
+channel ids. Flip switches in the demo; state is real.
+
+````jsx live noInline
+import {useState} from 'react';
+import {NotificationPreferences} from '@dovetail/blocks';
+
+function Demo() {
+  const [value, setValue] = useState({
+    security: ['email', 'push'],
+    product: ['email'],
+    activity: ['push'],
+    marketing: [],
+  });
+
+  return (
+    <NotificationPreferences
+      channels={[
+        {id: 'email', label: 'Email'},
+        {id: 'push', label: 'Push'},
+        {id: 'sms', label: 'SMS'},
+      ]}
+      topics={[
+        {id: 'security', label: 'Security alerts', description: 'Sign-ins and permission changes.'},
+        {id: 'product', label: 'Product updates', description: 'New features and improvements.'},
+        {id: 'activity', label: 'Team activity', description: 'Mentions, comments, invites.'},
+        {id: 'marketing', label: 'Marketing', description: 'Occasional offers. Truly occasional.'},
+      ]}
+      value={value}
+      onChange={(topic, channel, enabled) =>
+        setValue((v) => ({
+          ...v,
+          [topic]: enabled
+            ? [...(v[topic] ?? []), channel]
+            : (v[topic] ?? []).filter((c) => c !== channel),
+        }))
+      }
+    />
+  );
+}
+
+render(<Demo />);
+````
+
+Source: `packages/blocks/src/notification-preferences.tsx`.
