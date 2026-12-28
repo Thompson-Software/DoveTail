@@ -1,0 +1,56 @@
+---
+title: Review summary
+---
+
+Star distribution bars plus the weighted average — the honest face of a review
+count, composing [Rating](./rating). Rows are optionally clickable for
+filter-by-stars interactions.
+
+## Usage
+
+````jsx live
+import {ReviewSummary} from '@dovetail/ui';
+
+<ReviewSummary
+  className="w-full max-w-lg"
+  distribution={[2, 4, 11, 38, 89]}
+  caption="Verified purchases only"
+/>
+````
+
+Note the distribution shape — index 0 is the 1-star count, index 4 is 5-star.
+A polarizing product wears its 1-star bar openly.
+
+## Clickable rows
+
+````jsx live noInline
+import {useState} from 'react';
+import {ReviewSummary} from '@dovetail/ui';
+
+function Demo() {
+  const [filter, setFilter] = useState(null);
+  return (
+    <div className="flex flex-col gap-2">
+      <ReviewSummary
+        className="w-full max-w-lg"
+        distribution={[12, 5, 9, 21, 44]}
+        onSelectStars={setFilter}
+      />
+      <span className="text-sm text-fg-muted">{filter ? `Filtering to ${filter}-star reviews` : 'Click a row to filter'}</span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `distribution` | `number[]` | — | Count per star — index 0 is 1-star |
+| `total` | `number` | distribution sum | Override the review count |
+| `caption` | `ReactNode` | — | Small print under the count |
+| `onSelectStars` | `(stars: number) => void` | — | Makes rows clickable |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/review-summary.tsx`.

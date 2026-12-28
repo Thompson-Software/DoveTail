@@ -1,0 +1,56 @@
+---
+title: Carousel
+---
+
+Scroll-snap slides with arrows, dots, and arrow-key traversal — no dependency,
+no autoplay trap. Native scrolling does the real work, so touch swipes and
+trackpad flings feel right for free.
+
+## Usage
+
+````jsx live
+import {Carousel} from '@dovetail/ui';
+
+<Carousel aria-label="Release highlights">
+  {[
+    {title: 'Faster sync', body: 'Conflict resolution is 4x quicker.'},
+    {title: 'New offline mode', body: 'Everything works in a tunnel.'},
+    {title: 'Redesigned inspector', body: 'Two panes, zero clutter.'},
+    {title: 'Keyboard first', body: 'Every action has a shortcut.'},
+  ].map((slide, i) => (
+    <div key={i} className="flex h-36 flex-col justify-center gap-1 rounded-lg border border-border bg-subtle px-5">
+      <span className="text-md font-semibold text-fg">{slide.title}</span>
+      <span className="text-sm text-fg-muted">{slide.body}</span>
+    </div>
+  ))}
+</Carousel>
+````
+
+## Multiple per view
+
+````jsx live
+import {Carousel} from '@dovetail/ui';
+
+<Carousel perView={2} aria-label="Team">
+  {['Ada', 'Grace', 'Edsger', 'Barbara', 'Alan', 'Margaret'].map((name, i) => (
+    <div key={i} className="flex h-24 items-center justify-center rounded-lg border border-border bg-subtle text-md font-medium text-fg">
+      {name}
+    </div>
+  ))}
+</Carousel>
+````
+
+Arrow keys work when the carousel has focus — click it, then ←/→. Dots and
+arrows disable at the ends; the scroll position is the single source of truth.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode[]` | — | One child per slide |
+| `perView` | `1 \| 2 \| 3` | `1` | Slides visible at once |
+| `hideDots` | `boolean` | — | |
+| `hideArrows` | `boolean` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/carousel.tsx`.

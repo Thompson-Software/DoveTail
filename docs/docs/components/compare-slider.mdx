@@ -1,0 +1,45 @@
+---
+title: Compare slider
+---
+
+The before/after wipe — drag the handle or focus it and use arrow keys
+(Shift for bigger steps, Home/End for the extremes). Two stacked layers and
+a clip-path: nothing more complicated than it needs to be.
+
+## Usage
+
+````jsx live
+import {CompareSlider} from '@dovetail/ui';
+
+<CompareSlider
+  className="max-w-lg"
+  before={
+    <div className="flex h-48 items-center justify-center bg-muted">
+      <span className="text-sm text-fg-muted">Old dashboard</span>
+    </div>
+  }
+  after={
+    <div className="flex h-48 items-center justify-center bg-accent-soft">
+      <span className="text-sm font-medium text-accent-text">New dashboard</span>
+    </div>
+  }
+/>
+````
+
+Images are the classic use — anything renders in the layers. The wipe works
+with plain colored panels too, which is handy for testing.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `before` | `ReactNode` | — | Left layer |
+| `after` | `ReactNode` | — | Right layer, revealed by the wipe |
+| `position` | `number` | — | Controlled split percent |
+| `defaultPosition` | `number` | `50` | Uncontrolled initial split |
+| `onPositionChange` | `(pct: number) => void` | — | |
+| `beforeLabel` | `string` | Before | Corner chip copy |
+| `afterLabel` | `string` | After | Corner chip copy |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/compare-slider.tsx`.

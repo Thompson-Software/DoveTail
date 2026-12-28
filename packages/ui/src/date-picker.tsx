@@ -1,87 +1,9 @@
 import {useEffect, useRef, useState} from 'react';
 import {cn} from './cn';
-import {Button} from './button';
+import {MonthCalendar} from './month-calendar';
 
-const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-
-function sameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-}
-
-export interface MonthCalendarProps {
-  value?: Date;
-  onSelect?: (date: Date) => void;
-  /** Month initially shown — defaults to value's month or today. */
-  month?: Date;
-  className?: string;
-}
-
-/** Month grid — shared by DatePicker, usable standalone. */
-export function MonthCalendar({value, onSelect, month, className}: MonthCalendarProps) {
-  const [viewMonth, setViewMonth] = useState(() => {
-    const d = month ?? value ?? new Date();
-    return new Date(d.getFullYear(), d.getMonth(), 1);
-  });
-
-  const year = viewMonth.getFullYear();
-  const mon = viewMonth.getMonth();
-  const firstDow = new Date(year, mon, 1).getDay();
-  const daysInMonth = new Date(year, mon + 1, 0).getDate();
-  const today = new Date();
-
-  const cells: (Date | null)[] = [
-    ...Array.from({length: firstDow}, () => null),
-    ...Array.from({length: daysInMonth}, (_, i) => new Date(year, mon, i + 1)),
-  ];
-
-  return (
-    <div className={cn('w-64 select-none', className)}>
-      <div className="mb-2 flex items-center justify-between">
-        <Button
-          variant="ghost" size="sm" aria-label="Previous month" className="h-8 w-8 px-0"
-          onClick={() => setViewMonth(new Date(year, mon - 1, 1))}>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </Button>
-        <span className="text-sm font-semibold text-fg">{MONTHS[mon]} {year}</span>
-        <Button
-          variant="ghost" size="sm" aria-label="Next month" className="h-8 w-8 px-0"
-          onClick={() => setViewMonth(new Date(year, mon + 1, 1))}>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </Button>
-      </div>
-      <div className="grid grid-cols-7 gap-0.5 text-center">
-        {DAYS.map((d) => (
-          <span key={d} className="py-1 text-xs font-medium text-fg-subtle">{d}</span>
-        ))}
-        {cells.map((date, i) => {
-          if (date == null) return <span key={`e${i}`} />;
-          const selected = value != null && sameDay(date, value);
-          const isToday = sameDay(date, today);
-          return (
-            <button
-              key={date.getTime()}
-              type="button"
-              aria-label={date.toDateString()}
-              aria-pressed={selected}
-              onClick={() => onSelect?.(date)}
-              className={cn(
-                'flex h-8 w-full cursor-pointer items-center justify-center rounded-md text-sm transition-colors motion-reduce:transition-none',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                selected
-                  ? 'bg-accent-strong font-semibold text-accent-strong-fg'
-                  : isToday
-                    ? 'font-semibold text-accent-text hover:bg-subtle'
-                    : 'text-fg hover:bg-subtle',
-              )}>
-              {date.getDate()}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+export {MonthCalendar} from './month-calendar';
+export type {MonthCalendarProps, CalendarEvent} from './month-calendar';
 
 export interface DatePickerProps {
   value?: Date;

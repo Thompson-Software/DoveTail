@@ -122,19 +122,19 @@ sibling exists.
 
 ## Wave 5 — data display expansion
 
-- [ ] `month-calendar` — full month grid with event dots/chips; feeds date pickers too.
-- [ ] `carousel` — scroll-snap based, arrow + dot controls, keyboard safe. No dependency.
-- [ ] `sortable-list` — drag reorder with keyboard reorder parity (space to lift, arrows to
+- [x] `month-calendar` — full month grid with event dots/chips; feeds date pickers too.
+- [x] `carousel` — scroll-snap based, arrow + dot controls, keyboard safe. No dependency.
+- [x] `sortable-list` — drag reorder with keyboard reorder parity (space to lift, arrows to
   move). Dependency-free drag is real work — budget for it.
-- [ ] `org-chart` — tree layout of reporting lines; composes `Avatar`.
-- [ ] `gantt-chart` — bars on a time axis with dependencies optional.
-- [ ] `audio-player` — play/pause, scrub, speed, skip; native `<audio>` underneath.
-- [ ] `compare-slider` — before/after image wipe, draggable + keyboard.
-- [ ] `filter-builder` — rule rows (field/operator/value) composing `filter-bar` pieces.
-- [ ] `editable-grid` — spreadsheet-lite: cell edit, typeahead columns, keyboard traversal.
+- [x] `org-chart` — tree layout of reporting lines; composes `Avatar`.
+- [x] `gantt-chart` — bars on a time axis with dependencies optional.
+- [x] `audio-player` — play/pause, scrub, speed, skip; native `<audio>` underneath.
+- [x] `compare-slider` — before/after image wipe, draggable + keyboard.
+- [x] `filter-builder` — rule rows (field/operator/value) composing `filter-bar` pieces.
+- [x] `editable-grid` — spreadsheet-lite: cell edit, typeahead columns, keyboard traversal.
   Bounded scope — it is not a data-grid framework; if a consumer needs virtualization at
   scale, that's a different tool.
-- [ ] `review-summary` — star distribution bars + average; composes `Rating`.
+- [x] `review-summary` — star distribution bars + average; composes `Rating`.
 
 ## Wave 6 — composed sections for `@dovetail/blocks`
 

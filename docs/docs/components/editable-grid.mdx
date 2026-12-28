@@ -1,0 +1,53 @@
+---
+title: Editable grid
+---
+
+Spreadsheet-lite — click a cell to edit, type to overwrite, Enter commits,
+Escape cancels, Tab and arrows traverse. Choice columns get a native typeahead
+datalist. Bounded scope on purpose: no virtualization, no pivot machinery. If
+you need a hundred thousand rows, you need a different tool.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {EditableGrid} from '@dovetail/ui';
+
+function Demo() {
+  const [rows, setRows] = useState([
+    {id: 'r1', cells: {task: 'Spec the thing', owner: 'Charlie', status: 'Done', points: '3'}},
+    {id: 'r2', cells: {task: 'Build the thing', owner: 'Dean', status: 'Doing', points: '8'}},
+    {id: 'r3', cells: {task: 'Test the thing', owner: 'Sam', status: 'Todo', points: '5'}},
+    {id: 'r4', cells: {task: 'Ship the thing', owner: '', status: 'Todo', points: '2'}},
+  ]);
+  return (
+    <div className="flex flex-col gap-3">
+      <EditableGrid
+        columns={[
+          {key: 'task', label: 'Task'},
+          {key: 'owner', label: 'Owner', type: 'choice', options: ['Charlie', 'Dean', 'Sam', 'Castiel']},
+          {key: 'status', label: 'Status', type: 'choice', options: ['Todo', 'Doing', 'Done']},
+          {key: 'points', label: 'Points', type: 'number'},
+        ]}
+        rows={rows}
+        onCellEdit={(rowId, col, value) =>
+          setRows((rs) => rs.map((r) => (r.id === rowId ? {...r, cells: {...r.cells, [col]: value}} : r)))
+        }
+      />
+      <span className="text-xs text-fg-subtle">Try typing directly into a cell — no double-click needed.</span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `GridColumn[]` | — | `{key, label, type?, options?}` |
+| `rows` | `GridRow[]` | — | `{id, cells: Record<colKey, string>}` |
+| `onCellEdit` | `(rowId, column, value) => void` | — | Committed edits — the parent owns the data |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/editable-grid.tsx`.

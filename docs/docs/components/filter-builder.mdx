@@ -1,0 +1,63 @@
+---
+title: Filter builder
+---
+
+Structured rule rows — field, operator, value — with and/or logic. Operators
+follow the field type, value inputs shape-shift (text, number, date, choice
+typeahead), and the emitted rules are plain data: turning them into a query is
+your backend's job.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {FilterBuilder} from '@dovetail/ui';
+
+function Demo() {
+  const [rules, setRules] = useState([
+    {id: 'r1', field: 'status', operator: 'is', value: 'open'},
+  ]);
+  const [logic, setLogic] = useState('and');
+  return (
+    <div className="flex flex-col gap-3">
+      <FilterBuilder
+        className="w-full max-w-xl"
+        rules={rules}
+        onChange={setRules}
+        logic={logic}
+        onLogicChange={setLogic}
+        fields={[
+          {key: 'title', label: 'Title', type: 'text'},
+          {key: 'status', label: 'Status', type: 'choice', options: [
+            {value: 'open', label: 'Open'},
+            {value: 'closed', label: 'Closed'},
+            {value: 'blocked', label: 'Blocked'},
+          ]},
+          {key: 'points', label: 'Points', type: 'number'},
+          {key: 'due', label: 'Due date', type: 'date'},
+        ]}
+      />
+      <code className="text-xs text-fg-muted">{logic.toUpperCase()}: {JSON.stringify(rules.map(({field, operator, value}) => ({field, operator, value})))}</code>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+Add a rule, flip the field — the operator resets to that type's grammar. The
+"is empty" operator needs no value input, so none renders.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `fields` | `FilterField[]` | — | `{key, label, type?, options?}` |
+| `rules` | `FilterRule[]` | — | Controlled rules |
+| `defaultRules` | `FilterRule[]` | `[]` | Uncontrolled initial rules |
+| `onChange` | `(rules: FilterRule[]) => void` | — | |
+| `logic` | `'and' \| 'or'` | — | Controlled logic |
+| `defaultLogic` | `'and' \| 'or'` | `and` | |
+| `onLogicChange` | `(logic) => void` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/filter-builder.tsx`.

@@ -1,0 +1,36 @@
+---
+title: Gantt chart
+---
+
+Bars on a time axis — progress fills inside each bar, month ticks up top, a
+red today line, and elbow connectors for dependencies when you declare them.
+Read-only by design: drag-scheduling is a whole product, not a component.
+
+## Usage
+
+````jsx live
+import {GanttChart} from '@dovetail/ui';
+
+<GanttChart
+  windowStart={new Date(2026, 0, 1)}
+  windowEnd={new Date(2026, 2, 20)}
+  tasks={[
+    {id: 'spec', label: 'Spec', start: new Date(2026, 0, 5), end: new Date(2026, 0, 23), progress: 1, tone: 'success'},
+    {id: 'design', label: 'Design', start: new Date(2026, 0, 20), end: new Date(2026, 1, 13), progress: 0.7, dependsOn: ['spec']},
+    {id: 'build', label: 'Build', start: new Date(2026, 1, 9), end: new Date(2026, 2, 6), progress: 0.25, dependsOn: ['design']},
+    {id: 'qa', label: 'QA', start: new Date(2026, 2, 2), end: new Date(2026, 2, 20), tone: 'warning', dependsOn: ['build']},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tasks` | `GanttTask[]` | — | `{id, label, start, end, progress?, tone?, dependsOn?}` |
+| `windowStart` | `Date` | span − 3 days | Axis start |
+| `windowEnd` | `Date` | span + 3 days | Axis end |
+| `rowHeight` | `number` | `36` | Row height in px |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/gantt-chart.tsx`.

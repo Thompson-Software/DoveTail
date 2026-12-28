@@ -1,0 +1,48 @@
+---
+title: Org chart
+---
+
+Reporting-line trees — recursive cards composing [Avatar](./avatar), elbow
+connectors, horizontal scroll when the org outgrows the surface. Cards are
+optionally clickable for drill-down interactions.
+
+## Usage
+
+````jsx live
+import {OrgChart} from '@dovetail/ui';
+
+<OrgChart
+  root={{
+    id: '1',
+    name: 'Bobby Singer',
+    title: 'Director',
+    children: [
+      {
+        id: '2',
+        name: 'Dean Winchester',
+        title: 'Field lead',
+        children: [
+          {id: '4', name: 'Kevin Tran', title: 'Research'},
+          {id: '5', name: 'Charlie Bradbury', title: 'Infra'},
+        ],
+      },
+      {
+        id: '3',
+        name: 'Sam Winchester',
+        title: 'Field lead',
+        children: [{id: '6', name: 'Castiel', title: 'Liaison'}],
+      },
+    ],
+  }}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `root` | `OrgNode` | — | `{id, name, title?, src?, children?}` — recursive |
+| `onSelect` | `(node: OrgNode) => void` | — | Makes cards clickable |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/org-chart.tsx`.

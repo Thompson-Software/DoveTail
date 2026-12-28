@@ -1,0 +1,35 @@
+---
+title: Audio player
+---
+
+Compact playback chrome — play/pause, scrub, ±15s skip, speed cycling — around
+a native `<audio>` element that does the honest work. No custom decoding, no
+surprises.
+
+## Usage
+
+````jsx live
+import {AudioPlayer} from '@dovetail/ui';
+
+<AudioPlayer
+  className="w-full max-w-lg"
+  src="/dovetail/audio/demo-tone.mp3"
+  title="Demo tone — C E G C"
+  meta="2.7s · generated"
+/>
+````
+
+The speed button cycles 0.75× → 2× and back. Scrubbing is a native range
+input, so it's keyboard-accessible out of the box.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | — | Audio URL |
+| `title` | `ReactNode` | — | Primary line |
+| `meta` | `ReactNode` | — | Secondary line |
+| `skipSeconds` | `number` | `15` | Skip interval |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/audio-player.tsx`.

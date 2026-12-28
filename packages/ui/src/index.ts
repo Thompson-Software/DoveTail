@@ -119,7 +119,7 @@ export type {PollProps, PollOption} from './poll';
 export {LikertScale} from './likert-scale';
 export type {LikertScaleProps} from './likert-scale';
 export {DatePicker, MonthCalendar} from './date-picker';
-export type {DatePickerProps, MonthCalendarProps} from './date-picker';
+export type {DatePickerProps, MonthCalendarProps, CalendarEvent} from './date-picker';
 
 /* text entry */
 export {SearchInput} from './search-input';
@@ -338,3 +338,23 @@ export type {ApiRequestProps} from './api-request';
 export {RateLimits} from './rate-limits';
 export type {RateLimitsProps, RateLimitQuota} from './rate-limits';
 export type {ToastPosition} from './toast';
+
+// Wave 5 — data display expansion
+export {Carousel} from './carousel';
+export type {CarouselProps} from './carousel';
+export {SortableList} from './sortable-list';
+export type {SortableListProps, SortableItem} from './sortable-list';
+export {OrgChart} from './org-chart';
+export type {OrgChartProps, OrgNode} from './org-chart';
+export {GanttChart} from './gantt-chart';
+export type {GanttChartProps, GanttTask} from './gantt-chart';
+export {AudioPlayer} from './audio-player';
+export type {AudioPlayerProps} from './audio-player';
+export {CompareSlider} from './compare-slider';
+export type {CompareSliderProps} from './compare-slider';
+export {FilterBuilder} from './filter-builder';
+export type {FilterBuilderProps, FilterField, FilterRule} from './filter-builder';
+export {EditableGrid} from './editable-grid';
+export type {EditableGridProps, GridColumn, GridRow} from './editable-grid';
+export {ReviewSummary} from './review-summary';
+export type {ReviewSummaryProps} from './review-summary';

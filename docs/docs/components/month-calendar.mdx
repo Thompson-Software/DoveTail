@@ -1,0 +1,71 @@
+---
+title: Month calendar
+---
+
+The full month grid — compact picker cells with event dots, or a full calendar
+surface with event chips and overflow counts. The same component powers
+[Date picker](./date-picker); standalone it's a scheduling surface.
+
+## Compact with event dots
+
+````jsx live
+import {MonthCalendar} from '@dovetail/ui';
+
+<MonthCalendar
+  events={[
+    {date: new Date(2026, 0, 5), label: 'Release', tone: 'accent'},
+    {date: new Date(2026, 0, 8), label: 'Review', tone: 'warning'},
+    {date: new Date(2026, 0, 8), label: '1:1', tone: 'info'},
+    {date: new Date(2026, 0, 15), label: 'Deadline', tone: 'danger'},
+    {date: new Date(2026, 0, 22), label: 'Retro', tone: 'success'},
+  ]}
+  month={new Date(2026, 0, 1)}
+/>
+````
+
+## Full calendar surface
+
+````jsx live noInline
+import {useState} from 'react';
+import {MonthCalendar} from '@dovetail/ui';
+
+function Demo() {
+  const [picked, setPicked] = useState(null);
+  return (
+    <div className="flex flex-col gap-3">
+      <MonthCalendar
+        variant="full"
+        value={picked ?? undefined}
+        onSelect={setPicked}
+        month={new Date(2026, 0, 1)}
+        events={[
+          {date: new Date(2026, 0, 5), label: 'v2.4 release', tone: 'accent'},
+          {date: new Date(2026, 0, 8), label: 'Design review', tone: 'warning'},
+          {date: new Date(2026, 0, 8), label: 'Investor call', tone: 'info'},
+          {date: new Date(2026, 0, 12), label: 'Sprint planning', tone: 'accent'},
+          {date: new Date(2026, 0, 15), label: 'Launch deadline', tone: 'danger'},
+          {date: new Date(2026, 0, 15), label: 'Blog post', tone: 'neutral'},
+          {date: new Date(2026, 0, 15), label: 'Team sync', tone: 'info'},
+          {date: new Date(2026, 0, 22), label: 'Retrospective', tone: 'success'},
+        ]}
+      />
+      {picked && <span className="text-sm text-fg-muted">Picked {picked.toDateString()}</span>}
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `Date` | — | Selected day |
+| `onSelect` | `(date: Date) => void` | — | Day click |
+| `month` | `Date` | value's month or today | Initially shown month |
+| `events` | `CalendarEvent[]` | `[]` | `{date, label, tone?}` — dots compact, chips full |
+| `variant` | `'compact' \| 'full'` | `compact` | Picker cells vs calendar surface |
+| `maxChips` | `number` | `2` | Chips per cell before "+N more" — full variant |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/month-calendar.tsx`.
