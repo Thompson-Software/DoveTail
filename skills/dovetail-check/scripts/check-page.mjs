@@ -534,6 +534,13 @@ function auditPage() {
     if (tr.left - sr.right > 48 || tr.left < sr.left) continue;
     const lh = parseFloat(getComputedStyle(lineEl).lineHeight);
     if (!lh) continue;
+    // the text line must share vertical band with the icon. Genuine
+    // first-line misalignments are small (2-7px) and always overlap;
+    // when the line sits entirely outside the icon's band the pair is
+    // structural, not a leading icon — horizontal steppers stack labels
+    // under circles, so step N's circle measured against step N+1's
+    // label yields a delta of a full row with zero overlap.
+    if (tr.top >= sr.bottom || tr.top + lh <= sr.top) continue;
     measuredIcons.add(svg);
     const delta = (sr.top + sr.height / 2) - (tr.top + lh / 2);
     if (Math.abs(delta) > 1.5) {
