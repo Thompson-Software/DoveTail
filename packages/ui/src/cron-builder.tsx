@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import type {ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 import {SegmentedControl} from './segmented-control';
 
 export interface CronBuilderProps {
@@ -83,8 +84,15 @@ function plain(p: Parts): string {
 }
 
 const numInput = cn(
-  'w-16 rounded-md border border-border bg-surface px-2 py-1.5 text-center text-sm tabular-nums text-fg transition-colors',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+  inputBase,
+  inputFocus,
+  'w-16 px-2 py-1.5 text-center text-sm tabular-nums',
+);
+
+const denseSelect = cn(
+  inputBase,
+  inputFocus,
+  'px-2 py-1.5 text-sm',
 );
 
 /** Visual cron editor — pick a frequency and its fields, read the plain-language
@@ -149,7 +157,7 @@ export function CronBuilder({value, defaultValue, onChange, label, className}: C
                     aria-label="Day of week"
                     value={parts.dow}
                     onChange={(e) => commit({dow: parseInt(e.target.value, 10)})}
-                    className="rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    className={denseSelect}>
                     {DOW.map((d, i) => (
                       <option key={d} value={i}>
                         {d}day
@@ -202,7 +210,7 @@ export function CronBuilder({value, defaultValue, onChange, label, className}: C
           onChange={(e) => commit({custom: e.target.value})}
           placeholder="m h dom mon dow"
           aria-label="Cron expression"
-          className="w-full rounded-md border border-border bg-surface px-2.5 py-1.5 font-mono text-sm text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className={cn(inputBase, inputFocus, 'w-full px-2.5 py-1.5 font-mono text-sm')}
         />
       )}
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-md bg-subtle px-3 py-2">

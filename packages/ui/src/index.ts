@@ -5,6 +5,8 @@ export {Button} from './button';
 export type {ButtonProps} from './button';
 export {Input} from './input';
 export type {InputProps} from './input';
+export {inputBase, inputFocus, inputFocusWithin, inputSizes, inputClasses} from './input-styles';
+export type {InputSize} from './input-styles';
 export {Textarea} from './textarea';
 export type {TextareaProps} from './textarea';
 export {Select} from './select';

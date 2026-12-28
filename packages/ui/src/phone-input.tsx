@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import type {ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocusWithin} from './input-styles';
 import {CountrySelect} from './country-select';
 import {findCountry} from './country-data';
 
@@ -56,7 +57,7 @@ export function PhoneInput({value, defaultValue, onChange, label, disabled, clas
           aria-label="Country"
           className="w-36 shrink-0"
         />
-        <div className="flex min-w-0 flex-1 items-center rounded-md border border-border bg-surface transition-shadow focus-within:ring-2 focus-within:ring-accent">
+        <div className={cn(inputBase, inputFocusWithin, 'flex min-w-0 flex-1 items-center')}>
           <span className="shrink-0 select-none pl-3 text-md tabular-nums text-fg-muted">+{country?.dial ?? '1'}</span>
           <input
             inputMode="tel"

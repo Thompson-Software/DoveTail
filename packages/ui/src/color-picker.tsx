@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import type {ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 
 export interface ColorPickerProps {
   /** Current color — hex string or a var(--dt-*) token reference. */
@@ -51,7 +52,7 @@ export function ColorPicker({value, defaultValue, onChange, colors = DEFAULT_COL
   return (
     <div className={cn('flex flex-col gap-2', className)}>
       {label && <span className="text-sm font-medium text-fg">{label}</span>}
-      <div className="grid grid-cols-6 gap-1.5">
+      <div className="flex flex-wrap gap-1.5">
         {colors.map((color) => {
           const selected = current === color;
           return (
@@ -62,7 +63,7 @@ export function ColorPicker({value, defaultValue, onChange, colors = DEFAULT_COL
               aria-pressed={selected}
               onClick={() => commit(color)}
               className={cn(
-                'aspect-square w-full cursor-pointer rounded-md transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-safe:hover:scale-105 motion-reduce:transition-none',
+                'size-8 cursor-pointer rounded-md transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-safe:hover:scale-105 motion-reduce:transition-none',
                 selected && 'ring-2 ring-accent ring-offset-2 ring-offset-surface',
               )}
               style={{background: color}}
@@ -87,8 +88,9 @@ export function ColorPicker({value, defaultValue, onChange, colors = DEFAULT_COL
           placeholder="#000000 or var(--dt-…)"
           aria-label="Color value"
           className={cn(
-            'w-full rounded-md border border-border bg-surface px-2.5 py-1.5 font-mono text-sm text-fg transition-colors',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+            inputBase,
+            inputFocus,
+            'w-full px-2.5 py-1.5 font-mono text-sm',
           )}
         />
       </div>

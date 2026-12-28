@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus, inputSizes} from './input-styles';
 
 export interface NumberInputProps {
   value?: number;
@@ -56,9 +57,10 @@ export function NumberInput({
         value={current ?? ''}
         onChange={(e) => set(e.target.value === '' ? undefined : e.target.valueAsNumber)}
         className={cn(
-          'h-10 w-full rounded-md border border-border bg-surface px-3 text-md tabular-nums text-fg outline-none transition-colors',
-          'placeholder:text-fg-subtle focus-visible:ring-2 focus-visible:ring-accent',
-          'disabled:cursor-not-allowed disabled:opacity-60',
+          inputBase,
+          inputFocus,
+          'w-full tabular-nums',
+          inputSizes.md,
           '[appearance:textfield] [&::-webkit-inner-spin-button]:hidden [&::-webkit-outer-spin-button]:hidden',
           unit && 'pr-10',
         )}

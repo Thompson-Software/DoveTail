@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import type {InputHTMLAttributes} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 import {IconButton} from './icon-button';
 
 export interface ExpandingSearchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
@@ -45,8 +46,9 @@ export function ExpandingSearch({collapsed: initiallyCollapsed = true, className
           if (!e.target.value) setOpen(false);
         }}
         className={cn(
-          'h-9 w-52 rounded-md border border-border bg-surface pl-9 pr-3 text-sm text-fg outline-none transition-all motion-reduce:transition-none',
-          'placeholder:text-fg-subtle focus-visible:ring-2 focus-visible:ring-accent',
+          inputBase,
+          inputFocus,
+          'h-9 w-52 pl-9 pr-3 text-sm transition-all',
         )}
         {...rest}
       />

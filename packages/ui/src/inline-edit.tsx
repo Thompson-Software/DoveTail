@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 
 export interface InlineEditProps {
   value?: string;
@@ -53,7 +54,9 @@ export function InlineEdit({
           if (e.key === 'Escape') setEditing(false);
         }}
         className={cn(
-          'h-8 w-full max-w-xs rounded-md border border-accent bg-surface px-2 text-md text-fg outline-none',
+          inputBase,
+          inputFocus,
+          'h-8 w-full max-w-xs px-2 text-md',
           className,
         )}
       />

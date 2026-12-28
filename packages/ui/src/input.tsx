@@ -1,5 +1,6 @@
 import {useId, type InputHTMLAttributes, type ReactNode, type Ref} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus, inputSizes} from './input-styles';
 
 // `size` is omitted from the native attributes: the HTML `size` (character
 // width, number) collides with our 'sm' | 'md' | 'lg' control sizing.
@@ -16,12 +17,6 @@ export interface InputProps
   icon?: ReactNode;
   ref?: Ref<HTMLInputElement>;
 }
-
-const sizes: Record<NonNullable<InputProps['size']>, string> = {
-  sm: 'h-8 px-3 text-sm',
-  md: 'h-10 px-4 text-md',
-  lg: 'h-12 px-5 text-lg',
-};
 
 export function Input({
   label,
@@ -62,13 +57,12 @@ export function Input({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(
-            'w-full rounded-md border bg-surface text-fg',
-            'placeholder:text-fg-subtle transition motion-reduce:transition-none',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-            'disabled:cursor-not-allowed disabled:opacity-60',
-            sizes[size],
+            inputBase,
+            inputFocus,
+            'w-full',
+            inputSizes[size],
             icon && 'pl-9',
-            error ? 'border-danger' : 'border-border',
+            error && 'border-danger',
           )}
           {...rest}
         />

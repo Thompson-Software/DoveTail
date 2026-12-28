@@ -1,6 +1,7 @@
 import {useRef, useState} from 'react';
 import type {ClipboardEvent, KeyboardEvent} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 
 export interface OtpInputProps {
   length?: number;
@@ -74,8 +75,9 @@ export function OtpInput({
           onKeyDown={onKeyDown(i)}
           onPaste={onPaste}
           className={cn(
-            'size-11 rounded-md border border-border bg-surface text-center text-lg font-semibold tabular-nums text-fg outline-none transition-colors',
-            'focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60',
+            inputBase,
+            inputFocus,
+            'size-11 text-center text-lg font-semibold tabular-nums',
           )}
         />
       ))}

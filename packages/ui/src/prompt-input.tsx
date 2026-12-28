@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import type {KeyboardEvent, ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocusWithin} from './input-styles';
 
 export interface PromptAttachment {
   id: string;
@@ -83,8 +84,9 @@ export function PromptInput({
   return (
     <div
       className={cn(
-        'flex w-full flex-col gap-2 rounded-xl border border-border bg-surface px-3.5 py-3',
-        'focus-within:ring-2 focus-within:ring-accent transition-shadow',
+        inputBase,
+        inputFocusWithin,
+        'flex w-full flex-col gap-2 rounded-xl px-3.5 py-3',
         disabled && 'opacity-60',
         className,
       )}>

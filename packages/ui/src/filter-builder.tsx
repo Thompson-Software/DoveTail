@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import type {ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 import {Button} from './button';
 import {IconButton} from './icon-button';
 import {SegmentedControl} from './segmented-control';
@@ -60,8 +61,9 @@ const OPERATORS: Record<NonNullable<FilterField['type']>, {value: string; label:
 };
 
 const fieldCls = cn(
-  'h-8 rounded-md border border-border bg-surface px-2 text-sm text-fg transition-colors',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+  inputBase,
+  inputFocus,
+  'h-8 px-2 text-sm',
 );
 
 let counter = 0;

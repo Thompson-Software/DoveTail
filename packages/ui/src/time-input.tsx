@@ -1,6 +1,7 @@
 import {useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 
 export interface TimeInputProps {
   /** "HH:mm" — pass both halves or omit for uncontrolled. */
@@ -21,9 +22,9 @@ function clamp(v: string, max: number): string {
 }
 
 const seg = cn(
-  'w-12 rounded-md border border-border bg-surface py-1.5 text-center text-md tabular-nums text-fg transition-colors',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-  'disabled:cursor-not-allowed disabled:opacity-60',
+  inputBase,
+  inputFocus,
+  'w-12 py-1.5 text-center text-md tabular-nums',
 );
 
 /** Segmented hh:mm entry — digits auto-advance, Backspace steps back,

@@ -1,5 +1,6 @@
 import {useId, type ReactNode, type Ref, type SelectHTMLAttributes} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus, inputSizes} from './input-styles';
 
 // `size` omitted — same native-attribute collision as Input.
 export interface SelectProps
@@ -13,12 +14,6 @@ export interface SelectProps
   icon?: ReactNode;
   ref?: Ref<HTMLSelectElement>;
 }
-
-const sizes: Record<NonNullable<SelectProps['size']>, string> = {
-  sm: 'h-8 px-3 text-sm',
-  md: 'h-10 px-4 text-md',
-  lg: 'h-12 px-5 text-lg',
-};
 
 function Chevron() {
   return (
@@ -76,13 +71,12 @@ export function Select({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(
-            'w-full appearance-none rounded-md border bg-surface text-fg',
-            'pr-9 transition motion-reduce:transition-none cursor-pointer',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-            'disabled:cursor-not-allowed disabled:opacity-60',
-            sizes[size],
+            inputBase,
+            inputFocus,
+            'w-full appearance-none pr-9 cursor-pointer',
+            inputSizes[size],
             icon ? 'pl-9' : 'pl-4',
-            error ? 'border-danger' : 'border-border',
+            error && 'border-danger',
           )}
           {...rest}>
           {children}

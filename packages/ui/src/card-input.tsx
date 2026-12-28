@@ -1,6 +1,7 @@
 import {useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocusWithin} from './input-styles';
 
 export type CardBrand = 'visa' | 'mastercard' | 'amex' | 'discover' | 'unionpay' | 'unknown';
 
@@ -88,8 +89,8 @@ export function CardInput({value, defaultValue, onChange, onBrand, label, disabl
       {label && <span className="text-sm font-medium text-fg">{label}</span>}
       <div
         className={cn(
-          'rounded-md border border-border bg-surface transition-shadow',
-          'focus-within:ring-2 focus-within:ring-accent',
+          inputBase,
+          inputFocusWithin,
           disabled && 'opacity-60',
         )}>
         <div className="relative">

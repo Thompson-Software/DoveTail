@@ -1,6 +1,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {KeyboardEvent, ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 
 export interface MultiSelectOption {
   value: string;
@@ -126,8 +127,9 @@ export function MultiSelect({
           }
         }}
         className={cn(
-          'flex min-h-10 w-full cursor-pointer flex-wrap items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1.5 text-left transition-colors',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+          inputBase,
+          inputFocus,
+          'flex min-h-10 w-full cursor-pointer flex-wrap items-center gap-1.5 px-2.5 py-1.5 text-left',
           disabled && 'cursor-not-allowed opacity-60',
         )}>
         {selectedOptions.length === 0 && <span className="px-1 text-md text-fg-subtle">{placeholder}</span>}
@@ -165,7 +167,7 @@ export function MultiSelect({
               }}
               placeholder="Filter…"
               aria-label="Filter options"
-              className="w-full bg-transparent px-1.5 py-1 text-md text-fg placeholder:text-fg-subtle focus:outline-none"
+              className={cn(inputBase, inputFocus, 'w-full px-2 py-1 text-sm')}
             />
           </div>
           <ul role="listbox" aria-multiselectable="true" className="max-h-56 overflow-y-auto py-1">

@@ -1,6 +1,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus, inputSizes} from './input-styles';
 
 export interface ComboboxOption {
   value: string;
@@ -89,9 +90,10 @@ export function Combobox({
           if (e.key === 'Escape') { setOpen(false); setQuery(''); }
         }}
         className={cn(
-          'h-10 w-full rounded-md border border-border bg-surface px-3 text-md text-fg outline-none transition-colors',
-          'placeholder:text-fg-subtle focus-visible:ring-2 focus-visible:ring-accent',
-          'disabled:cursor-not-allowed disabled:opacity-60',
+          inputBase,
+          inputFocus,
+          'w-full',
+          inputSizes.md,
         )}
       />
       {open && (

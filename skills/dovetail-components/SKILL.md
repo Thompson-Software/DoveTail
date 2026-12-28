@@ -56,6 +56,23 @@ If a component needs something outside this vocabulary, name it after what it do
 - Control thumbs (switch, slider, segmented control) keep `shadow-xs` — a mechanical metaphor,
   not elevation.
 
+## Text-field chrome — one contract
+
+Every input-family component (Input, Textarea, Select, SearchInput, Combobox, chip containers,
+grid editors, dense embedded fields) composes the shared helpers in `input-styles.ts` instead of
+re-writing class strings:
+
+- `inputBase` — surface, border, ink, placeholder, motion, disabled treatment
+- `inputFocus` / `inputFocusWithin` — the accent ring, for fields themselves vs. containers that
+  delegate focus to an inner control
+- `inputSizes` / `inputClasses({size, error})` — the sm/md/lg geometry and full composition
+
+Append only layout and icon-padding overrides (`cn(inputBase, inputFocus, 'w-16 px-2 py-1.5')`):
+directional padding safely cascades over the size shorthands, and `error` swaps the border to
+`border-danger`. Never fork the chrome — if the base should change, change it once in
+`input-styles.ts`. Bare inputs inside an already-chromed container (chip boxes, composite fields)
+stay chromeless; the container carries the contract.
+
 ## Required states
 
 Every interactive component must visibly handle:

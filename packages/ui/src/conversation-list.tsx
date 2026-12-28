@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import type {KeyboardEvent} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 
 export interface ConversationItem {
   id: string;
@@ -70,7 +71,7 @@ export function ConversationList({items, activeId, onSelect, onRename, onDelete,
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => onEditKey(e, item.id)}
                     onBlur={() => commitRename(item.id)}
-                    className="m-1 w-full rounded-sm border border-border bg-surface px-2 py-1 text-sm text-fg outline-none focus:ring-2 focus:ring-accent"
+                    className={cn(inputBase, inputFocus, 'm-1 w-full px-2 py-1 text-sm')}
                   />
                 ) : (
                   <button

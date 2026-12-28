@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus, inputSizes} from './input-styles';
 import {MonthCalendar} from './month-calendar';
 
 export {MonthCalendar} from './month-calendar';
@@ -58,9 +59,10 @@ export function DatePicker({
         disabled={disabled}
         onClick={() => setOpen(!open)}
         className={cn(
-          'flex h-10 min-w-44 cursor-pointer items-center gap-2 rounded-md border border-border bg-surface px-3 text-md transition-colors',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-          'disabled:cursor-not-allowed disabled:opacity-60',
+          inputBase,
+          inputFocus,
+          inputSizes.md,
+          'flex min-w-44 cursor-pointer items-center gap-2',
           current ? 'text-fg' : 'text-fg-subtle',
         )}>
         <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true" className="shrink-0 text-fg-subtle">

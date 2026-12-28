@@ -1,6 +1,7 @@
 import {useMemo, useState} from 'react';
 import type {ReactNode} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 import {Button} from './button';
 
 export interface TransferItem {
@@ -61,7 +62,7 @@ function Pane({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter…"
             aria-label={`${ariaLabel} filter`}
-            className="w-full bg-transparent px-1.5 py-1 text-sm text-fg placeholder:text-fg-subtle focus:outline-none"
+            className={cn(inputBase, inputFocus, 'w-full px-2 py-1 text-sm')}
           />
         </div>
       )}
