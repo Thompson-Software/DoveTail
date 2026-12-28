@@ -236,7 +236,10 @@ html[data-theme='dark'] {
 
 @media (min-width: 997px) {
   :root {
-    --ifm-navbar-height: 0px;
+    /* not zero — the card gap. Sticky sidebars/tocs use this var for their
+       top offset, so they park exactly at the card's inner edge rather than
+       sliding up past the rounded corner into the shell zone. */
+    --ifm-navbar-height: var(--dt-space-2);
   }
 
   /* The rail is fixed against the viewport edge — its DOM position inside
@@ -245,6 +248,25 @@ html[data-theme='dark'] {
      they resolve against the viewport, not the padded body. */
   body {
     padding-left: 15rem;
+    /* the shell surface — shows in the card gap and around the rounded corner */
+    background: var(--dt-canvas);
+  }
+
+  /* The main body is an inset card: it starts a step below the viewport top,
+     rounds its top-left corner into the rail, and carries the content surface.
+     No overflow clipping — that would break the sticky sidebars inside, so the
+     rounding is cooperative: the announcement bar rounds its own corner to
+     match rather than being clipped. */
+  #__docusaurus {
+    background: var(--dt-bg);
+    margin-top: var(--dt-space-2);
+    border-top: 1px solid var(--dt-border-soft);
+    border-top-left-radius: var(--dt-radius-xl);
+    min-height: calc(100dvh - var(--dt-space-2));
+  }
+
+  [class*='announcementBar'] {
+    border-top-left-radius: var(--dt-radius-xl);
   }
 
   /* theme-layout-navbar and navbar are the same element in v3 — no descendant
