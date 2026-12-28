@@ -82,7 +82,7 @@ After gates 3–4. Shared internals first (scales, axis, grid, tooltip frame, se
 then the eight charts that cover most product dashboards. Exotic projections and network
 diagrams are explicitly out — see anti-scope.
 
-- [ ] chart internals module (not exported as a component): scale helpers, axis/grid, tooltip
+- [x] chart internals module (not exported as a component): scale helpers, axis/grid, tooltip
   frame wired to `--dt-series-*`.
 - [x] `line-chart` — multi-series, points optional, threshold line support.
 - [x] `area-chart` — single and stacked.
