@@ -1,0 +1,62 @@
+---
+title: Kanban board
+---
+
+Columns of draggable cards — pointer-drag across columns with a live insertion
+indicator, full keyboard parity (focus a card, Space lifts, arrows move within
+and across columns, Space drops, Escape cancels), and screen-reader
+announcements for every move. Data arrives as props; the board emits the new
+column state on every commit.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {KanbanBoard} from '@dovetail/blocks';
+
+const initial = [
+  {
+    id: 'backlog',
+    title: 'Backlog',
+    cards: [
+      {id: 'k1', title: 'Research offline sync', meta: 'spike', assignee: 'Charlie'},
+      {id: 'k2', title: 'Audit color contrast', meta: 'a11y'},
+      {id: 'k3', title: 'Write migration guide', meta: 'docs'},
+    ],
+  },
+  {
+    id: 'doing',
+    title: 'In progress',
+    cap: 3,
+    cards: [
+      {id: 'k4', title: 'Kanban drag physics', meta: 'half done', assignee: 'Dean'},
+      {id: 'k5', title: 'Keyboard reorder parity', meta: 'a11y', assignee: 'Sam'},
+    ],
+  },
+  {
+    id: 'done',
+    title: 'Done',
+    cards: [{id: 'k6', title: 'Sortable list primitive', meta: 'shipped', assignee: 'Castiel'}],
+  },
+];
+
+function Demo() {
+  const [columns, setColumns] = useState(initial);
+  return <KanbanBoard columns={columns} onChange={setColumns} />;
+}
+render(<Demo />);
+````
+
+Drag a card onto another column — the accent insertion bar shows exactly where
+it lands. Or tab to a card, press Space, and use ←/→ to cross columns.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `KanbanColumn[]` | — | `{id, title, cards, cap?}` — cap shows an n/cap counter |
+| `onChange` | `(columns: KanbanColumn[]) => void` | — | New state after every committed move |
+| `className` | `string` | — | Merged last — overrides win |
+
+`KanbanCard` is `{id, title, meta?, assignee?}` — the assignee renders an
+initials avatar. Source: `packages/blocks/src/kanban-board.tsx`.

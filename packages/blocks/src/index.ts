@@ -49,3 +49,5 @@ export {MfaChallengeForm} from './mfa-challenge-form';
 export type {MfaChallengeFormProps} from './mfa-challenge-form';
 export {MfaSetupForm} from './mfa-setup-form';
 export type {MfaSetupFormProps} from './mfa-setup-form';
+export {KanbanBoard} from './kanban-board';
+export type {KanbanBoardProps, KanbanCard, KanbanColumn} from './kanban-board';

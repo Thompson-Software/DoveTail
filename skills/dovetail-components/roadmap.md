@@ -144,7 +144,7 @@ Boundary rule: if it's one interactive unit it stays in `ui`; if it's a page reg
 
 - [x] `comment-thread` — composer + threaded replies + resolve state.
 - [x] `activity-feed` — grouped actor/verb/object rows with time dividers.
-- [ ] `kanban-board` — columns of draggable cards; builds on `sortable-list`.
+- [x] `kanban-board` — columns of draggable cards; builds on `sortable-list`.
 - [x] `pricing-table` — tier comparison with feature matrix; composes `comparison-table`.
 - [x] `order-tracker` — purchase status timeline; composes `Stepper`/`Timeline`.
 - [x] `notification-preferences` — channel × topic switch matrix.
