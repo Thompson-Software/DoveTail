@@ -70,6 +70,153 @@ import {Button} from '@dovetail/ui';
 />
 ````
 
+## ActivityFeed
+
+Actor/verb/object rows grouped under time dividers — people-centric history.
+For linear status timelines use `Timeline` instead.
+
+````jsx live
+import {ActivityFeed} from '@dovetail/blocks';
+
+<ActivityFeed
+  groups={[
+    {
+      label: 'Today',
+      items: [
+        {id: '1', actor: 'Charlie Bradbury', action: 'merged', target: 'Onboarding experiment', time: '12m ago'},
+        {id: '2', actor: 'Sam Winchester', action: 'invited 3 teammates to', target: 'Acme', time: '1h ago'},
+        {id: '3', actor: 'Dean Winchester', action: 'published', target: 'Website redesign', time: '3h ago'},
+      ],
+    },
+    {
+      label: 'Yesterday',
+      items: [
+        {id: '4', actor: 'Bobby Singer', action: 'moved', target: 'Billing migration', time: '4:12 PM'},
+        {id: '5', actor: 'Castiel', action: 'commented on', target: 'Docs refresh', time: '11:40 AM'},
+      ],
+    },
+  ]}
+/>
+````
+
+## CommentThread
+
+Composer plus one-level threaded replies with resolve state. Presentational —
+wire `onSubmit` and `onResolve` to your backend. The demo below is live:
+post a comment, resolve the first thread.
+
+````jsx live noInline
+import {useState} from 'react';
+import {CommentThread} from '@dovetail/blocks';
+
+function Demo() {
+  const [comments, setComments] = useState([
+    {
+      id: '1',
+      author: 'Castiel',
+      time: '2h ago',
+      body: 'The empty state reads oddly when the filter is cleared — should it reset the search too?',
+      replies: [
+        {id: '1a', author: 'Charlie Bradbury', time: '1h ago', body: 'Yes — clearing one should clear both. Otherwise the zero-results copy makes no sense.'},
+      ],
+    },
+    {
+      id: '2',
+      author: 'Dean Winchester',
+      time: '45m ago',
+      body: 'Ship it. The hunters need their dashboard.',
+    },
+  ]);
+  const [resolved, setResolved] = useState([]);
+  const [count, setCount] = useState(3);
+
+  return (
+    <CommentThread
+      comments={comments}
+      resolvedIds={resolved}
+      onResolve={(id) => setResolved((r) => [...r, id])}
+      onSubmit={(body) => {
+        setComments((c) => [...c, {id: String(count), author: 'You', time: 'Just now', body}]);
+        setCount((n) => n + 1);
+      }}
+    />
+  );
+}
+
+render(<Demo />);
+````
+
+## OrderTracker
+
+Fulfilment stepper over a carrier-event timeline — composes `Stepper` and
+`Timeline` with order meta in the header.
+
+````jsx live
+import {OrderTracker} from '@dovetail/blocks';
+
+<OrderTracker
+  orderId="#1042"
+  placed="Placed Dec 18"
+  total="$128.50"
+  current={3}
+  estimate="Arrives Thursday"
+  events={[
+    {id: '1', title: 'Out for delivery — Lebanon, KS', time: '8:14 AM', tone: 'accent'},
+    {id: '2', title: 'Arrived at regional facility', time: 'Yesterday', tone: 'neutral'},
+    {id: '3', title: 'Picked up by carrier', time: 'Dec 19', tone: 'neutral'},
+    {id: '4', title: 'Order confirmed', time: 'Dec 18', tone: 'success'},
+  ]}
+/>
+````
+
+## NotificationPreferences
+
+Channel × topic switch matrix. Controlled — `value` maps topic ids to enabled
+channel ids. Flip switches in the demo; state is real.
+
+````jsx live noInline
+import {useState} from 'react';
+import {NotificationPreferences} from '@dovetail/blocks';
+
+function Demo() {
+  const [value, setValue] = useState({
+    security: ['email', 'push'],
+    product: ['email'],
+    activity: ['push'],
+    marketing: [],
+  });
+
+  return (
+    <NotificationPreferences
+      channels={[
+        {id: 'email', label: 'Email'},
+        {id: 'push', label: 'Push'},
+        {id: 'sms', label: 'SMS'},
+      ]}
+      topics={[
+        {id: 'security', label: 'Security alerts', description: 'Sign-ins and permission changes.'},
+        {id: 'product', label: 'Product updates', description: 'New features and improvements.'},
+        {id: 'activity', label: 'Team activity', description: 'Mentions, comments, invites.'},
+        {id: 'marketing', label: 'Marketing', description: 'Occasional offers. Truly occasional.'},
+      ]}
+      value={value}
+      onChange={(topic, channel, enabled) =>
+        setValue((v) => ({
+          ...v,
+          [topic]: enabled
+            ? [...(v[topic] ?? []), channel]
+            : (v[topic] ?? []).filter((c) => c !== channel),
+        }))
+      }
+    />
+  );
+}
+
+render(<Demo />);
+````
+
 ## Source
 
-`packages/blocks/src/` — `page-header.tsx`, `stats-row.tsx`, `empty-state.tsx`.
+`packages/blocks/src/` — `page-header.tsx`, `stats-row.tsx`, `empty-state.tsx`,
+`activity-feed.tsx`, `comment-thread.tsx`, `order-tracker.tsx`,
+`notification-preferences.tsx`.

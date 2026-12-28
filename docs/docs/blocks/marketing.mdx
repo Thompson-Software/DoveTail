@@ -290,6 +290,83 @@ import {Footer} from '@dovetail/blocks';
 />
 ````
 
+## PricingTable
+
+The detailed tier comparison — prices and CTAs in the header row over a
+feature matrix, composed from `ComparisonTable`. Pair with `Pricing` (cards)
+for the simple version: cards sell, the matrix answers objections.
+
+````jsx live
+import {PricingTable} from '@dovetail/blocks';
+
+<PricingTable
+  tiers={[
+    {id: 'free', name: 'Hobby', price: '$0', cta: {label: 'Start free'}},
+    {id: 'pro', name: 'Pro', price: '$20', period: '/seat/mo', highlighted: true, cta: {label: 'Start trial'}},
+    {id: 'team', name: 'Team', price: '$32', period: '/seat/mo', cta: {label: 'Contact us'}},
+  ]}
+  features={[
+    {label: 'Projects', values: ['3', '25', 'Unlimited']},
+    {label: 'Version history', values: ['7 days', '90 days', 'Unlimited']},
+    {label: 'SSO / SCIM', values: [false, false, true]},
+    {label: 'Audit log', values: [false, true, true]},
+    {label: 'Priority support', values: [false, true, true]},
+  ]}
+/>
+````
+
+## WaitlistForm
+
+Email capture that flips to a confirmation with queue position. State is
+internal; `onSubmit` wires your API. The demo really submits (to nowhere).
+
+````jsx live noInline
+import {WaitlistForm} from '@dovetail/blocks';
+
+function Demo() {
+  return (
+    <WaitlistForm
+      position={142}
+      onSubmit={(email) => console.log('waitlist:', email)}
+    />
+  );
+}
+
+render(<Demo />);
+````
+
+## ChangelogEntry
+
+One versioned release-notes unit — version badge, date, labeled item groups.
+Section tones fall back by label: Added is green, Fixed is blue, Changed is
+amber, Removed is red. Stack entries for a full changelog page.
+
+````jsx live
+import {ChangelogEntry} from '@dovetail/blocks';
+
+<ChangelogEntry
+  version="v0.4.0"
+  title="The conversation release"
+  date="Dec 27, 2026"
+  sections={[
+    {
+      label: 'Added',
+      items: [
+        'Twelve conversation-interface components — composer, messages, citations, branches',
+        'Multi-page dashboard template with client-side navigation',
+      ],
+    },
+    {
+      label: 'Fixed',
+      items: [
+        'Tables no longer collapse when global CSS restyles bare table elements',
+        'Sidebar footer now reachable inside embedded frames',
+      ],
+    },
+  ]}
+/>
+````
+
 ## Source
 
 `packages/blocks/src/` — one file per block, importing only `@dovetail/ui`.

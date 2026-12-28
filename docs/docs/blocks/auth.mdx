@@ -61,6 +61,56 @@ import {Button, Input} from '@dovetail/ui';
 </AuthCard>
 ````
 
+## Sign-in options
+
+`SignInOptions` is the provider-buttons-plus-email shell — presentation only,
+no auth logic. It drops straight into `AuthCard`:
+
+````jsx live
+import {AuthCard, SignInOptions} from '@dovetail/blocks';
+
+<AuthCard
+  brand="Dovetail"
+  title="Welcome back"
+  subtitle="Sign in to your workspace"
+  footer={
+    <>
+      New here? <a href="#" className="font-medium text-accent-text hover:underline">Create an account</a>
+    </>
+  }
+>
+  <SignInOptions
+    providers={[
+      {
+        id: 'google',
+        label: 'Google',
+        icon: (
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <text x="8" y="11" textAnchor="middle" fontSize="9" fontWeight="bold" fill="currentColor">G</text>
+          </svg>
+        ),
+      },
+      {
+        id: 'github',
+        label: 'GitHub',
+        icon: (
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 1.5a6.5 6.5 0 0 0-2 12.7c.3 0 .4-.1.4-.3v-1c-1.7.4-2-.8-2-.8-.3-.7-.7-.9-.7-.9-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.9 1.4.6 1.7.5.1-.4.2-.7.4-.8-1.5-.2-3-.7-3-3.2 0-.7.2-1.3.6-1.7 0-.2-.2-.9.1-1.8 0 0 .5-.2 1.7.7a6 6 0 0 1 3.2 0c1.2-.9 1.7-.7 1.7-.7.3.9.1 1.6.1 1.8.4.4.6 1 .6 1.7 0 2.5-1.6 3-3 3.2.2.2.4.6.4 1.2v1.7c0 .2.1.3.4.3A6.5 6.5 0 0 0 8 1.5Z" />
+          </svg>
+        ),
+      },
+    ]}
+    onProvider={(id) => console.log('oauth:', id)}
+    onEmail={(email) => console.log('magic link:', email)}
+  />
+</AuthCard>
+````
+
+Consumers pass real brand assets through the provider `icon` slot — the demos
+use placeholder glyphs. Everything is callbacks: `onProvider` for the OAuth
+redirect, `onEmail` for the magic-link flow.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -72,4 +122,4 @@ import {Button, Input} from '@dovetail/ui';
 | `footer` | `ReactNode` | — | Footer line below a separator |
 | `className` | `string` | — | Applied to the centered wrapper |
 
-Source: `packages/blocks/src/auth-card.tsx`.
+Source: `packages/blocks/src/auth-card.tsx`, `sign-in-options.tsx`.

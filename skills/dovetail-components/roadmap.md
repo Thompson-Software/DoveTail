@@ -142,15 +142,15 @@ Application-shaped assemblies. Each is built from Wave 1–5 atoms, which is why
 Boundary rule: if it's one interactive unit it stays in `ui`; if it's a page region it goes in
 `blocks`.
 
-- [ ] `comment-thread` — composer + threaded replies + resolve state.
-- [ ] `activity-feed` — grouped actor/verb/object rows with time dividers.
+- [x] `comment-thread` — composer + threaded replies + resolve state.
+- [x] `activity-feed` — grouped actor/verb/object rows with time dividers.
 - [ ] `kanban-board` — columns of draggable cards; builds on `sortable-list`.
-- [ ] `pricing-table` — tier comparison with feature matrix; composes `comparison-table`.
-- [ ] `order-tracker` — purchase status timeline; composes `Stepper`/`Timeline`.
-- [ ] `notification-preferences` — channel × topic switch matrix.
-- [ ] `sign-in-options` — provider buttons + email form shell. UI only, no auth logic.
-- [ ] `changelog-entry` — versioned release-notes unit for docs-like surfaces.
-- [ ] `waitlist-form` — email capture with position/confirmation state.
+- [x] `pricing-table` — tier comparison with feature matrix; composes `comparison-table`.
+- [x] `order-tracker` — purchase status timeline; composes `Stepper`/`Timeline`.
+- [x] `notification-preferences` — channel × topic switch matrix.
+- [x] `sign-in-options` — provider buttons + email form shell. UI only, no auth logic.
+- [x] `changelog-entry` — versioned release-notes unit for docs-like surfaces.
+- [x] `waitlist-form` — email capture with position/confirmation state.
 
 ## Wave 7 — templates for `@dovetail/templates`
 
