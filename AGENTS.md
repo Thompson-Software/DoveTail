@@ -11,11 +11,11 @@ blocks/templates, icons, agent skills, and a Docusaurus docs site on GitHub Page
   `npx skills add Thompson-Software/dovetail` or copy into `.devin/skills/` etc.
 - `packages/tokens/` — `@dovetail/tokens`: the `--dt-*` CSS variables + Tailwind v4 `@theme`
   mapping. **This is the contract** — components and docs consume it, never hardcode values.
-- `packages/ui/` — React components (130 modules: the 20 originals plus overlays — Dialog,
+- `packages/ui/` — React components (139 modules: the 20 originals plus overlays — Dialog,
   Tooltip, Popover, DropdownMenu, CommandPalette, Toast, Drawer, Lightbox…, actions — IconButton,
   SplitButton, CopyButton, Kbd…, choice — SegmentedControl, Slider, Combobox, Rating…, navigation —
   SidebarNav, TreeView, Stepper…, feedback — AlertBanner, EmptyState, UsageMeter…, data display —
-  StatCard, Sparkline, JsonViewer…, developer — InstallCommand, EnvVars…, conversation interfaces — PromptInput, ChatMessage, ThinkingIndicator, Citation, ConversationList…, agent supervision — ToolCall, RunCard, TraceWaterfall, AgentInbox…): plain TS + Tailwind v4
+  StatCard, Sparkline, JsonViewer…, developer — InstallCommand, EnvVars…, conversation interfaces — PromptInput, ChatMessage, ThinkingIndicator, Citation, ConversationList…, agent supervision — ToolCall, RunCard, TraceWaterfall, AgentInbox…, dataviz — LineChart, BarChart, DonutChart…)): plain TS + Tailwind v4
   classes resolving only `--dt-*` tokens.
   Deps install per-package (`npm --prefix packages/ui install`); docs alias `@dovetail/ui` →
   `packages/ui/src` via the local plugin in `docs/docusaurus.config.ts`.

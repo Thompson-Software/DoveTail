@@ -84,14 +84,14 @@ diagrams are explicitly out — see anti-scope.
 
 - [ ] chart internals module (not exported as a component): scale helpers, axis/grid, tooltip
   frame wired to `--dt-series-*`.
-- [ ] `line-chart` — multi-series, points optional, threshold line support.
-- [ ] `area-chart` — single and stacked.
-- [ ] `bar-chart` — grouped and stacked, horizontal variant.
-- [ ] `donut-chart` — segments + center metric slot.
-- [ ] `activity-heatmap` — year-of-days grid, intensity scale from one accent hue.
-- [ ] `funnel-chart` — stage bars with conversion percentages between stages.
-- [ ] `uptime-bars` — 90-day service-status strip.
-- [ ] `bullet-chart` — value vs target against qualitative ranges.
+- [x] `line-chart` — multi-series, points optional, threshold line support.
+- [x] `area-chart` — single and stacked.
+- [x] `bar-chart` — grouped and stacked, horizontal variant.
+- [x] `donut-chart` — segments + center metric slot.
+- [x] `activity-heatmap` — year-of-days grid, intensity scale from one accent hue.
+- [x] `funnel-chart` — stage bars with conversion percentages between stages.
+- [x] `uptime-bars` — 90-day service-status strip.
+- [x] `bullet-chart` — value vs target against qualitative ranges.
 
 ## Wave 4 — input, navigation, and feedback fill-ins
 

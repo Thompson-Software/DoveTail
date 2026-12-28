@@ -1,0 +1,70 @@
+---
+title: Bullet chart
+---
+
+Actual vs target against qualitative ranges — the compact KPI row. One `BulletChart`
+per metric; stack several for a performance strip. Values arrive as props; nothing
+fetches.
+
+## Usage
+
+````jsx live
+import {BulletChart} from '@dovetail/ui';
+
+<div className="flex flex-col gap-3">
+  <BulletChart
+    label="API latency p95"
+    value={182}
+    target={200}
+    max={400}
+    formatValue={(v) => `${v}ms`}
+    ranges={[
+      {upTo: 200, tone: 'success'},
+      {upTo: 300, tone: 'warning'},
+      {upTo: 400, tone: 'danger'},
+    ]}
+  />
+  <BulletChart
+    label="Error rate"
+    value={0.4}
+    target={0.5}
+    max={2}
+    formatValue={(v) => `${v}%`}
+    ranges={[
+      {upTo: 0.5, tone: 'success'},
+      {upTo: 1, tone: 'warning'},
+      {upTo: 2, tone: 'danger'},
+    ]}
+  />
+  <BulletChart
+    label="Cache hit rate"
+    value={87}
+    target={90}
+    max={100}
+    formatValue={(v) => `${v}%`}
+    ranges={[
+      {upTo: 80, tone: 'danger'},
+      {upTo: 90, tone: 'warning'},
+      {upTo: 100, tone: 'success'},
+    ]}
+  />
+</div>
+````
+
+The dark bar is the actual, the tick is the target, and the bands are your qualitative
+ranges — ascending `upTo` values, last one reaching the domain max.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Metric name, left column |
+| `value` | `number` | — | Actual — the dark bar |
+| `target` | `number` | — | Goal tick |
+| `ranges` | `BulletRange[]` | — | `{upTo, tone?}` bands, ascending |
+| `max` | `number` | auto | Domain max |
+| `formatValue` | `(v) => string` | compact | Value formatter |
+| `className` | `string` | — | Merged last — overrides win |
+
+`tone` is `'danger' | 'warning' | 'success' | 'neutral'`. Source:
+`packages/ui/src/bullet-chart.tsx`.

@@ -1,0 +1,45 @@
+---
+title: Line chart
+---
+
+Multi-series line chart — optional point markers, a threshold reference line, and a
+hover tooltip with per-series values. Hand-rolled SVG on the `--dt-series-*` palette;
+no chart dependency. Values arrive as props — the chart renders state, it does not
+fetch.
+
+## Usage
+
+````jsx live
+import {LineChart} from '@dovetail/ui';
+
+<LineChart
+  height={260}
+  series={[
+    {name: 'Revenue', data: [42, 48, 45, 56, 61, 58, 72, 69, 78, 84, 80, 92]},
+    {name: 'Costs', data: [30, 33, 31, 36, 38, 37, 41, 40, 43, 45, 44, 47]},
+  ]}
+  xLabels={['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']}
+  threshold={{value: 65, label: 'target'}}
+/>
+````
+
+Hover the plot — the tooltip lists every series at that point. `showPoints` draws
+markers (on by default for a single series, off for multi). Series colors come from
+`--dt-series-1…6` in order; override per series with `color`.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `series` | `ChartSeries[]` | — | `{name?, data, color?}` — one line each |
+| `xLabels` | `string[]` | — | Category labels, thinned automatically |
+| `height` | `number` | `240` | Plot height in px |
+| `showPoints` | `boolean` | single series | Draw point markers |
+| `threshold` | `{value, label?}` | — | Dashed reference line |
+| `yTicks` | `number` | `4` | Y-axis tick count |
+| `tooltip` | `boolean` | `true` | Hover readout |
+| `formatValue` | `(v) => string` | compact | Value formatter |
+| `label` | `string` | — | Accessible summary |
+| `className` | `string` | — | Merged last — overrides win |
+
+`ChartSeries` is shared by all cartesian charts. Source: `packages/ui/src/line-chart.tsx`.

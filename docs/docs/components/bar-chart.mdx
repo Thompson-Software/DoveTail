@@ -1,0 +1,53 @@
+---
+title: Bar chart
+---
+
+Grouped or stacked bars, vertical or horizontal — same `--dt-series-*` palette and
+hover tooltip as the other cartesian charts. Values arrive as props; nothing fetches.
+
+## Usage
+
+````jsx live
+import {BarChart} from '@dovetail/ui';
+
+<div className="flex flex-col gap-6">
+  <BarChart
+    height={220}
+    series={[
+      {name: 'This quarter', data: [18, 24, 31, 27, 42, 38]},
+      {name: 'Last quarter', data: [14, 19, 26, 22, 30, 28]},
+    ]}
+    xLabels={['W1','W2','W3','W4','W5','W6']}
+    showValues
+  />
+  <BarChart
+    horizontal
+    series={[
+      {name: 'Deploys', data: [34]},
+      {name: 'Rollbacks', data: [4]},
+    ]}
+    xLabels={['Oct']}
+  />
+</div>
+````
+
+`horizontal` swaps the axes — categories on y, values on x — and sizes itself to the
+category count. `stacked` accumulates series within each category.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `series` | `ChartSeries[]` | — | `{name?, data, color?}` |
+| `xLabels` | `string[]` | — | Category labels |
+| `stacked` | `boolean` | `false` | Stack within categories |
+| `horizontal` | `boolean` | `false` | Bars lie sideways |
+| `height` | `number` | `240` | Plot height (vertical) |
+| `showValues` | `boolean` | `false` | Print values on bars |
+| `valueTicks` | `number` | `4` | Value-axis tick count |
+| `tooltip` | `boolean` | `true` | Hover readout |
+| `formatValue` | `(v) => string` | compact | Value formatter |
+| `label` | `string` | — | Accessible summary |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/bar-chart.tsx`.

@@ -282,3 +282,22 @@ export {ToolCatalog} from './tool-catalog';
 export type {ToolCatalogProps, CatalogTool, CatalogGroup} from './tool-catalog';
 export {TraceWaterfall} from './trace-waterfall';
 export type {TraceWaterfallProps, TraceSpan, SpanStatus} from './trace-waterfall';
+
+/* dataviz */
+export {LineChart} from './line-chart';
+export type {LineChartProps, LineChartThreshold} from './line-chart';
+export {AreaChart} from './area-chart';
+export type {AreaChartProps} from './area-chart';
+export {BarChart} from './bar-chart';
+export type {BarChartProps} from './bar-chart';
+export {DonutChart} from './donut-chart';
+export type {DonutChartProps, DonutSegment} from './donut-chart';
+export {ActivityHeatmap} from './activity-heatmap';
+export type {ActivityHeatmapProps} from './activity-heatmap';
+export {FunnelChart} from './funnel-chart';
+export type {FunnelChartProps, FunnelStage} from './funnel-chart';
+export {UptimeBars} from './uptime-bars';
+export type {UptimeBarsProps, UptimeDay, UptimeStatus} from './uptime-bars';
+export {BulletChart} from './bullet-chart';
+export type {BulletChartProps, BulletRange} from './bullet-chart';
+export type {ChartSeries} from './chart-internals';
