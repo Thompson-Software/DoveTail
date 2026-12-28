@@ -1,0 +1,25 @@
+---
+title: Checkout page
+sidebar_position: 21
+---
+
+import {CheckoutPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+Commerce checkout — contact, shipping, and payment steps with the order summary aside. The wizard validates email before moving on; completing payment lands on the confirmation.
+
+<TemplateFrame url="acme.test/checkout">
+  <CheckoutPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `FormWizard`, `CardInput`, `CountrySelect`, `Input`, `Button`, `Separator`
+
+## Source
+
+`packages/templates/src/checkout-page.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/checkout-page.tsx).
+
+Props: `className`. Type a card number in the payment step — the brand
+detection and spacing are the real `CardInput`.

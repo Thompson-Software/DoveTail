@@ -1,0 +1,25 @@
+---
+title: Agent console
+sidebar_position: 18
+---
+
+import {AgentConsolePage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+Agent supervision — an inbox of decisions blocking your agents, recent run history, and the cost overview. The inbox leads because blocked agents burn money.
+
+<TemplateFrame url="acme.test/console">
+  <AgentConsolePage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `AgentInbox`, `RunCard`, `ToolCall`, `CostEstimate`, `StatCard`, `Badge`
+
+## Source
+
+`packages/templates/src/agent-console.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/agent-console.tsx).
+
+Props: `className`. Approve or deny an inbox item and watch the count drop —
+supervision is the product.

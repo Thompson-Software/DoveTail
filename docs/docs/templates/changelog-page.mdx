@@ -1,0 +1,25 @@
+---
+title: Changelog page
+sidebar_position: 16
+---
+
+import {ChangelogPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+Release-notes page — versioned entries down a spine with tone-badged change types.
+
+<TemplateFrame url="acme.test/changelog">
+  <ChangelogPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Blocks:** `ChangelogEntry`
+
+## Source
+
+`packages/templates/src/changelog-page.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/changelog-page.tsx).
+
+Props: `className`. Copy the file, replace the entries, ship your changelog
+the day you ship the feature.

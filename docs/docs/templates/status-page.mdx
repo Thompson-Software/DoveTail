@@ -1,0 +1,25 @@
+---
+title: Status page
+sidebar_position: 20
+---
+
+import {StatusPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+Public service status — 90-day uptime strips per service, current-state banner, incident timeline. The page users check before they email support.
+
+<TemplateFrame url="acme.test/status">
+  <StatusPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `UptimeBars`, `Timeline`, `Badge`
+
+## Source
+
+`packages/templates/src/status-page.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/status-page.tsx).
+
+Props: `className`. Hover the uptime strips — every day carries its own
+tooltip.

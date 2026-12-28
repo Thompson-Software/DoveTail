@@ -165,30 +165,30 @@ todo list. Tier A composes only what exists today; Tier B waits on its wave.
 
 Tier A — buildable now:
 
-- [ ] `PasswordReset` — request-link and choose-new-password screens; completes the auth set
+- [x] `PasswordReset` — request-link and choose-new-password screens; completes the auth set
   with `SignIn`/`SignUp`.
-- [ ] `OnboardingFlow` — multi-step product setup: welcome, workspace, preferences, done;
+- [x] `OnboardingFlow` — multi-step product setup: welcome, workspace, preferences, done;
   composes `Stepper` + `onboarding-checklist` patterns.
-- [ ] `TeamSettings` — members table, role assignment, pending invites; composes `invite-link`,
+- [x] `TeamSettings` — members table, role assignment, pending invites; composes `invite-link`,
   `settings-row`, `Table`.
-- [ ] `BillingSettings` — current plan card, payment method, invoice history table. UI only —
+- [x] `BillingSettings` — current plan card, payment method, invoice history table. UI only —
   no payment-provider logic.
-- [ ] `ProfilePage` — user profile view/edit; composes `profile-header`, `settings-row`,
+- [x] `ProfilePage` — user profile view/edit; composes `profile-header`, `settings-row`,
   `inline-edit`.
-- [ ] `DocsPortal` — documentation/knowledge layout: `sidebar-nav` + `scrollspy-toc` +
+- [x] `DocsPortal` — documentation/knowledge layout: `sidebar-nav` + `scrollspy-toc` +
   `expanding-search` + article body. The template Dovetail's own docs would use.
-- [ ] `ChangelogPage` — release-notes page: versioned entries in a `Timeline` spine with
+- [x] `ChangelogPage` — release-notes page: versioned entries in a `Timeline` spine with
   tone-badged change types.
 
 Tier B — wave-dependent flagships:
 
-- [ ] `ChatApp` (Wave 1) — conversation sidebar, message thread, composer. The template most
+- [x] `ChatApp` (Wave 1) — conversation sidebar, message thread, composer. The template most
   consumers will copy first; it is the reason Wave 1 exists.
-- [ ] `AgentConsole` (Wave 2) — run monitoring, approvals inbox, cost overview.
-- [ ] `MetricsReport` (Wave 3) — chart-heavy analytics page: KPI row, line/bar/donut, heatmap.
-- [ ] `StatusPage` (Wave 3) — public service status: `uptime-bars` per service, incident
+- [x] `AgentConsole` (Wave 2) — run monitoring, approvals inbox, cost overview.
+- [x] `MetricsReport` (Wave 3) — chart-heavy analytics page: KPI row, line/bar/donut, heatmap.
+- [x] `StatusPage` (Wave 3) — public service status: `uptime-bars` per service, incident
   timeline.
-- [ ] `CheckoutPage` (Wave 4) — commerce checkout: contact/shipping/payment steps composing
+- [x] `CheckoutPage` (Wave 4) — commerce checkout: contact/shipping/payment steps composing
   `card-input`, order summary aside.
 
 ## Anti-scope — do not build, do not accept PRs for

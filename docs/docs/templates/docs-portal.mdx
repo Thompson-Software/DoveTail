@@ -1,0 +1,25 @@
+---
+title: Docs portal
+sidebar_position: 15
+---
+
+import {DocsPortalPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+Documentation layout — section sidebar, article body, scrollspy table of contents. The template a docs site would itself use.
+
+<TemplateFrame url="acme.test/docs">
+  <DocsPortalPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `SidebarNav`, `ScrollspyToc`, `ExpandingSearch`
+
+## Source
+
+`packages/templates/src/docs-portal.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/docs-portal.tsx).
+
+Props: `className`. The right rail highlights as you scroll the article —
+scrollspy wiring is inside the component.

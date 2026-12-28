@@ -26,8 +26,10 @@ blocks/templates, icons, agent skills, and a Docusaurus docs site on GitHub Page
   VerificationForm, MfaChallengeForm,
   MfaSetupForm) importing `@dovetail/ui`.
   Same conventions; aliased the same way in docs.
-- `packages/templates/` — `@dovetail/templates`: 9 full-page templates (MarketingLanding,
-  PricingPage, Dashboard, SettingsPage, DataTable, BlogPost, SignIn, SignUp, NotFound) plus the
+- `packages/templates/` — `@dovetail/templates`: 21 full-page templates (MarketingLanding,
+  PricingPage, Dashboard, SettingsPage, DataTable, BlogPost, SignIn, SignUp, NotFound,
+  PasswordReset, OnboardingFlow, TeamSettings, BillingSettings, ProfilePage, DocsPortal,
+  ChangelogPage, ChatApp, AgentConsole, MetricsReport, StatusPage, CheckoutPage) plus the
   shared AppShell. Aliased `@dovetail/templates` in docs.
 - `registry/` — shadcn-style registry. **Not built yet.**
 

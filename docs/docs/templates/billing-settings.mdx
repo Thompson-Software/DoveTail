@@ -1,0 +1,25 @@
+---
+title: Billing settings
+sidebar_position: 13
+---
+
+import {BillingSettingsPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+Current plan with usage meters, payment method, and invoice history. UI only — wiring a payment provider is your business, literally.
+
+<TemplateFrame url="acme.test/settings/billing">
+  <BillingSettingsPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `UsageMeter`, `Badge`, `Table`, `CopyButton`, `Button`, `Separator`
+
+## Source
+
+`packages/templates/src/billing-settings.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/billing-settings.tsx).
+
+Props: `className`. Meters shift tone as usage approaches the cap — the
+70%+ warning behavior is built into `UsageMeter`.
