@@ -154,6 +154,8 @@ Boundary rule: if it's one interactive unit it stays in `ui`; if it's a page reg
 - [x] `forgot-password-form` — reset-link request with inbox confirmation + resend.
 - [x] `reset-password-form` — paired password fields, strength meter, match validation.
 - [x] `verification-form` — OTP entry with resend cooldown and verified state.
+- [x] `mfa-challenge-form` — second-factor sign-in step with backup-code fallback.
+- [x] `mfa-setup-form` — enrollment: QR/secret panel, OTP confirm, backup codes.
 
 ## Wave 7 — templates for `@dovetail/templates`
 

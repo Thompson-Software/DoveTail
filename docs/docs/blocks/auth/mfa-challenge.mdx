@@ -1,0 +1,34 @@
+---
+title: MfaChallengeForm
+position: 6
+---
+
+import {MfaChallengeForm} from '@dovetail/blocks';
+
+The second-factor step at sign-in — OTP entry with a backup-code fallback and
+optional resend. `method` names the factor under the title; `footer` takes a
+"lost your device?" link. Presentational: `onSubmit` wires your verify API.
+
+````jsx live
+import {AuthCard, MfaChallengeForm} from '@dovetail/blocks';
+
+<AuthCard
+  brand="Dovetail"
+  title="Two-factor check"
+  subtitle="Almost in — one more step"
+>
+  <MfaChallengeForm
+    method="authenticator app"
+    onSubmit={(code) => console.log('second factor:', code)}
+    footer={
+      <a href="#" className="text-accent-text hover:underline">Lost your device?</a>
+    }
+  />
+</AuthCard>
+````
+
+The demo is live — enter any 6 digits and it verifies. "Use a backup code
+instead" swaps the OTP boxes for a single code field; pass `onResend` for SMS
+flows and the resend link appears with its cooldown.
+
+Source: `packages/blocks/src/mfa-challenge-form.tsx`.

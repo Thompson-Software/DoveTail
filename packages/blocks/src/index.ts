@@ -45,3 +45,7 @@ export {ResetPasswordForm} from './reset-password-form';
 export type {ResetPasswordFormProps} from './reset-password-form';
 export {VerificationForm} from './verification-form';
 export type {VerificationFormProps} from './verification-form';
+export {MfaChallengeForm} from './mfa-challenge-form';
+export type {MfaChallengeFormProps} from './mfa-challenge-form';
+export {MfaSetupForm} from './mfa-setup-form';
+export type {MfaSetupFormProps} from './mfa-setup-form';

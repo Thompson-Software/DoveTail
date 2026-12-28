@@ -19,11 +19,12 @@ blocks/templates, icons, agent skills, and a Docusaurus docs site on GitHub Page
   classes resolving only `--dt-*` tokens.
   Deps install per-package (`npm --prefix packages/ui install`); docs alias `@dovetail/ui` →
   `packages/ui/src` via the local plugin in `docs/docusaurus.config.ts`.
-- `packages/blocks/` — `@dovetail/blocks`: 23 assembled sections (SiteNav, Hero, Features,
+- `packages/blocks/` — `@dovetail/blocks`: 25 assembled sections (SiteNav, Hero, Features,
   Pricing, Footer, StatsRow, EmptyState, PageHeader, AuthCard, LogoCloud, Testimonials, CtaBanner,
   CommentThread, ActivityFeed, PricingTable, OrderTracker, NotificationPreferences, SignInOptions,
   ChangelogEntry, WaitlistForm, ForgotPasswordForm, ResetPasswordForm,
-  VerificationForm) importing `@dovetail/ui`.
+  VerificationForm, MfaChallengeForm,
+  MfaSetupForm) importing `@dovetail/ui`.
   Same conventions; aliased the same way in docs.
 - `packages/templates/` — `@dovetail/templates`: 9 full-page templates (MarketingLanding,
   PricingPage, Dashboard, SettingsPage, DataTable, BlogPost, SignIn, SignUp, NotFound) plus the
