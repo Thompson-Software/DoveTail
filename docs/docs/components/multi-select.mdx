@@ -1,0 +1,79 @@
+---
+title: Multi select
+---
+
+A combobox that keeps its selections as removable chips — type to filter, click rows
+to toggle, Backspace in an empty query pops the last chip. The dropdown stays open
+while you pick, because closing after every click is nobody's idea of fun.
+
+## Usage
+
+````jsx live
+import {MultiSelect} from '@dovetail/ui';
+
+<MultiSelect
+  placeholder="Pick toppings…"
+  className="w-80"
+  options={[
+    {value: 'mushrooms', label: 'Mushrooms'},
+    {value: 'onions', label: 'Onions'},
+    {value: 'peppers', label: 'Peppers'},
+    {value: 'pepperoni', label: 'Pepperoni', keywords: 'meat spicy'},
+    {value: 'pineapple', label: 'Pineapple', keywords: 'controversial'},
+    {value: 'olives', label: 'Olives', disabled: true},
+  ]}
+  defaultValue={['mushrooms', 'pineapple']}
+/>
+````
+
+## Chip overflow
+
+Pick more than `maxChips` and the extras collapse into a `+N more` counter — the
+trigger never grows a scroll wheel.
+
+````jsx live noInline
+import {useState} from 'react';
+import {MultiSelect} from '@dovetail/ui';
+
+function Demo() {
+  const [picked, setPicked] = useState(['fireball', 'fly', 'invisibility', 'teleport', 'light']);
+  return (
+    <div className="flex flex-col gap-3">
+      <MultiSelect
+        maxChips={2}
+        className="w-80"
+        value={picked}
+        onChange={setPicked}
+        options={[
+          {value: 'fireball', label: 'Fireball'},
+          {value: 'fly', label: 'Fly'},
+          {value: 'invisibility', label: 'Invisibility'},
+          {value: 'teleport', label: 'Teleport'},
+          {value: 'light', label: 'Light'},
+          {value: 'prestidigitation', label: 'Prestidigitation'},
+        ]}
+      />
+      <span className="text-sm text-fg-muted">{picked.length} prepared</span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `MultiSelectOption[]` | — | `{value, label, keywords?, icon?, disabled?}` |
+| `value` | `string[]` | — | Controlled selection |
+| `defaultValue` | `string[]` | `[]` | Uncontrolled initial selection |
+| `onChange` | `(values: string[]) => void` | — | Toggles and chip removals both fire here |
+| `placeholder` | `string` | Select… | Empty trigger copy |
+| `emptyMessage` | `ReactNode` | No matches. | Zero-filter-results copy |
+| `maxChips` | `number` | `3` | Chips before the `+N more` collapse |
+| `renderChip` | `(option) => ReactNode` | — | Custom chip content — defaults to the label |
+| `disabled` | `boolean` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/multi-select.tsx`. For people-shaped options, see
+[People picker](./people-picker).

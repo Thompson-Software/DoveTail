@@ -11,7 +11,7 @@ blocks/templates, icons, agent skills, and a Docusaurus docs site on GitHub Page
   `npx skills add Thompson-Software/dovetail` or copy into `.devin/skills/` etc.
 - `packages/tokens/` — `@dovetail/tokens`: the `--dt-*` CSS variables + Tailwind v4 `@theme`
   mapping. **This is the contract** — components and docs consume it, never hardcode values.
-- `packages/ui/` — React components (139 modules: the 20 originals plus overlays — Dialog,
+- `packages/ui/` — React components (156 modules: the 20 originals plus overlays — Dialog,
   Tooltip, Popover, DropdownMenu, CommandPalette, Toast, Drawer, Lightbox…, actions — IconButton,
   SplitButton, CopyButton, Kbd…, choice — SegmentedControl, Slider, Combobox, Rating…, navigation —
   SidebarNav, TreeView, Stepper…, feedback — AlertBanner, EmptyState, UsageMeter…, data display —

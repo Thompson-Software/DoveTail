@@ -1,0 +1,42 @@
+---
+title: Cron builder
+---
+
+A visual cron editor — pick a frequency, fill in its fields, read the plain-language
+summary, and hand the five-field expression to your scheduler. Nobody should have to
+remember which field is the day of week. Custom mode passes expressions through
+uninterpreted for people who actually *do* remember.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {CronBuilder} from '@dovetail/ui';
+
+function Demo() {
+  const [cron, setCron] = useState('30 9 * * 1');
+  return (
+    <div className="flex w-full max-w-md flex-col gap-3">
+      <CronBuilder label="Report schedule" value={cron} onChange={setCron} />
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+Switch frequencies and watch the summary and expression update. The component
+parses incoming values best-effort: shapes it emits map back to their frequency,
+anything else lands in Custom mode untouched.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Controlled cron — `m h dom mon dow` |
+| `defaultValue` | `string` | `0 9 * * 1` | Uncontrolled initial expression |
+| `onChange` | `(cron: string) => void` | — | Fires on every field edit |
+| `label` | `ReactNode` | — | Field label above the control |
+| `className` | `string` | — | Merged last — overrides win |
+
+Day-of-month is clamped to 28 — every month has one. Source:
+`packages/ui/src/cron-builder.tsx`.

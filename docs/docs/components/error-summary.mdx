@@ -1,0 +1,47 @@
+---
+title: Error summary
+---
+
+The form-level error list — every entry is a link that scrolls to its field and
+focuses it, so a failed submit never strands the reader at the top of a long form
+wondering what they did wrong. Renders nothing when the error list is empty.
+
+## Usage
+
+````jsx live noInline
+import {ErrorSummary, Input, Button} from '@dovetail/ui';
+
+function Demo() {
+  return (
+    <div className="flex w-full max-w-lg flex-col gap-4">
+      <ErrorSummary
+        errors={[
+          {fieldId: 'demo-name', label: 'Name', message: 'Enter a display name'},
+          {fieldId: 'demo-email', label: 'Email', message: 'That address does not look complete'},
+        ]}
+      />
+      <Input id="demo-name" label="Name" error="Enter a display name" placeholder="Ada" />
+      <Input id="demo-email" label="Email" error="That address does not look complete" placeholder="ada@example.com" />
+      <Input id="demo-notes" label="Notes" placeholder="No problems here" />
+      <div className="flex justify-end">
+        <Button size="sm">Save</Button>
+      </div>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+Click either error — the field scrolls into center view and takes focus. In a real
+form the errors arrive from your validation pass at submit time.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `errors` | `ErrorSummaryItem[]` | — | `{fieldId, message, label?}` — empty renders nothing |
+| `title` | `ReactNode` | auto-counted | Defaults to "There are N problems with this form" |
+| `className` | `string` | — | Merged last — overrides win |
+
+`fieldId` is matched with `getElementById` — pair it with Input's `id` prop.
+Source: `packages/ui/src/error-summary.tsx`.

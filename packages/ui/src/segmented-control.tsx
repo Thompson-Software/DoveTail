@@ -50,7 +50,7 @@ export function SegmentedControl({
           <label
             key={opt.value}
             className={cn(
-              'flex min-h-7 flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors motion-reduce:transition-none',
+              'flex min-h-7 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors motion-reduce:transition-none',
               size === 'sm' ? 'min-h-6 px-2 text-xs' : 'min-h-7 px-3 text-sm',
               selected ? 'bg-surface text-fg shadow-xs' : 'text-fg-muted hover:text-fg',
               opt.disabled && 'cursor-not-allowed opacity-50',
@@ -68,7 +68,7 @@ export function SegmentedControl({
               className="sr-only"
             />
             {opt.icon}
-            {opt.label}
+            <span className="min-w-0 truncate">{opt.label}</span>
           </label>
         );
       })}

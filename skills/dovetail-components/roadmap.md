@@ -98,27 +98,27 @@ diagrams are explicitly out — see anti-scope.
 Completes the classic toolkit where it's genuinely missing. Extensions beat new files where a
 sibling exists.
 
-- [ ] `date-range-picker` — two-month view, preset ranges; extends `date-picker` internals.
-- [ ] `multi-select` — combobox with chip summary; composes `chip-input` + `combobox` behavior.
-- [ ] `color-picker` — swatch grid plus hex field.
-- [ ] `transfer-list` — dual-pane move-between with search.
-- [ ] `people-picker` — avatar-bearing multi combobox; composes `Avatar`.
-- [ ] `country-select` — combobox with baked-in ISO data and flag/phone-code metadata.
-- [ ] `time-zone-picker` — combobox with UTC offsets and current-time hints.
-- [ ] `phone-input` — country prefix + national number formatting.
-- [ ] `card-input` — payment card number/expiry/CVC with brand detection. Formatting UI only —
+- [x] `date-range-picker` — two-month view, preset ranges; extends `date-picker` internals.
+- [x] `multi-select` — combobox with chip summary; composes `chip-input` + `combobox` behavior.
+- [x] `color-picker` — swatch grid plus hex field.
+- [x] `transfer-list` — dual-pane move-between with search.
+- [x] `people-picker` — avatar-bearing multi combobox; composes `Avatar`.
+- [x] `country-select` — combobox with baked-in ISO data and flag/phone-code metadata.
+- [x] `time-zone-picker` — combobox with UTC offsets and current-time hints.
+- [x] `phone-input` — country prefix + national number formatting.
+- [x] `card-input` — payment card number/expiry/CVC with brand detection. Formatting UI only —
   never touches a payment API.
-- [ ] `time-input` — segmented hh:mm entry.
-- [ ] `bottom-sheet` — mobile-first sheet with drag-to-dismiss; shares `Drawer` focus/scroll
+- [x] `time-input` — segmented hh:mm entry.
+- [x] `bottom-sheet` — mobile-first sheet with drag-to-dismiss; shares `Drawer` focus/scroll
   logic.
-- [ ] `form-wizard` — multi-step form shell composing `Stepper`, with per-step validation hooks.
-- [ ] `save-status` — saving/saved-at indicator for editor-style screens.
-- [ ] `error-summary` — form-level error list, each entry focus-links to its field.
-- [ ] toast stacking — extend `toast` with queueing, positional stacks, swipe-to-dismiss.
+- [x] `form-wizard` — multi-step form shell composing `Stepper`, with per-step validation hooks.
+- [x] `save-status` — saving/saved-at indicator for editor-style screens.
+- [x] `error-summary` — form-level error list, each entry focus-links to its field.
+- [x] toast stacking — extend `toast` with queueing, positional stacks, swipe-to-dismiss.
   Extension, not a new file.
-- [ ] `cron-builder` — visual schedule editor emitting cron + plain-language readout.
-- [ ] `api-request` — method/endpoint/status inspector row for developer surfaces.
-- [ ] `rate-limits` — API quota meters; composes `UsageMeter`.
+- [x] `cron-builder` — visual schedule editor emitting cron + plain-language readout.
+- [x] `api-request` — method/endpoint/status inspector row for developer surfaces.
+- [x] `rate-limits` — API quota meters; composes `UsageMeter`.
 
 ## Wave 5 — data display expansion
 

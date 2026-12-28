@@ -1,0 +1,55 @@
+---
+title: Date range picker
+---
+
+A two-month range input — first click pins the start, second completes the span, and
+a preset rail covers the windows everyone actually picks (today, last 7 days, last 30
+days, this month, last month). Hovering after the first click previews the span.
+
+## Usage
+
+````jsx live
+import {DateRangePicker} from '@dovetail/ui';
+
+<DateRangePicker />
+````
+
+## Controlled with presets
+
+````jsx live noInline
+import {useState} from 'react';
+import {DateRangePicker} from '@dovetail/ui';
+
+function Demo() {
+  const [range, setRange] = useState(null);
+  return (
+    <div className="flex flex-col gap-3">
+      <DateRangePicker value={range} onChange={setRange} />
+      <span className="text-sm text-fg-muted">
+        {range
+          ? `${range.start.toDateString()} → ${range.end.toDateString()}`
+          : 'Nothing picked yet — try a preset.'}
+      </span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+Custom presets are computed at click time — pass closures, not static dates, so "last
+30 days" always means *now*.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `DateRange \| null` | — | Controlled range `{start, end}` |
+| `defaultValue` | `DateRange \| null` | — | Uncontrolled initial range |
+| `onChange` | `(range: DateRange) => void` | — | Fires when the span completes or a preset is picked |
+| `presets` | `RangePreset[]` | built-in five | `{label, range: () => DateRange}` — evaluated at click time |
+| `placeholder` | `string` | Pick a range | Empty trigger copy |
+| `format` | `(date: Date) => string` | short month/day | Trigger formatting |
+| `disabled` | `boolean` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/date-range-picker.tsx`.

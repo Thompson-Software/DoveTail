@@ -2,8 +2,9 @@
 title: Toast
 ---
 
-Transient notifications — bottom-right stack, auto-dismiss, screen-reader polite region. Wrap the
-app in ToastProvider and fire with useToast(); or render the Toast card standalone.
+Transient notifications — positional stacks, auto-dismiss, swipe-to-dismiss, screen-reader
+polite region. Wrap the app in ToastProvider and fire with useToast(); or render the Toast
+card standalone.
 
 ## Standalone card
 
@@ -39,6 +40,36 @@ function Shooter() {
 render(<Demo />);
 ````
 
+## Positions and swiping
+
+The stack anchors to any corner or edge-center; swiping a toast toward its edge flicks it
+away — center stacks accept either direction.
+
+````jsx live noInline
+import {Button, ToastProvider, useToast} from '@dovetail/ui';
+
+function Demo() {
+  return (
+    <ToastProvider position="top-center" limit={3}>
+      <Shooter />
+    </ToastProvider>
+  );
+}
+function Shooter() {
+  const {toast} = useToast();
+  return (
+    <Button size="sm" onClick={() => toast({title: 'Pinned to top-center', description: 'Drag me sideways to dismiss', duration: 8000})}>
+      Fire toast
+    </Button>
+  );
+}
+render(<Demo />);
+````
+
+`position` accepts `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`,
+and `bottom-right` (the default). Swipe-to-dismiss is on whenever a toast renders inside
+the provider; standalone cards opt in with `swipeDirection`.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -47,3 +78,5 @@ render(<Demo />);
 | `tone` | `'default' | 'success' | 'warning' | 'danger' | 'info'` | 'default' | Icon + color |
 | `duration` | `number` | 5000 | ms before auto-dismiss (0 sticks) |
 | `ToastProvider.limit` | `number` | 4 | Max visible toasts |
+| `ToastProvider.position` | `ToastPosition` | `bottom-right` | Stack anchor — six positions |
+| `swipeDirection` | `'left' \| 'right' \| 'either' \| null` | provider-set | Standalone swipe-to-dismiss |

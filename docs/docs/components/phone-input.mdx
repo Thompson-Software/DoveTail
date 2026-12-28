@@ -1,0 +1,54 @@
+---
+title: Phone input
+---
+
+Country prefix plus national number entry — the dial code follows the country
+selection, digits format in groups as you type, and the value stays honest:
+`{country, national}` as plain data. Composing E.164 is your call: `+` + dial +
+national, concatenated.
+
+## Usage
+
+````jsx live
+import {PhoneInput} from '@dovetail/ui';
+
+<PhoneInput label="Contact number" className="w-full max-w-sm" />
+````
+
+## Controlled
+
+````jsx live noInline
+import {useState} from 'react';
+import {PhoneInput} from '@dovetail/ui';
+
+function Demo() {
+  const [phone, setPhone] = useState({country: 'GB', national: ''});
+  const dial = {US: '1', GB: '44', PT: '351'}[phone.country] ?? '';
+  return (
+    <div className="flex flex-col gap-3">
+      <PhoneInput className="w-full max-w-sm" value={phone} onChange={setPhone} />
+      <code className="text-sm text-fg-muted">
+        {phone.national ? `+${dial}${phone.national}` : '—'}
+      </code>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+The country picker is the full [Country select](./country-select) — flag glyphs,
+search by name or dial code.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `PhoneValue` | — | Controlled `{country, national}` |
+| `defaultValue` | `PhoneValue` | `{country: 'US'}` | Uncontrolled initial value |
+| `onChange` | `(value: PhoneValue) => void` | — | Both country and digit edits fire here |
+| `label` | `ReactNode` | — | Field label above the control |
+| `disabled` | `boolean` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Formatting is visual grouping, not validation — whether a number is *real* is a
+server question. Source: `packages/ui/src/phone-input.tsx`.

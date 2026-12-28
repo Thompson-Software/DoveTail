@@ -1,0 +1,74 @@
+---
+title: Transfer list
+---
+
+The dual-pane move-between picker — check rows on either side, move them with the
+middle buttons. Honest about direction: the arrows only light up when their side
+actually has selections, so there's no clicking a dead button to find out.
+
+## Usage
+
+````jsx live
+import {TransferList} from '@dovetail/ui';
+
+<TransferList
+  leftTitle="Available fields"
+  rightTitle="In the report"
+  defaultValue={['revenue', 'region']}
+  items={[
+    {value: 'revenue', label: 'Revenue'},
+    {value: 'region', label: 'Region'},
+    {value: 'signups', label: 'Signups'},
+    {value: 'churn', label: 'Churn rate'},
+    {value: 'nps', label: 'NPS', keywords: 'satisfaction'},
+    {value: 'tickets', label: 'Support tickets'},
+    {value: 'latency', label: 'P95 latency'},
+  ]}
+/>
+````
+
+## Controlled
+
+````jsx live noInline
+import {useState} from 'react';
+import {TransferList} from '@dovetail/ui';
+
+function Demo() {
+  const [picked, setPicked] = useState(['shields']);
+  return (
+    <div className="flex flex-col gap-3">
+      <TransferList
+        leftTitle="Shore leave"
+        rightTitle="Packing list"
+        value={picked}
+        onChange={setPicked}
+        items={[
+          {value: 'shields', label: 'Sunscreen, SPF 9000'},
+          {value: 'towel', label: 'Towel'},
+          {value: 'book', label: 'A very long book'},
+          {value: 'flippers', label: 'Flippers'},
+          {value: 'snacks', label: 'Emergency snacks'},
+        ]}
+      />
+      <span className="text-sm text-fg-muted">{picked.length} packed</span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `TransferItem[]` | — | The universe — `{value, label, keywords?, disabled?}` |
+| `value` | `string[]` | — | Controlled right-pane values |
+| `defaultValue` | `string[]` | `[]` | Uncontrolled initial right pane |
+| `onChange` | `(values: string[]) => void` | — | Moves both directions fire here |
+| `leftTitle` | `ReactNode` | Available | Left pane heading |
+| `rightTitle` | `ReactNode` | Selected | Right pane heading |
+| `searchable` | `boolean` | `true` | Per-pane filter inputs |
+| `emptyMessage` | `ReactNode` | Nothing here. | Empty pane copy |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/transfer-list.tsx`.

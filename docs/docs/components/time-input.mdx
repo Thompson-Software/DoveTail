@@ -1,0 +1,49 @@
+---
+title: Time input
+---
+
+Segmented hh:mm entry — digits auto-advance from hours to minutes, Backspace in an
+empty minutes box steps back to hours, and out-of-range values clamp on blur.
+Twenty-four hour clock, no AM/PM archaeology required.
+
+## Usage
+
+````jsx live
+import {TimeInput} from '@dovetail/ui';
+
+<TimeInput label="Departure" defaultValue="14:30" />
+````
+
+Type `9` then `45` — the first digit pairs up as `09` when you advance or blur,
+minutes clamp at 59, hours at 23.
+
+## Controlled
+
+````jsx live noInline
+import {useState} from 'react';
+import {TimeInput} from '@dovetail/ui';
+
+function Demo() {
+  const [time, setTime] = useState('07:15');
+  return (
+    <div className="flex flex-col gap-3">
+      <TimeInput label="Alarm" value={time} onChange={setTime} />
+      <span className="text-sm text-fg-muted">Set for {time || '—'}</span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Controlled `"HH:mm"` — partial segments allowed while typing |
+| `defaultValue` | `string` | — | Uncontrolled initial time |
+| `onChange` | `(value: string) => void` | — | Every digit edit fires here |
+| `label` | `ReactNode` | — | Field label above the control |
+| `disabled` | `boolean` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/time-input.tsx`.
