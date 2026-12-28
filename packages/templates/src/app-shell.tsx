@@ -1,4 +1,5 @@
-import type {ReactNode} from 'react';
+import type {MouseEventHandler, ReactNode} from 'react';
+import {useEffect, useRef} from 'react';
 import {Avatar, Breadcrumb, cn} from '@dovetail/ui';
 import type {Crumb} from '@dovetail/ui';
 
@@ -8,6 +9,8 @@ export interface AppShellNavItem {
   active?: boolean;
   /** Leading icon — sized ~16px, inherits the item color. */
   icon?: ReactNode;
+  /** Click handler — compose with preventDefault for client-side navigation. */
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
 export interface AppShellProps {
@@ -23,6 +26,9 @@ export interface AppShellProps {
   topbarActions?: ReactNode;
   /** Signed-in user shown as the topbar avatar fallback. */
   userName?: string;
+  /** When this value changes, the content column scrolls back to top —
+   *  pass the active page/route key for client-side navigation. */
+  scrollResetKey?: unknown;
   children: ReactNode;
   className?: string;
 }
@@ -40,9 +46,14 @@ export function AppShell({
   crumbs,
   topbarActions,
   userName = 'Dean Winchester',
+  scrollResetKey,
   children,
   className,
 }: AppShellProps) {
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    mainRef.current?.scrollTo({top: 0});
+  }, [scrollResetKey]);
   return (
     <div className={cn('flex h-dvh max-h-full overflow-hidden bg-bg text-fg', className)}>
       <aside className="hidden w-52 shrink-0 flex-col border-r border-border bg-surface md:flex">
@@ -56,6 +67,7 @@ export function AppShell({
             <a
               key={item.label}
               href={item.href}
+              onClick={item.onClick}
               aria-current={item.active ? 'page' : undefined}
               className={cn(
                 'flex items-center gap-2.5 rounded-md px-3 py-2 text-md transition',
@@ -79,7 +91,7 @@ export function AppShell({
             <Avatar size="sm" name={userName} />
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto">{children}</main>
+        <main ref={mainRef} className="flex-1 overflow-y-auto">{children}</main>
       </div>
     </div>
   );
