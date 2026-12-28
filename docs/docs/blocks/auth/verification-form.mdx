@@ -1,0 +1,31 @@
+---
+title: VerificationForm
+position: 5
+---
+
+import {VerificationForm} from '@dovetail/blocks';
+
+Email/phone verification — one-time-code entry via `OtpInput` (auto-advance,
+paste fills all boxes) with a resend cooldown and verified state. Presentational:
+`onSubmit` wires your verify API, `error` renders an inline failure message.
+
+````jsx live
+import {AuthCard, VerificationForm} from '@dovetail/blocks';
+
+<AuthCard
+  brand="Dovetail"
+  title="Verify your email"
+  subtitle="Enter the code we sent you"
+>
+  <VerificationForm
+    onSubmit={(code) => console.log('code:', code)}
+    onResend={() => console.log('resend requested')}
+  />
+</AuthCard>
+````
+
+The demo is live — the resend link counts down 30 seconds before it's allowed
+again (`resendCooldown` to change). `autoSubmit` fires `onSubmit` the moment the
+last digit lands; `length` changes the digit count.
+
+Source: `packages/blocks/src/verification-form.tsx`.

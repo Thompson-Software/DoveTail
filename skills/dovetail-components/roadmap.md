@@ -151,6 +151,9 @@ Boundary rule: if it's one interactive unit it stays in `ui`; if it's a page reg
 - [x] `sign-in-options` — provider buttons + email form shell. UI only, no auth logic.
 - [x] `changelog-entry` — versioned release-notes unit for docs-like surfaces.
 - [x] `waitlist-form` — email capture with position/confirmation state.
+- [x] `forgot-password-form` — reset-link request with inbox confirmation + resend.
+- [x] `reset-password-form` — paired password fields, strength meter, match validation.
+- [x] `verification-form` — OTP entry with resend cooldown and verified state.
 
 ## Wave 7 — templates for `@dovetail/templates`
 
