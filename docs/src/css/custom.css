@@ -248,8 +248,9 @@ html[data-theme='dark'] {
      they resolve against the viewport, not the padded body. */
   body {
     padding-left: 15rem;
-    /* the shell surface — shows in the card gap and around the rounded corner */
-    background: var(--dt-canvas);
+    /* the shell surface — shows in the card gap and around the rounded corner.
+       Same token as the rail, so frame and sidebar read as one surface. */
+    background: var(--dt-surface);
   }
 
   /* The main body is an inset card: it starts a step below the viewport top,
@@ -257,12 +258,19 @@ html[data-theme='dark'] {
      No overflow clipping — that would break the sticky sidebars inside, so the
      rounding is cooperative: the announcement bar rounds its own corner to
      match rather than being clipped. */
+  /* The content well is always the darker surface: canvas in light (warm
+     gray inset), bg in dark (the deepest surface) — the ladder inverts
+     between themes, so the assignment is per-theme. */
   #__docusaurus {
-    background: var(--dt-bg);
+    background: var(--dt-canvas);
     margin-top: var(--dt-space-2);
     border-top: 1px solid var(--dt-border-soft);
     border-top-left-radius: var(--dt-radius-xl);
     min-height: calc(100dvh - var(--dt-space-2));
+  }
+
+  html[data-theme='dark'] #__docusaurus {
+    background: var(--dt-bg);
   }
 
   [class*='announcementBar'] {
@@ -281,7 +289,7 @@ html[data-theme='dark'] {
     position: fixed;
     inset: 0 auto 0 0;
     width: 15rem;
-    background: var(--dt-canvas);
+    background: var(--dt-surface);
     border-right: 1px solid var(--dt-border-soft);
     padding: var(--dt-space-4) var(--dt-space-3) var(--dt-space-3);
     z-index: var(--dt-z-sticky);
