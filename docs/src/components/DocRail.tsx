@@ -1,17 +1,26 @@
 /**
- * The global rail — left-edge chrome for the whole docs site. Structure
- * follows the reference app shell: brand at the top, primary sections as an
- * icon nav, utilities pinned to the bottom (search/blog links, then GitHub
- * and the theme toggle as an icon row). Styled entirely through --dt-*
- * tokens in custom.css; hidden below the sidebar breakpoint where the
- * standard mobile navbar takes over.
+ * The unified sidebar — the site's only desktop navigation column. Brand at
+ * the top, utilities pinned to the bottom (search/blog links, then GitHub
+ * and the theme toggle as an icon row). The middle is contextual:
+ *
+ * - On docs pages it renders the docs tree itself, using the theme's own
+ *   DocSidebarItems so collapse/auto-expand/active-trail behavior is the
+ *   battle-tested stock logic — the categories are the multi-accordion
+ *   groups. Items arrive through the rail context, published up from the
+ *   swizzled DocRoot sidebar (the tree data only exists per-route,
+ *   downstream of the rail).
+ * - Everywhere else (home, blog, search) it renders the primary icon nav.
+ *
+ * Styled entirely through --dt-* tokens in custom.css; hidden below the
+ * sidebar breakpoint where the standard mobile navbar/drawer take over.
  */
-import type {ReactNode} from 'react';
+import {useEffect, useRef, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {useLocation} from '@docusaurus/router';
 import {useColorMode} from '@docusaurus/theme-common';
 import useIsBrowser from '@docusaurus/useIsBrowser';
+import DocSidebarItems from '@theme/DocSidebarItems';
 import {
   Blocks,
   BookOpen,
@@ -22,6 +31,7 @@ import {
   Search,
   Sun,
 } from 'lucide-react';
+import {useRailNav} from '@site/src/components/RailNavContext';
 
 /** GitHub's mark — brand icons left the icon set, so the octocat ships inline. */
 function GithubMark({size = 16}: {size?: number}): ReactNode {
@@ -59,6 +69,32 @@ function ThemeToggle(): ReactNode {
 
 export default function DocRail(): ReactNode {
   const {pathname} = useLocation();
+  const {items} = useRailNav();
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Keep the active leaf visible: the tree is far taller than the viewport,
+  // and neither stock Docusaurus nor the browser scrolls a freshly expanded
+  // sidebar to the current page. Only the rail's own scroll zone moves —
+  // scrollIntoView would drag the whole window along — and only when the
+  // active item is actually out of view, so same-category hops never jump.
+  // The delay outlasts the category expand animation, which rewrites the
+  // geometry we're measuring.
+  useEffect(() => {
+    if (!items) return;
+    const timer = setTimeout(() => {
+      const container = scrollRef.current;
+      if (!container) return;
+      const actives = container.querySelectorAll('.menu__link--active');
+      const active = actives[actives.length - 1];
+      if (!active) return;
+      const a = active.getBoundingClientRect();
+      const c = container.getBoundingClientRect();
+      if (a.top < c.top || a.bottom > c.bottom) {
+        container.scrollTop += a.top - c.top - c.height / 3;
+      }
+    }, 280);
+    return () => clearTimeout(timer);
+  }, [items, pathname]);
   const logoUrl = useBaseUrl('/img/logo.svg');
   const base = useBaseUrl('/');
   // pathname carries the baseUrl prefix (/dovetail/docs/…) — strip it before
@@ -66,24 +102,38 @@ export default function DocRail(): ReactNode {
   const path = pathname.startsWith(base) ? `/${pathname.slice(base.length)}` : pathname;
   const isActive = (matches: string[]) =>
     matches.some((m) => path === m || path.startsWith(`${m}/`));
+  // Docs pages always publish their tree — but only after hydration, since
+  // the publish happens in an effect. Until then the nav zone stays empty
+  // rather than flashing the wrong navigation and immediately replacing it.
+  const inDocs = path.startsWith('/docs');
   return (
     <aside className="dt-rail" aria-label="Site">
       <Link to="/" className="dt-rail-brand">
         <img src={logoUrl} alt="" className="dt-rail-logo" />
         <span className="dt-rail-wordmark">Dovetail</span>
       </Link>
-      <nav className="dt-rail-nav" aria-label="Primary">
-        {SECTIONS.map(({label, to, match, Icon}) => (
-          <Link
-            key={to}
-            to={to}
-            className={`dt-rail-link${isActive(match) ? ' dt-rail-link--active' : ''}`}
-            aria-current={isActive(match) ? 'page' : undefined}>
-            <Icon size={16} aria-hidden="true" />
-            <span>{label}</span>
-          </Link>
-        ))}
-      </nav>
+      <div className="dt-rail-scroll thin-scrollbar" ref={scrollRef}>
+        {items ? (
+          <nav className="menu dt-rail-tree" aria-label="Docs">
+            <ul className="theme-doc-sidebar-menu menu__list">
+              <DocSidebarItems items={items} activePath={pathname} level={1} />
+            </ul>
+          </nav>
+        ) : inDocs ? null : (
+          <nav className="dt-rail-nav" aria-label="Primary">
+            {SECTIONS.map(({label, to, match, Icon}) => (
+              <Link
+                key={to}
+                to={to}
+                className={`dt-rail-link${isActive(match) ? ' dt-rail-link--active' : ''}`}
+                aria-current={isActive(match) ? 'page' : undefined}>
+                <Icon size={16} aria-hidden="true" />
+                <span>{label}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
+      </div>
       <div className="dt-rail-footer">
         <Link
           to="/search"

@@ -3,6 +3,7 @@
   "position": 3,
   "link": {
     "type": "generated-index",
-    "description": "Sign-in building blocks \u2014 the centered auth card, provider/email sign-in options, password reset + verification forms, and two-factor MFA flows."
+    "description": "Sign-in building blocks — the centered auth card, provider/email sign-in options, password reset + verification forms, and two-factor MFA flows.",
+    "slug": "/blocks/auth"
   }
 }

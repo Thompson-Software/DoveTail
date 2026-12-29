@@ -3,6 +3,7 @@
   "position": 1,
   "link": {
     "type": "generated-index",
-    "description": "Application-screen blocks \u2014 page headers, stats, activity, comments, order tracking, and notification preferences. These assume an app shell (sidebar/topbar) you provide."
+    "description": "Application-screen blocks — page headers, stats, activity, comments, order tracking, and notification preferences. These assume an app shell (sidebar/topbar) you provide.",
+    "slug": "/blocks/app"
   }
 }

@@ -240,6 +240,10 @@ html[data-theme='dark'] {
        top offset, so they park exactly at the card's inner edge rather than
        sliding up past the rounded corner into the shell zone. */
     --ifm-navbar-height: var(--dt-space-2);
+    /* the doc-root layout reserves max-width space for a body sidebar that
+       no longer renders — the tree lives in the rail. Zero the reservation
+       or every article leaves a phantom gap on the right. */
+    --doc-sidebar-width: 0px;
   }
 
   /* The rail is fixed against the viewport edge — its DOM position inside
@@ -247,7 +251,7 @@ html[data-theme='dark'] {
      room. Fixed-position overlays (drawers, dialogs) are unaffected since
      they resolve against the viewport, not the padded body. */
   body {
-    padding-left: 15rem;
+    padding-left: 16.5rem;
     /* the shell surface — shows in the card gap and around the rounded corner.
        Same token as the rail, so frame and sidebar read as one surface. */
     background: var(--dt-surface);
@@ -288,11 +292,22 @@ html[data-theme='dark'] {
     flex-direction: column;
     position: fixed;
     inset: 0 auto 0 0;
-    width: 15rem;
+    width: 16.5rem;
     background: var(--dt-surface);
     border-right: 1px solid var(--dt-border-soft);
     padding: var(--dt-space-4) var(--dt-space-3) var(--dt-space-3);
     z-index: var(--dt-z-sticky);
+  }
+
+  /* The middle zone scrolls independently — the docs tree is far taller
+     than any viewport, while brand and utilities stay pinned. min-height is
+     the flex-child requirement for overflow to engage at all. */
+  .dt-rail-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0 calc(var(--dt-space-3) * -1);
+    padding: 0 var(--dt-space-3);
   }
 
   .dt-rail-brand {
@@ -392,26 +407,19 @@ html[data-theme='dark'] {
 }
 
 /* ==========================================================================
-   The doc subnav — the second column in the reference layout (the settings
-   nav beside the global rail). Sections take the small-caps GENERAL/SECURITY
-   treatment; items are quiet muted pills that lift on hover and go
-   neutral-strong when active — the same language as the rail, so the two
-   columns read as one system. Scoped to .theme-doc-sidebar-menu so the
-   mobile drawer (navbar-sidebar) keeps its stock look.
+   The docs tree inside the rail — the unified sidebar's accordion. The
+   markup is the stock theme's (DocSidebarItems), so behavior is stock:
+   categories expand/collapse independently (multi-accordion), the active
+   trail auto-expands, aria-current tracks the page. What changes here is
+   only the language: quiet muted items that lift on hover and go
+   neutral-strong when active, small-caps section headers, and density
+   tuned for the rail. Scoped to .theme-doc-sidebar-menu — which the mobile
+   drawer's drill-in also carries, harmlessly sharing the same look.
    ========================================================================== */
 
 :root,
 html[data-theme='dark'] {
-  /* the subnav slims down — two full-width chrome columns would crowd the
-     article at desktop widths */
-  --doc-sidebar-width: 16.25rem;
   --ifm-menu-color-active: var(--dt-fg);
-}
-
-@media (min-width: 997px) {
-  .theme-doc-sidebar-container {
-    border-right: 1px solid var(--dt-border-soft) !important; /* beat Infima's zero-width override */
-  }
 }
 
 .theme-doc-sidebar-menu .menu__link {
@@ -431,7 +439,42 @@ html[data-theme='dark'] {
   font-size: var(--dt-text-xs);
   font-weight: 600;
   color: var(--dt-fg-subtle);
-  padding-top: var(--dt-space-3);
+}
+
+/* In-rail tuning. The stock menu styles assume a padded body column; the
+   rail is denser and flush, and its items read better at body weight with
+   only the active one earning emphasis. */
+@media (min-width: 997px) {
+  .dt-rail-tree {
+    font-weight: 400;
+    height: auto;
+    padding: 0;
+  }
+
+  .dt-rail-tree .menu__list {
+    padding-left: 0;
+  }
+
+  .dt-rail-tree .menu__link {
+    font-size: var(--dt-text-sm);
+    line-height: 1.4;
+    padding: var(--dt-space-1) var(--dt-space-2);
+    min-height: 2rem;
+    display: flex;
+    align-items: center;
+  }
+
+  /* nested levels indent gently — the rail is narrower than the old body
+     column, so deep trees must not spend their width on indent alone */
+  .dt-rail-tree .menu__list .menu__list {
+    padding-left: var(--dt-space-3);
+  }
+
+  /* the collapse caret shrinks into the header row instead of demanding
+     its own hit zone — the whole row already toggles */
+  .dt-rail-tree .menu__caret {
+    padding: var(--dt-space-1);
+  }
 }
 
 /* Fixed chrome repeats on every printed page — the rail bows out of print
