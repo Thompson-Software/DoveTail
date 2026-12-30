@@ -87,6 +87,7 @@ export function TimeZonePicker({
       const time = currentTime(tz);
       return {
         value: tz,
+        text: city(tz),
         keywords: `${tz} ${city(tz)} ${offsetLabel(mins)}`,
         label: (
           <span className="flex min-w-0 flex-1 items-baseline justify-between gap-2">

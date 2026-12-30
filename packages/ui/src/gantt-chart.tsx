@@ -24,12 +24,15 @@ export interface GanttChartProps {
   className?: string;
 }
 
+// Base tone tokens, not -strong: -strong exists only for accent/danger (the
+// filled-surface pairs), so bg-success-strong & friends generate no CSS at
+// all and the fill silently renders transparent. Same convention as UsageMeter.
 const toneBar: Record<NonNullable<GanttTask['tone']>, string> = {
-  accent: 'bg-accent-strong',
-  success: 'bg-success-strong',
-  warning: 'bg-warning-strong',
-  danger: 'bg-danger-strong',
-  info: 'bg-info-strong',
+  accent: 'bg-accent',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  danger: 'bg-danger',
+  info: 'bg-info',
   neutral: 'bg-fg-subtle',
 };
 
@@ -94,18 +97,21 @@ export function GanttChart({tasks, windowStart, windowEnd, rowHeight = 36, class
         </div>
         {/* rows */}
         <div className="relative">
-          {/* today line */}
-          {todayPct != null && (
-            <div
-              aria-hidden="true"
-              className="absolute inset-y-0 z-10 w-px bg-danger"
-              style={{left: `calc(10rem + (100% - 10rem) * ${todayPct / 100})`}}
-            />
-          )}
-          {/* dependency connectors */}
+          {/* lane overlay — shares the lanes' coordinate space (everything
+              right of the 10rem label column), so children position by plain
+              percent with no calc multiplication */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10" style={{left: '10rem', width: 'calc(100% - 10rem)'}}>
+            {todayPct != null && (
+              <div className="absolute inset-y-0 w-px bg-danger" style={{left: `${todayPct}%`}} />
+            )}
+          </div>
+          {/* dependency connectors — h-full is required, not decorative: an svg
+              is a replaced element, so auto height ignores inset-y-0 and falls
+              back to the viewBox aspect ratio, stretching the connector grid
+              several times taller than the rows and spilling strokes below */}
           <svg
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 z-0"
+            className="pointer-events-none absolute inset-y-0 z-0 h-full"
             style={{left: '10rem', width: 'calc(100% - 10rem)'}}
             viewBox={`0 0 100 ${tasks.length * rowHeight}`}
             preserveAspectRatio="none">
@@ -138,11 +144,11 @@ export function GanttChart({tasks, windowStart, windowEnd, rowHeight = 36, class
             return (
               <div key={task.id} className="flex items-center" style={{height: rowHeight}}>
                 <div className="w-40 shrink-0 truncate pr-3 text-sm text-fg">{task.label}</div>
-                <div className="relative flex-1">
+                <div className="relative flex-1 self-stretch">
                   <div
                     role="img"
                     aria-label={`${typeof task.label === 'string' ? task.label : 'Task'} — ${task.start.toLocaleDateString()} to ${task.end.toLocaleDateString()}${task.progress != null ? `, ${Math.round(task.progress * 100)}% complete` : ''}`}
-                    className={cn('absolute h-4 overflow-hidden rounded-full', toneTrack[task.tone ?? 'accent'])}
+                    className={cn('absolute top-1/2 h-4 -translate-y-1/2 overflow-hidden rounded-full', toneTrack[task.tone ?? 'accent'])}
                     style={{left: `${left}%`, width: `${width}%`}}>
                     {task.progress != null && task.progress > 0 && (
                       <div

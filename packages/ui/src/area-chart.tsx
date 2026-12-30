@@ -79,22 +79,32 @@ export function AreaChart({
         if (stacked) (bottom as number[])[i] = cumTop;
       });
       const line = tops.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-      const close = bots.map((v, i) => `L${x(n - 1 - i).toFixed(1)},${y(v).toFixed(1)}`).join(' ') + ' Z';
-      return `${line} ${close}`;
+      // Bottom edge walks right-to-left pairing bot[j] with x(j). Reversing
+      // the x positions without reversing the values mirror-flips the edge,
+      // which inverts stacked fills into thick overlapping polygons.
+      let close = '';
+      for (let j = bots.length - 1; j >= 0; j--) close += ` L${x(j).toFixed(1)},${y(bots[j]).toFixed(1)}`;
+      return `${line}${close} Z`;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [series, stacked, n, plotW, ticks, width, height]);
 
   const lines = useMemo(
-    () =>
-      series.map((s) => {
-        if (stacked) {
-          let acc = 0;
-          const tops = s.data.map((v) => (acc += v));
-          return tops.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-        }
-        return s.data.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-      }),
+    () => {
+      // Stacking accumulates across series at each x — the line traces the
+      // top edge of its area. (A prefix sum along x here instead compounds
+      // every value in the series, blowing past the y domain within a few
+      // points and painting a straight runaway line across the page.)
+      const acc = Array(n).fill(0) as number[];
+      return series.map((s) => {
+        const pts = s.data.map((v, i) => {
+          const top = (stacked ? acc[i] : 0) + v;
+          if (stacked) acc[i] = top;
+          return top;
+        });
+        return pts.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      });
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [series, stacked, n, plotW, ticks, width, height],
   );

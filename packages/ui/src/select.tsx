@@ -73,8 +73,11 @@ export function Select({
           className={cn(
             inputBase,
             inputFocus,
-            'w-full appearance-none pr-9 cursor-pointer',
+            'w-full appearance-none cursor-pointer',
             inputSizes[size],
+            // Directional padding must follow the size shorthand — tailwind-merge
+            // drops whichever comes first, so pr-9 before px-* never reaches the DOM.
+            'pr-9',
             icon ? 'pl-9' : 'pl-4',
             error && 'border-danger',
           )}

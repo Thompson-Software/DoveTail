@@ -111,8 +111,12 @@ const config: Config = {
     announcementBar: {
       id: 'dovetail-launch',
       content: `Now with blocks, templates &amp; agent skills — MIT licensed, free forever. <a href="${baseUrl}docs/intro" style="font-weight:600">Read the docs →</a>`,
-      backgroundColor: '#1c1917',
-      textColor: '#fafaf9',
+      // Token references, not literals: a fixed #1c1917 exactly matches the
+      // dark frame surface (--dt-surface), so the bar merged into the shell
+      // and erased the card's rounded-corner structure. accent-strong is the
+      // same deep ember in both themes and collides with nothing.
+      backgroundColor: 'var(--dt-accent-strong)',
+      textColor: 'var(--dt-accent-strong-fg)',
       isCloseable: true,
     },
     colorMode: {

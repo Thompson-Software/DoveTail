@@ -19,7 +19,7 @@ import {CompareSlider} from '@dovetail/ui';
     </div>
   }
   after={
-    <div className="flex h-48 items-center justify-center bg-accent-soft">
+    <div className="flex h-48 items-center justify-center bg-accent-soft-solid">
       <span className="text-sm font-medium text-accent-text">New dashboard</span>
     </div>
   }
@@ -27,7 +27,9 @@ import {CompareSlider} from '@dovetail/ui';
 ````
 
 Images are the classic use — anything renders in the layers. The wipe works
-with plain colored panels too, which is handy for testing.
+with plain colored panels too, which is handy for testing. Use opaque
+backgrounds: a translucent layer reads through the one beneath it, which
+defeats the comparison.
 
 ## Props
 

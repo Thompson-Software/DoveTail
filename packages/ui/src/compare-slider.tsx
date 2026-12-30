@@ -98,11 +98,15 @@ export function CompareSlider({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}>
-      <div className="[&>*]:block [&_img]:block [&_img]:w-full">{before}</div>
+      {/* No display override on the layer child — forcing block here would
+          outrank the consumer's flex/grid utility in the cascade and silently
+          kill their layout (centered content collapses to the top-left and
+          both layers pile up). Images still get block + full width. */}
+      <div className="[&_img]:block [&_img]:w-full">{before}</div>
       {labelChip(beforeLabel, 'left')}
       <div
         aria-hidden="true"
-        className="absolute inset-0 [&>*]:block [&_img]:block [&_img]:w-full"
+        className="absolute inset-0 [&_img]:block [&_img]:w-full"
         style={{clipPath: `inset(0 0 0 ${current}%)`}}>
         {after}
       </div>

@@ -60,8 +60,11 @@ export function CurrencyInput({
         className={cn(
           inputBase,
           inputFocus,
-          'w-full tabular-nums pl-7',
+          'w-full tabular-nums',
           inputSizes.md,
+          // Directional padding must follow the size shorthand — tailwind-merge
+          // drops whichever comes first, so pl-7 before px-* never reaches the DOM.
+          'pl-7',
         )}
       />
     </span>

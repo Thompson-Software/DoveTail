@@ -34,6 +34,7 @@ export function CountrySelect({
     const pool = only ? COUNTRIES.filter((c) => only.includes(c.iso2)) : COUNTRIES;
     return pool.map((c) => ({
       value: c.iso2,
+      text: c.name,
       keywords: `${c.name} +${c.dial} ${c.iso2}`,
       icon: (
         <span aria-hidden="true" className="text-md leading-none">

@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import type {ReactNode} from 'react';
+import type {ReactNode, SelectHTMLAttributes} from 'react';
 import {cn} from './cn';
 import {inputBase, inputFocus} from './input-styles';
 import {Button} from './button';
@@ -65,6 +65,28 @@ const fieldCls = cn(
   inputFocus,
   'h-8 px-2 text-sm',
 );
+
+// Same construction as Select: appearance-none plus room for the chevron.
+const selectCls = cn(
+  inputBase,
+  inputFocus,
+  'h-8 appearance-none pl-2 pr-7 text-sm',
+);
+
+function DenseSelect({className, children, ...rest}: SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <span className="relative inline-flex items-center">
+      <select {...rest} className={cn(selectCls, className)}>
+        {children}
+      </select>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-1.5 flex items-center text-fg-subtle">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-3.5">
+          <path d="m4 6 4 4 4-4" />
+        </svg>
+      </span>
+    </span>
+  );
+}
 
 let counter = 0;
 const nextId = () => `rule-${++counter}`;
@@ -147,49 +169,46 @@ export function FilterBuilder({
             <span className="w-10 shrink-0 text-xs font-medium text-fg-subtle">
               {i === 0 ? 'Where' : currentLogic === 'and' ? 'and' : 'or'}
             </span>
-            <select
+            <DenseSelect
               aria-label="Field"
               value={rule.field}
-              onChange={(e) => updateRule(rule.id, {field: e.target.value})}
-              className={fieldCls}>
+              onChange={(e) => updateRule(rule.id, {field: e.target.value})}>
               {fields.map((f) => (
                 <option key={f.key} value={f.key}>
                   {f.label}
                 </option>
               ))}
-            </select>
-            <select
+            </DenseSelect>
+            <DenseSelect
               aria-label="Operator"
               value={rule.operator}
-              onChange={(e) => updateRule(rule.id, {operator: e.target.value})}
-              className={fieldCls}>
+              onChange={(e) => updateRule(rule.id, {operator: e.target.value})}>
               {operators.map((op) => (
                 <option key={op.value} value={op.value}>
                   {op.label}
                 </option>
               ))}
-            </select>
+            </DenseSelect>
             {!valueless(rule.operator) &&
               (type === 'choice' && field?.options ? (
-                <select
+                <DenseSelect
                   aria-label="Value"
                   value={rule.value}
-                  onChange={(e) => updateRule(rule.id, {value: e.target.value})}
-                  className={fieldCls}>
+                  onChange={(e) => updateRule(rule.id, {value: e.target.value})}>
                   <option value="">—</option>
                   {field.options.map((o) => (
                     <option key={o.value} value={o.value}>
                       {o.label}
                     </option>
                   ))}
-                </select>
+                </DenseSelect>
               ) : (
                 <input
                   aria-label="Value"
                   type={type === 'number' ? 'number' : type === 'date' ? 'date' : 'text'}
                   value={rule.value}
                   onChange={(e) => updateRule(rule.id, {value: e.target.value})}
-                  className={cn(fieldCls, 'min-w-28 flex-1')}
+                  className={cn(fieldCls, 'min-w-28 flex-1', type === 'number' && '[appearance:textfield] [&::-webkit-inner-spin-button]:hidden [&::-webkit-outer-spin-button]:hidden')}
                 />
               ))}
             <IconButton

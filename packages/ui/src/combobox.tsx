@@ -6,6 +6,10 @@ import {inputBase, inputFocus, inputSizes} from './input-styles';
 export interface ComboboxOption {
   value: string;
   label: ReactNode;
+  /** Plain-text form of the label — the input element cannot render JSX, so
+   *  this is what shows in the field when the option is selected, and what
+   *  filtering matches first. Required whenever label is not a string. */
+  text?: string;
   keywords?: string;
   icon?: ReactNode;
   disabled?: boolean;
@@ -43,13 +47,15 @@ export function Combobox({
   const rootRef = useRef<HTMLDivElement>(null);
   const current = value ?? internal;
 
+  const optionText = (o: ComboboxOption) => o.text ?? (typeof o.label === 'string' ? o.label : '');
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return options;
     return options.filter((o) => {
-      const label = typeof o.label === 'string' ? o.label : '';
-      return label.toLowerCase().includes(q) || o.keywords?.toLowerCase().includes(q);
+      return optionText(o).toLowerCase().includes(q) || o.keywords?.toLowerCase().includes(q);
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [options, query]);
 
   const selectedOption = options.find((o) => o.value === current);
@@ -80,7 +86,7 @@ export function Combobox({
         aria-label={ariaLabel ?? placeholder}
         disabled={disabled}
         placeholder={selectedOption ? undefined : placeholder}
-        value={open ? query : (typeof selectedOption?.label === 'string' ? selectedOption.label : '')}
+        value={open ? query : (selectedOption ? optionText(selectedOption) : '')}
         onFocus={() => setOpen(true)}
         onChange={(e) => { setQuery(e.target.value); setOpen(true); setActive(0); }}
         onKeyDown={(e) => {

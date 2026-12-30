@@ -131,10 +131,15 @@ export function EditableGrid({columns, rows, onCellEdit, className}: EditableGri
                             if (e.key === 'Enter') {
                               e.preventDefault();
                               commitEdit();
+                              // the input unmounts on commit and DOM focus would
+                              // orphan to <body> — hand it back to the cell so
+                              // arrow/tab traversal keeps working after the edit
+                              requestAnimationFrame(() => cellRef(ri, ci)?.focus());
                             }
                             if (e.key === 'Escape') {
                               e.preventDefault();
                               setEditing(null);
+                              requestAnimationFrame(() => cellRef(ri, ci)?.focus());
                             }
                             if (e.key === 'Tab') {
                               e.preventDefault();
@@ -143,7 +148,12 @@ export function EditableGrid({columns, rows, onCellEdit, className}: EditableGri
                             }
                             e.stopPropagation();
                           }}
-                          className="h-full w-full bg-surface px-2.5 text-sm text-fg outline-none ring-2 ring-inset ring-accent"
+                          // Invisible chrome pinned to the cell box: the cell's own
+                          // accent outline is the single editing indicator, so no
+                          // ring/border/background here — and absolute inset-0 instead
+                          // of h-full, because percentage heights inside table cells
+                          // resolve unreliably and let the input overflow the row.
+                          className="absolute inset-0 w-full bg-transparent px-2.5 text-sm text-fg outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:hidden [&::-webkit-outer-spin-button]:hidden"
                         />
                         {col.type === 'choice' && col.options && (
                           <datalist id={`dl-${col.key}`}>

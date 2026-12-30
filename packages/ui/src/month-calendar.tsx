@@ -35,12 +35,14 @@ export interface MonthCalendarProps {
   className?: string;
 }
 
+// Base tone tokens — bg-success/warning/info-strong do not exist (the -strong
+// suffix is only the accent/danger filled-surface pair) and generate no CSS.
 const toneDot: Record<NonNullable<CalendarEvent['tone']>, string> = {
-  accent: 'bg-accent-strong',
-  success: 'bg-success-strong',
-  warning: 'bg-warning-strong',
-  danger: 'bg-danger-strong',
-  info: 'bg-info-strong',
+  accent: 'bg-accent',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  danger: 'bg-danger',
+  info: 'bg-info',
   neutral: 'bg-fg-subtle',
 };
 

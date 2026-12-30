@@ -2,11 +2,11 @@ import {useState} from 'react';
 import type {ReactNode} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import {Button} from '@dovetail/ui';
 import ComponentBrowser from '@site/src/components/home/ComponentBrowser';
 import BlockShowcase from '@site/src/components/home/BlockShowcase';
 import {Faq, FinalCta, OpenSource, WaysIn} from '@site/src/components/home/Sections';
 import Reveal from '@site/src/components/Reveal';
+import SiteButton from '@site/src/components/SiteButton';
 import styles from './index.module.css';
 
 const COMMAND = 'npx skills add Thompson-Software/dovetail';
@@ -47,12 +47,12 @@ function Hero() {
             can build with.
           </p>
           <div className={`${styles.heroItem} ${styles.heroCtas}`} style={{animationDelay: '210ms'}}>
-            <Button size="lg" href="/docs/components/overview">
+            <SiteButton size="lg" href="/docs/components/overview">
               Browse components
-            </Button>
-            <Button size="lg" variant="secondary" href="/docs/intro">
+            </SiteButton>
+            <SiteButton size="lg" variant="secondary" href="/docs/intro">
               Read the docs
-            </Button>
+            </SiteButton>
           </div>
 
           <div className={`${styles.heroItem} ${styles.terminal}`} style={{animationDelay: '280ms'}}>

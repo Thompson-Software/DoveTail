@@ -83,17 +83,38 @@ function plain(p: Parts): string {
   }
 }
 
+// Dense embedded fields compose the canonical chrome with their own sizing
+// (sanctioned by input-styles), but native affordances must not leak through:
+// spinners hidden exactly as NumberInput hides them.
 const numInput = cn(
   inputBase,
   inputFocus,
   'w-16 px-2 py-1.5 text-center text-sm tabular-nums',
+  '[appearance:textfield] [&::-webkit-inner-spin-button]:hidden [&::-webkit-outer-spin-button]:hidden',
 );
 
+// appearance-none + room for the chevron — same construction as Select.
 const denseSelect = cn(
   inputBase,
   inputFocus,
-  'px-2 py-1.5 text-sm',
+  'appearance-none py-1.5 pl-2 pr-8 text-sm',
 );
+
+function SelectChevron() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-3.5">
+      <path d="m4 6 4 4 4-4" />
+    </svg>
+  );
+}
 
 /** Visual cron editor — pick a frequency and its fields, read the plain-language
  *  summary, and hand the five-field cron to your scheduler. Custom mode passes
@@ -153,17 +174,22 @@ export function CronBuilder({value, defaultValue, onChange, label, className}: C
               {parts.freq === 'weekly' && (
                 <>
                   <span className="text-fg-muted">on</span>
-                  <select
-                    aria-label="Day of week"
-                    value={parts.dow}
-                    onChange={(e) => commit({dow: parseInt(e.target.value, 10)})}
-                    className={denseSelect}>
-                    {DOW.map((d, i) => (
-                      <option key={d} value={i}>
-                        {d}day
-                      </option>
-                    ))}
-                  </select>
+                  <span className="relative inline-flex items-center">
+                    <select
+                      aria-label="Day of week"
+                      value={parts.dow}
+                      onChange={(e) => commit({dow: parseInt(e.target.value, 10)})}
+                      className={denseSelect}>
+                      {DOW.map((d, i) => (
+                        <option key={d} value={i}>
+                          {d}day
+                        </option>
+                      ))}
+                    </select>
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-fg-subtle">
+                      <SelectChevron />
+                    </span>
+                  </span>
                 </>
               )}
               {parts.freq === 'monthly' && (

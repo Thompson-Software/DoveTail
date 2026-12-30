@@ -1,5 +1,6 @@
 import {useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import SiteButton from '../SiteButton';
 import {
   AuthCard,
   CtaBanner,
@@ -75,10 +76,10 @@ const TABS: BlockTab[] = [
             subtitle="Pre-assembled sections and components that stay consistent from landing page to dashboard."
             actions={
               <>
-                <Button href="/docs/blocks/marketing">Start building</Button>
-                <Button href="/docs/blocks/marketing" variant="secondary">
+                <SiteButton href="/docs/blocks/marketing">Start building</SiteButton>
+                <SiteButton href="/docs/blocks/marketing" variant="secondary">
                   See the blocks
-                </Button>
+                </SiteButton>
               </>
             }
           />
@@ -248,22 +249,22 @@ const TABS: BlockTab[] = [
             footer={
               <span className="text-sm text-fg-muted">
                 New here?{' '}
-                <a href="/docs/blocks/auth" className="font-medium text-accent-text hover:underline">
+                <Link to="/docs/blocks/auth" className="font-medium text-accent-text hover:underline">
                   Create an account
-                </a>
+                </Link>
               </span>
             }>
             <div className="flex flex-col gap-4">
               <Input label="Email" type="email" placeholder="you@company.com" />
               <Input label="Password" type="password" placeholder="••••••••" />
               <div className="flex items-center justify-between">
-                <a href="/docs/blocks/auth" className="py-1 text-sm font-medium text-accent-text hover:underline">
+                <Link to="/docs/blocks/auth" className="py-1 text-sm font-medium text-accent-text hover:underline">
                   Forgot password?
-                </a>
+                </Link>
               </div>
-              <Button className="w-full" href="/docs/blocks/auth">
+              <SiteButton className="w-full" href="/docs/blocks/auth">
                 Sign in
-              </Button>
+              </SiteButton>
             </div>
           </AuthCard>
         </div>
