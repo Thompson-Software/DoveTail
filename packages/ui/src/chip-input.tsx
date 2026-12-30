@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import type {KeyboardEvent} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocusWithin} from './input-styles';
 
 export interface ChipInputProps {
   value?: string[];
@@ -58,8 +59,9 @@ export function ChipInput({
   return (
     <div
       className={cn(
-        'flex min-h-10 w-full max-w-md cursor-text flex-wrap items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1.5',
-        'focus-within:ring-2 focus-within:ring-accent transition-shadow',
+        inputBase,
+        inputFocusWithin,
+        'flex min-h-10 w-full max-w-md cursor-text flex-wrap items-center gap-1.5 px-2.5 py-1.5',
         disabled && 'cursor-not-allowed opacity-60',
         className,
       )}

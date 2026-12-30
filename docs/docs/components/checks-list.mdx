@@ -1,0 +1,36 @@
+---
+title: Checks list
+---
+
+Preflight and test rows — queued, running, passed, failed — with blocking vs advisory
+severity surfaced on failures. The run's gate: a failed *blocking* check stops it, an
+advisory one just gets noted.
+
+## Usage
+
+````jsx live
+import {ChecksList} from '@dovetail/ui';
+
+<ChecksList
+  title="Preflight — 3 of 5 passed"
+  checks={[
+    {id: '1', label: 'Typecheck', detail: 'tsc --noEmit', status: 'passed'},
+    {id: '2', label: 'Unit tests', detail: '214 passed, 0 failed', status: 'passed'},
+    {id: '3', label: 'Lint', detail: 'eslint src/', status: 'running'},
+    {id: '4', label: 'Build', detail: 'vite build', status: 'queued'},
+    {id: '5', label: 'Bundle size budget', detail: 'main.js grew 4.1kb', status: 'failed', blocking: false},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checks` | `CheckItem[]` | — | `{id, label, detail?, status?, blocking?}` |
+| `title` | `ReactNode` | — | Heading — a live summary works well |
+| `className` | `string` | — | Merged last — overrides win |
+
+`CheckStatus` is `'queued' | 'running' | 'passed' | 'failed'`. Failed rows show a
+**Blocking** badge when `blocking` is set, **Advisory** otherwise. Source:
+`packages/ui/src/checks-list.tsx`.

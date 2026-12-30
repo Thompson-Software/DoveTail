@@ -2,8 +2,9 @@
 title: Upload queue
 ---
 
-In-flight upload list — progress bars, error states with retry, byte formatting. Pair with
-FileUpload which hands you the files.
+In-flight uploads grouped in one scrollable box — hairline-divided rows, progress as an
+ambient wash behind each row, error states with retry, byte formatting. Caps at five rows
+and scrolls past that. Pair with FileUpload which hands you the files.
 
 ## Usage
 
@@ -16,6 +17,9 @@ import {UploadQueue} from '@dovetail/ui';
     {id: '2', name: 'hero-video.mp4', size: 48000000, progress: 62},
     {id: '3', name: 'logo-final-v9.svg', size: 84000, progress: -1, error: 'Network error'},
     {id: '4', name: 'screenshots.zip', size: 12000000},
+    {id: '5', name: 'keynote-deck.key', size: 31000000, progress: 34},
+    {id: '6', name: 'user-interviews.mov', size: 204000000, progress: 8},
+    {id: '7', name: 'type-specimen.sketch', size: 5600000},
   ]}
   onRemove={() => {}}
   onRetry={() => {}}

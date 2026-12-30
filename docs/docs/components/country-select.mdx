@@ -1,0 +1,54 @@
+---
+title: Country select
+---
+
+A country combobox with baked-in ISO data — flag glyphs, dial codes as search
+keywords, selection by alpha-2 code. No runtime fetches, no moment-sized
+dependency: the reference table ships in the component.
+
+## Usage
+
+````jsx live
+import {CountrySelect} from '@dovetail/ui';
+
+<CountrySelect className="w-72" defaultValue="US" />
+````
+
+Type `+44`, a name, or an ISO code — all three hit. Restrict the pool for
+region-limited products:
+
+````jsx live noInline
+import {useState} from 'react';
+import {CountrySelect} from '@dovetail/ui';
+
+function Demo() {
+  const [country, setCountry] = useState('PT');
+  return (
+    <div className="flex flex-col gap-3">
+      <CountrySelect
+        className="w-72"
+        only={['PT', 'ES', 'FR', 'IT', 'GR']}
+        value={country}
+        onChange={setCountry}
+      />
+      <span className="text-sm text-fg-muted">Shipping to {country}</span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Controlled ISO alpha-2 code |
+| `defaultValue` | `string` | — | Uncontrolled initial code |
+| `onChange` | `(iso2: string) => void` | — | |
+| `placeholder` | `string` | Country… | Empty trigger copy |
+| `only` | `string[]` | all | Restrict to these ISO codes |
+| `disabled` | `boolean` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/country-select.tsx`. For phone entry with a dial prefix,
+see [Phone input](./phone-input).

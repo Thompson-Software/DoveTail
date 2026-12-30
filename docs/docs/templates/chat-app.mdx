@@ -1,0 +1,26 @@
+---
+title: Chat app
+sidebar_position: 17
+---
+
+import {ChatAppPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+The conversation template — conversation sidebar, message thread, composer with streaming states. Sending a message runs the full loop: your message appends, the thinking indicator shows, a reply streams in. Swap the sim for your model call and keep everything else.
+
+<TemplateFrame url="acme.test/chat">
+  <ChatAppPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `ConversationList`, `ChatMessage`, `PromptInput`, `ThinkingIndicator`, `ChatFeedback`, `ScrollAnchor`
+
+## Source
+
+`packages/templates/src/chat-app.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/chat-app.tsx).
+
+Props: `className`. Scroll behavior is real: new messages pin to the bottom
+only while you are already there — scroll up and the jump pill appears instead
+of yanking you back down.

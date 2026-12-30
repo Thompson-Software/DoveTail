@@ -1,0 +1,38 @@
+---
+title: Testimonials
+position: 5
+---
+
+import {Testimonials} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+Quote cards with avatar, name, and role — social proof for landing pages.
+`columns` adapts 1 → 2 → 3.
+
+````jsx live
+import {Testimonials} from '@dovetail/blocks';
+
+<Testimonials
+  title="Loved by teams who ship"
+  items={[
+    {
+      quote: 'We replaced three internal libraries with Dovetail blocks. Reviews that used to take days now take minutes.',
+      name: 'Charlie Bradbury',
+      role: 'Design Lead, Northwind',
+    },
+    {
+      quote: 'The token layer means our marketing site and app finally look like the same product.',
+      name: 'Kevin Tran',
+      role: 'Founder, Acme Corp',
+    },
+    {
+      quote: 'Our agent builds entire pages from the skills. The check step catches what review used to.',
+      name: 'Jody Mills',
+      role: 'Staff Engineer, Globex',
+    },
+  ]}
+/>
+````
+
+Source: `packages/blocks/src/testimonials.tsx`.

@@ -1,0 +1,43 @@
+---
+title: Donut chart
+---
+
+Part-to-whole ring with a center metric slot and a color-dot legend. Segment colors
+come from `--dt-series-*` unless overridden. Values arrive as props; nothing fetches.
+
+## Usage
+
+````jsx live
+import {DonutChart} from '@dovetail/ui';
+
+<DonutChart
+  size={190}
+  centerValue="68%"
+  centerLabel="of quota used"
+  segments={[
+    {label: 'API calls', value: 68},
+    {label: 'Storage', value: 14},
+    {label: 'Bandwidth', value: 9},
+    {label: 'Other', value: 5},
+  ]}
+/>
+````
+
+Hover a segment — the tooltip shows its share of the total. The center slot is pure
+layout: pass any `ReactNode` for `centerValue`/`centerLabel`.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `segments` | `DonutSegment[]` | — | `{label, value, color?}` |
+| `size` | `number` | `180` | Diameter in px |
+| `thickness` | `number` | `26` | Ring thickness in px |
+| `centerValue` / `centerLabel` | `ReactNode` | — | Center metric slot |
+| `legend` | `boolean` | `true` | Color-dot legend |
+| `tooltip` | `boolean` | `true` | Hover readout |
+| `formatValue` | `(v) => string` | compact | Value formatter |
+| `label` | `string` | — | Accessible summary |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/donut-chart.tsx`.

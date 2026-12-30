@@ -1,0 +1,57 @@
+---
+title: Color picker
+---
+
+A swatch grid plus a hex field — for picking accent colors, tag hues, chart overrides,
+anything consumer-side. The default palette is built from dovetail's own tokens, so
+picking from it never leaves the system. Custom hexes are welcome too.
+
+## Usage
+
+````jsx live
+import {ColorPicker} from '@dovetail/ui';
+
+<ColorPicker label="Label color" className="w-64" />
+````
+
+## Custom palette and values
+
+Values are plain strings — hex for painting, `var(--dt-*)` references for tokens.
+The freeform field accepts `#rgb`, `#rrggbb`, and `#rrggbbaa`.
+
+````jsx live noInline
+import {useState} from 'react';
+import {ColorPicker} from '@dovetail/ui';
+
+function Demo() {
+  const [color, setColor] = useState('var(--dt-series-3)');
+  return (
+    <div className="flex items-start gap-6">
+      <ColorPicker
+        className="w-64"
+        colors={['#f43f5e', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#8b5cf6']}
+        value={color}
+        onChange={setColor}
+      />
+      <div className="flex flex-col items-center gap-1.5">
+        <span className="size-12 rounded-lg border border-border" style={{background: color}} />
+        <code className="text-xs text-fg-muted">{color || 'none'}</code>
+      </div>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Controlled color — hex or token reference |
+| `defaultValue` | `string` | — | Uncontrolled initial color |
+| `onChange` | `(color: string) => void` | — | Swatch click or valid hex entry |
+| `colors` | `string[]` | token palette | Swatches — hexes or `var()` references |
+| `label` | `ReactNode` | — | Field label above the control |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/color-picker.tsx`.

@@ -1,0 +1,25 @@
+---
+title: Profile page
+sidebar_position: 14
+---
+
+import {ProfilePage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+User profile — banner and identity header, inline-editable name and bio, preference switches.
+
+<TemplateFrame url="acme.test/profile">
+  <ProfilePage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `ProfileHeader`, `InlineEdit`, `SettingsRow`, `Switch`, `Avatar`, `Button`
+
+## Source
+
+`packages/templates/src/profile-page.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/profile-page.tsx).
+
+Props: `className`. Identity fields edit in place; everything else uses
+explicit controls — that division is the design.

@@ -1,0 +1,36 @@
+---
+title: Rate limits
+---
+
+API quota meters — [Usage meter](./usage-meter) rows with window and reset context,
+for settings pages and developer dashboards. Values arrive as props; the component
+renders state, it does not poll your usage endpoint.
+
+## Usage
+
+````jsx live
+import {RateLimits} from '@dovetail/ui';
+
+<RateLimits
+  className="w-full max-w-md"
+  title="API usage"
+  quotas={[
+    {label: 'Requests', used: 820, limit: 1000, window: 'per minute', resetsIn: 'resets in 42s'},
+    {label: 'Tokens', used: 184200, limit: 250000, window: 'this month', resetsIn: 'resets Feb 1'},
+    {label: 'Concurrent sessions', used: 3, limit: 10},
+  ]}
+/>
+````
+
+The meter tone shifts with consumption — calm at low usage, amber approaching the
+ceiling, red at the wall.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `quotas` | `RateLimitQuota[]` | — | `{label, used, limit, window?, resetsIn?}` |
+| `title` | `ReactNode` | — | Card heading |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/rate-limits.tsx`.

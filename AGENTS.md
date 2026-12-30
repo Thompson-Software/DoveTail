@@ -11,19 +11,25 @@ blocks/templates, icons, agent skills, and a Docusaurus docs site on GitHub Page
   `npx skills add Thompson-Software/dovetail` or copy into `.devin/skills/` etc.
 - `packages/tokens/` — `@dovetail/tokens`: the `--dt-*` CSS variables + Tailwind v4 `@theme`
   mapping. **This is the contract** — components and docs consume it, never hardcode values.
-- `packages/ui/` — React components (106 modules: the 20 originals plus overlays — Dialog,
+- `packages/ui/` — React components (166 modules: the 20 originals plus overlays — Dialog,
   Tooltip, Popover, DropdownMenu, CommandPalette, Toast, Drawer, Lightbox…, actions — IconButton,
   SplitButton, CopyButton, Kbd…, choice — SegmentedControl, Slider, Combobox, Rating…, navigation —
   SidebarNav, TreeView, Stepper…, feedback — AlertBanner, EmptyState, UsageMeter…, data display —
-  StatCard, Sparkline, JsonViewer…, developer — InstallCommand, EnvVars…): plain TS + Tailwind v4
+  StatCard, Sparkline, JsonViewer…, developer — InstallCommand, EnvVars…, conversation interfaces — PromptInput, ChatMessage, ThinkingIndicator, Citation, ConversationList…, agent supervision — ToolCall, RunCard, TraceWaterfall, AgentInbox…, dataviz — LineChart, BarChart, DonutChart…)): plain TS + Tailwind v4
   classes resolving only `--dt-*` tokens.
   Deps install per-package (`npm --prefix packages/ui install`); docs alias `@dovetail/ui` →
   `packages/ui/src` via the local plugin in `docs/docusaurus.config.ts`.
-- `packages/blocks/` — `@dovetail/blocks`: 12 assembled sections (SiteNav, Hero, Features,
-  Pricing, Footer, StatsRow, EmptyState, PageHeader, AuthCard, LogoCloud, Testimonials, CtaBanner) importing `@dovetail/ui`.
+- `packages/blocks/` — `@dovetail/blocks`: 25 assembled sections (SiteNav, Hero, Features,
+  Pricing, Footer, StatsRow, EmptyState, PageHeader, AuthCard, LogoCloud, Testimonials, CtaBanner,
+  CommentThread, ActivityFeed, PricingTable, OrderTracker, NotificationPreferences, SignInOptions,
+  ChangelogEntry, WaitlistForm, ForgotPasswordForm, ResetPasswordForm,
+  VerificationForm, MfaChallengeForm,
+  MfaSetupForm) importing `@dovetail/ui`.
   Same conventions; aliased the same way in docs.
-- `packages/templates/` — `@dovetail/templates`: 9 full-page templates (MarketingLanding,
-  PricingPage, Dashboard, SettingsPage, DataTable, BlogPost, SignIn, SignUp, NotFound) plus the
+- `packages/templates/` — `@dovetail/templates`: 21 full-page templates (MarketingLanding,
+  PricingPage, Dashboard, SettingsPage, DataTable, BlogPost, SignIn, SignUp, NotFound,
+  PasswordReset, OnboardingFlow, TeamSettings, BillingSettings, ProfilePage, DocsPortal,
+  ChangelogPage, ChatApp, AgentConsole, MetricsReport, StatusPage, CheckoutPage) plus the
   shared AppShell. Aliased `@dovetail/templates` in docs.
 - `registry/` — shadcn-style registry. **Not built yet.**
 
@@ -50,6 +56,13 @@ Docs deps install with `npm --prefix docs install` (or `cd docs && npm install`)
   *aliased* to `--dt-*` so the whole site theme follows the tokens.
 - **Docs honesty.** Mark planned/unbuilt features as "planned" or "coming soon." Never document
   behavior that does not exist yet.
+- **Provenance.** Dovetail is original work. Never name another component library, design-system
+  vendor, or their products anywhere in the repo: not in commit messages, PR titles or bodies,
+  docs prose, demo UI text, component or file names, code comments, or screenshots. Comparison
+  research stays out of the repo entirely. If a component concept is inspired by something seen
+  in the wild, the inspiration ends at "this category exists" — design, implementation, naming,
+  copy, and docs are written here, against our tokens. Do not copy, fork, port, or paraphrase
+  third-party code or content.
 - **One file per component**: named exports, `<Name>Props` interface, `className` merged last
   (via `cn`), native props via `...rest`. See `skills/dovetail-components/SKILL.md`.
 - **Theming** is `.dark` class / `[data-theme]` attribute + `--dt-*` overrides only. See

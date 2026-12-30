@@ -1,0 +1,49 @@
+---
+title: Run log
+---
+
+A streaming log console — level filters with live counts, search, and a
+follow-the-tail that pauses when you scroll up and resumes at the bottom. The app feeds
+`entries`; the component renders state, it never fetches or appends on its own.
+
+## Usage
+
+````jsx live
+import {RunLog} from '@dovetail/ui';
+
+<RunLog
+  title="deploy-pipeline · run #481"
+  entries={[
+    {id: '1', time: '14:02:01', level: 'info', message: 'run started — trigger: push to main'},
+    {id: '2', time: '14:02:02', level: 'debug', message: 'resolved 42 changed files'},
+    {id: '3', time: '14:02:04', level: 'info', message: 'lint passed (0 warnings)'},
+    {id: '4', time: '14:02:09', level: 'warn', message: 'bundle size +4.1kb over budget'},
+    {id: '5', time: '14:02:11', level: 'info', message: 'building 3 targets…'},
+    {id: '6', time: '14:02:18', level: 'error', message: 'docs build failed: broken link /guides/old-api'},
+    {id: '7', time: '14:02:19', level: 'info', message: 'retrying docs build with lenient mode'},
+    {id: '8', time: '14:02:24', level: 'debug', message: 'cached 118 assets'},
+    {id: '9', time: '14:02:31', level: 'info', message: 'uploading artifacts to cdn'},
+    {id: '10', time: '14:02:33', level: 'info', message: 'smoke tests: 12/12 passed'},
+    {id: '11', time: '14:02:34', level: 'warn', message: 'rollback plan not exercised this run'},
+    {id: '12', time: '14:02:35', level: 'info', message: 'run finished in 34s — status: success'},
+  ]}
+/>
+````
+
+Toggle level chips to filter, type in the search box, and scroll up — the tail pauses
+until you're back at the bottom. Search matches text messages.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `entries` | `LogEntry[]` | — | `{id, time?, level, message}` — appends arrive as props |
+| `title` | `ReactNode` | — | Console heading |
+| `followTail` | `boolean` | `true` | Auto-scroll to newest entries |
+| `maxHeight` | `number` | `320` | Scroll area height in px |
+| `onFollowChange` | `(following: boolean) => void` | — | Tail pause/resume callback |
+| `emptyText` | `ReactNode` | No log entries | Empty state copy |
+| `className` | `string` | — | Merged last — overrides win |
+
+`LogLevel` is `'debug' | 'info' | 'warn' | 'error'`. Source:
+`packages/ui/src/run-log.tsx`.

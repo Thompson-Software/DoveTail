@@ -1,0 +1,47 @@
+---
+title: Approval request
+---
+
+A proposed agent action awaiting a human — parameters laid out for review, approve or
+deny, optional "remember for this session". The card that turns autonomy into
+supervision.
+
+## Usage
+
+````jsx live
+import {ApprovalRequest} from '@dovetail/ui';
+
+<ApprovalRequest
+  action="Rotate the production API keys"
+  requester="deploy-pipeline"
+  risk="high"
+  expiresIn="expires in 4m"
+  allowRemember
+  params={[
+    {label: 'Environment', value: 'production'},
+    {label: 'Keys', value: '3 of 3'},
+    {label: 'Downtime', value: 'none — rolling'},
+  ]}
+/>
+````
+
+Approve and Deny are live — click them. Wire `onApprove`/`onDeny` to your run's
+control channel; `pending` spins the approve button while the decision is in flight.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `action` | `ReactNode` | — | The proposed action |
+| `requester` | `ReactNode` | — | Who/what is asking |
+| `params` | `ApprovalParam[]` | — | `{label, value}` rows for review |
+| `risk` | `'low' \| 'medium' \| 'high'` | — | Severity badge |
+| `expiresIn` | `ReactNode` | — | Deadline note |
+| `allowRemember` | `boolean` | `false` | Show "remember for this session" |
+| `onRememberChange` | `(checked: boolean) => void` | — | Checkbox callback |
+| `approveLabel` / `denyLabel` | `ReactNode` | Approve / Deny | Button copy |
+| `pending` | `boolean` | `false` | Spins approve, disables both |
+| `onApprove` / `onDeny` | `() => void` | — | Decision callbacks |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/approval-request.tsx`.

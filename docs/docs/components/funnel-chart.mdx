@@ -1,0 +1,38 @@
+---
+title: Funnel chart
+---
+
+Conversion funnel — centered stage bars sized by value with conversion percentages
+between stages. Values arrive as props; nothing fetches.
+
+## Usage
+
+````jsx live
+import {FunnelChart} from '@dovetail/ui';
+
+<FunnelChart
+  stages={[
+    {label: 'Visited site', value: 12400, detail: 'last 30 days'},
+    {label: 'Signed up', value: 3100},
+    {label: 'Activated workspace', value: 1450},
+    {label: 'Invited a teammate', value: 620},
+    {label: 'Upgraded to Pro', value: 210},
+  ]}
+/>
+````
+
+Each stage shows its raw value and the conversion from the stage above it. Bars share
+one accent hue at stepping opacity — width carries the story.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `stages` | `FunnelStage[]` | — | `{label, value, detail?}` top to bottom |
+| `rowHeight` | `number` | `46` | Row height in px |
+| `showConversion` | `boolean` | `true` | % between stages |
+| `formatValue` | `(v) => string` | compact | Value formatter |
+| `labelWidth` | `number` | `140` | Label column width |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/funnel-chart.tsx`.

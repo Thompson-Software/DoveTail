@@ -1,0 +1,42 @@
+---
+title: Area chart
+---
+
+Filled line chart — a single series or stacked cumulative areas. Same axes, ticks,
+threshold, and tooltip as `LineChart`. Values arrive as props; nothing fetches.
+
+## Usage
+
+````jsx live
+import {AreaChart} from '@dovetail/ui';
+
+<AreaChart
+  height={260}
+  stacked
+  series={[
+    {name: 'Organic', data: [30, 38, 34, 46, 52, 48, 61, 58, 70, 66, 78, 84]},
+    {name: 'Referral', data: [8, 10, 12, 9, 14, 16, 13, 18, 15, 20, 17, 22]},
+    {name: 'Direct', data: [4, 6, 5, 8, 7, 9, 11, 10, 13, 12, 15, 14]},
+  ]}
+  xLabels={['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']}
+/>
+````
+
+`stacked` accumulates series bottom-up; without it, areas overlap at their own values.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `series` | `ChartSeries[]` | — | `{name?, data, color?}` |
+| `stacked` | `boolean` | `false` | Cumulative areas |
+| `xLabels` | `string[]` | — | Category labels |
+| `height` | `number` | `240` | Plot height |
+| `threshold` | `{value, label?}` | — | Dashed reference line |
+| `yTicks` | `number` | `4` | Y-axis tick count |
+| `tooltip` | `boolean` | `true` | Hover readout |
+| `formatValue` | `(v) => string` | compact | Value formatter |
+| `label` | `string` | — | Accessible summary |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/area-chart.tsx`.

@@ -1,0 +1,29 @@
+---
+title: Hero
+position: 2
+---
+
+import {Hero} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+Centered (or left-aligned) headline block with eyebrow, CTAs, and an optional visual slot.
+
+````jsx live
+import {Hero} from '@dovetail/blocks';
+import {Button} from '@dovetail/ui';
+
+<Hero
+  eyebrow="v0.1 — early access"
+  title="Interfaces that fit together"
+  subtitle="A design system of tokens, components, blocks, and templates — so every screen stays consistent and every agent builds like a designer."
+  actions={
+    <>
+      <Button>Start building</Button>
+      <Button variant="secondary">Read the docs</Button>
+    </>
+  }
+/>
+````
+
+Source: `packages/blocks/src/hero.tsx`.

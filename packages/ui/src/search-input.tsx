@@ -1,5 +1,6 @@
 import type {InputHTMLAttributes, ReactNode, Ref} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus, inputSizes} from './input-styles';
 
 export interface SearchInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
   size?: 'sm' | 'md' | 'lg';
@@ -8,10 +9,10 @@ export interface SearchInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   ref?: Ref<HTMLInputElement>;
 }
 
-const sizes = {
-  sm: 'h-8 pl-8 pr-8 text-sm',
-  md: 'h-10 pl-9 pr-9 text-md',
-  lg: 'h-12 pl-10 pr-10 text-lg',
+const iconPad = {
+  sm: 'pl-8 pr-8',
+  md: 'pl-9 pr-9',
+  lg: 'pl-10 pr-10',
 };
 
 /** Search field — leading magnifier, × clear button when there's a value. */
@@ -34,11 +35,12 @@ export function SearchInput({size = 'md', onClear, className, value, defaultValu
         defaultValue={defaultValue}
         onChange={onChange}
         className={cn(
-          'w-full rounded-md border border-border bg-surface text-fg outline-none transition-colors',
-          'placeholder:text-fg-subtle focus-visible:ring-2 focus-visible:ring-accent',
-          'disabled:cursor-not-allowed disabled:opacity-60',
+          inputBase,
+          inputFocus,
+          'w-full',
           '[&::-webkit-search-cancel-button]:hidden',
-          sizes[size],
+          inputSizes[size],
+          iconPad[size],
         )}
         {...rest}
       />

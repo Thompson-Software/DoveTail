@@ -1,0 +1,31 @@
+---
+title: PageHeader
+position: 1
+---
+
+import {PageHeader} from '@dovetail/blocks';
+
+The application-screen kit — page headers, dashboard stats, empty states, and the table to fill them with. These blocks assume an app shell (sidebar/topbar) you provide.
+
+Title, optional eyebrow (breadcrumb slot), description, and right-aligned actions.
+
+````jsx live
+import {PageHeader} from '@dovetail/blocks';
+import {Breadcrumb, Button} from '@dovetail/ui';
+
+<PageHeader
+  eyebrow={
+    <Breadcrumb items={[{label: 'Projects', href: '#'}, {label: 'Website'}]} />
+  }
+  title="Website redesign"
+  description="Q4 launch site — 12 pages, new brand system, edge-rendered."
+  actions={
+    <>
+      <Button variant="secondary" size="sm">Share</Button>
+      <Button size="sm">Edit</Button>
+    </>
+  }
+/>
+````
+
+Source: `packages/blocks/src/page-header.tsx`.

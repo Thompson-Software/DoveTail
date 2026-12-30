@@ -14,11 +14,13 @@ export interface UsageMeterProps {
   dangerAt?: number;
   /** Trailing action — upgrade link, manage button. */
   action?: ReactNode;
+  /** Number formatter for the readout — e.g. compact k-formatting. */
+  format?: (n: number) => string;
   className?: string;
 }
 
 /** Quota bar — plan usage, storage, seat counts. Color shifts near the cap. */
-export function UsageMeter({value, max, label, unit, warnAt = 70, dangerAt = 90, action, className}: UsageMeterProps) {
+export function UsageMeter({value, max, label, unit, warnAt = 70, dangerAt = 90, action, format = (n) => n.toLocaleString(), className}: UsageMeterProps) {
   const pct = Math.min(Math.round((value / max) * 100), 100);
   const tone = pct >= dangerAt ? 'danger' : pct >= warnAt ? 'warning' : 'accent';
   const barColor = {danger: 'bg-danger', warning: 'bg-warning', accent: 'bg-accent'}[tone];
@@ -30,9 +32,9 @@ export function UsageMeter({value, max, label, unit, warnAt = 70, dangerAt = 90,
         <span className="flex items-baseline gap-2">
           <span className="text-sm tabular-nums text-fg-muted">
             <span className={cn('font-semibold', tone !== 'accent' && (tone === 'danger' ? 'text-danger-text' : 'text-warning-text'))}>
-              {value.toLocaleString()}
+              {format(value)}
             </span>
-            {' / '}{max.toLocaleString()}{unit ? ` ${unit}` : ''}
+            {' / '}{format(max)}{unit ? ` ${unit}` : ''}
           </span>
           {action}
         </span>

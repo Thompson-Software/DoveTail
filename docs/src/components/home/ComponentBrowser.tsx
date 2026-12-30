@@ -1,5 +1,6 @@
 import {useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import SiteButton from '../SiteButton';
 import {
   Accordion,
   AccordionItem,
@@ -134,7 +135,7 @@ const COMPONENTS: ComponentEntry[] = [
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Button size="lg">Large</Button>
           <Button loading>Loading</Button>
-          <Button href="/docs/components/button" variant="secondary">As link</Button>
+          <SiteButton href="/docs/components/button" variant="secondary">As link</SiteButton>
         </div>
       </div>
     ),

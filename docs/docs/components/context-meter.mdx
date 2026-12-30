@@ -1,0 +1,31 @@
+---
+title: Context meter
+---
+
+Context-window fill for an assistant session — a UsageMeter specialized for tokens, with
+compact k-formatted numbers and tones tuned for windows: warning at 60%, danger at 85%.
+Composition, not a fork — all meter behavior lives in UsageMeter.
+
+## Usage
+
+````jsx live
+import {ContextMeter} from '@dovetail/ui';
+
+<div className="flex flex-col gap-5">
+  <ContextMeter value={42000} max={200000} label="GPT-class · 200k window" />
+  <ContextMeter value={151000} max={200000} label="200k window" />
+  <ContextMeter value={186000} max={200000} label="200k window" />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | Tokens in the window (required) |
+| `max` | `number` | — | Window size in tokens (required) |
+| `label` | `ReactNode` | Context | Meter label |
+| `action` | `ReactNode` | — | Trailing slot — a compact control, upgrade link |
+
+The window fills as the conversation grows — pair with a summarize-or-compact action in the
+`action` slot when it approaches danger.

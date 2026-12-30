@@ -1,0 +1,48 @@
+---
+title: Conversation list
+---
+
+Chat history for a sidebar — grouped sections, an active item, and hover actions for inline
+rename and delete. Items cluster under their group label in first-seen order.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {ConversationList} from '@dovetail/ui';
+
+function Demo() {
+  const [items, setItems] = useState([
+    {id: '1', title: 'Design token questions', group: 'Today'},
+    {id: '2', title: 'Launch plan draft', group: 'Today'},
+    {id: '3', title: 'Invoice follow-up email', group: 'Yesterday'},
+    {id: '4', title: 'Refactoring ideas', group: 'Older'},
+    {id: '5', title: 'Holiday planning', group: 'Older'},
+  ]);
+  const [active, setActive] = useState('1');
+  return (
+    <div className="w-64 rounded-lg border border-border bg-surface p-2">
+      <ConversationList
+        items={items}
+        activeId={active}
+        onSelect={setActive}
+        onRename={(id, title) => setItems(items.map((i) => (i.id === id ? {...i, title} : i)))}
+        onDelete={(id) => setItems(items.filter((i) => i.id !== id))}
+      />
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `ConversationItem[]` | — | `{id, title, group?}` (required) |
+| `activeId` | `string` | — | Highlighted conversation |
+| `onSelect` | `(id: string) => void` | — | Item clicked |
+| `onRename` | `(id, title) => void` | — | Enables the rename action |
+| `onDelete` | `(id) => void` | — | Enables the delete action |
+
+Rename commits on Enter or blur, cancels on Escape. Omit both callbacks for a read-only list.

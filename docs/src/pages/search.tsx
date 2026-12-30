@@ -3,7 +3,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import {Alert} from '@dovetail/ui';
+import {Alert, SearchInput} from '@dovetail/ui';
 
 interface PagefindResult {
   url: string;
@@ -110,19 +110,17 @@ export default function SearchPage() {
           Components, blocks, templates, foundations and guides — all indexed.
         </p>
 
-        <div className="relative mt-8">
-          <input
+        <div className="mt-8">
+          <SearchInput
             ref={inputRef}
-            type="search"
+            size="lg"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onClear={() => setQuery('')}
             placeholder="Try “pricing”, “tokens”, or “accordion”…"
             aria-label="Search the docs"
-            className="w-full rounded-lg border border-border bg-surface px-4 py-3 pr-16 text-md text-fg shadow-sm transition placeholder:text-fg-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
+            className="max-w-none"
           />
-          <kbd className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rounded border border-border bg-subtle px-1.5 py-0.5 font-mono text-xs text-fg-subtle">
-            ⌘K
-          </kbd>
         </div>
 
         <div className="mt-8" aria-live="polite">

@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import {Accordion, AccordionItem, Button} from '@dovetail/ui';
+import SiteButton from '../SiteButton';
 import styles from '../../pages/index.module.css';
 
 function SectionHead({
@@ -152,9 +153,9 @@ export function OpenSource() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Button href="/docs/guides/contributing" variant="secondary">
+          <SiteButton href="/docs/guides/contributing" variant="secondary">
             How to contribute
-          </Button>
+          </SiteButton>
         </div>
       </div>
     </section>
@@ -217,9 +218,9 @@ export function FinalCta() {
           free forever, and ready to copy into your project today.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button size="lg" href="/docs/components/overview">
+          <SiteButton size="lg" href="/docs/components/overview">
             Browse components
-          </Button>
+          </SiteButton>
           <Button size="lg" variant="secondary" href="https://github.com/Thompson-Software/dovetail">
             Star on GitHub
           </Button>

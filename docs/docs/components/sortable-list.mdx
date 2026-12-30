@@ -1,0 +1,44 @@
+---
+title: Sortable list
+---
+
+Drag-reorderable rows with full keyboard parity — grab the handle and drag, or
+focus it and press Space to lift, arrows to move, Space to drop, Escape to
+cancel. Screen readers hear every move through a live region. Dependency-free:
+pointer events and transforms, no HTML5 drag-and-drop quirks.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {SortableList} from '@dovetail/ui';
+
+function Demo() {
+  const [order, setOrder] = useState(['q1', 'q2', 'q3', 'q4']);
+  const items = [
+    {id: 'q1', label: 'Q1 planning doc', meta: '12 pages'},
+    {id: 'q2', label: 'Hiring pipeline review', meta: '4 candidates'},
+    {id: 'q3', label: 'Infra cost audit', meta: 'urgent'},
+    {id: 'q4', label: 'Customer feedback sweep', meta: '38 tickets'},
+  ];
+  return (
+    <div className="flex flex-col gap-3">
+      <SortableList className="w-full max-w-md" items={items} order={order} onReorder={setOrder} />
+      <code className="text-xs text-fg-muted">{order.join(' → ')}</code>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `SortableItem[]` | — | `{id, label, meta?, disabled?}` |
+| `order` | `string[]` | — | Controlled id order |
+| `defaultOrder` | `string[]` | items order | Uncontrolled initial order |
+| `onReorder` | `(order: string[]) => void` | — | Committed reorder — drag or keyboard |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/sortable-list.tsx`.

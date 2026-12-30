@@ -1,0 +1,35 @@
+---
+title: Plan steps
+---
+
+The numbered intended steps of an agent run — pending, active, done, skipped — on a
+connecting rail. States arrive as props; nothing self-advances. Strike-through marks
+finished work so the eye lands on what's next.
+
+## Usage
+
+````jsx live
+import {PlanSteps} from '@dovetail/ui';
+
+<PlanSteps
+  title="Migrate auth to the new session store"
+  steps={[
+    {id: '1', label: 'Read current session middleware', status: 'done', description: '3 files, 212 lines'},
+    {id: '2', label: 'Write migration script', status: 'done'},
+    {id: '3', label: 'Run migration on staging', status: 'active', description: 'waiting on checks…'},
+    {id: '4', label: 'Update client SDK calls', status: 'pending'},
+    {id: '5', label: 'Legacy cookie fallback', status: 'skipped', description: 'decided against'},
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `steps` | `PlanStep[]` | — | `{id, label, status?, description?}` |
+| `title` | `ReactNode` | — | Heading above the list |
+| `className` | `string` | — | Merged last — overrides win |
+
+`PlanStepStatus` is `'pending' | 'active' | 'done' | 'skipped'`. Source:
+`packages/ui/src/plan-steps.tsx`.

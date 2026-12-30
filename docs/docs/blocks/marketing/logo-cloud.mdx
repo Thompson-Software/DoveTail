@@ -1,0 +1,41 @@
+---
+title: LogoCloud
+position: 3
+---
+
+import {LogoCloud} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+Muted wordmarks that brighten on hover — for customer, press, or integration logos.
+Pass `src` for image logos (rendered at fixed height with a grayscale treatment that
+lifts on hover) or `label` for text wordmarks and custom SVG marks — mix freely in
+one row. The demo uses Docusaurus' `useBaseUrl` so the images resolve under this
+site's GitHub Pages project path; use your own asset paths in your app.
+
+````jsx live noInline
+import {LogoCloud} from '@dovetail/blocks';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+function LogoCloudDemo() {
+  const baseUrl = useBaseUrl('/');
+
+  return (
+    <LogoCloud
+      title="Powering product teams at"
+      logos={[
+        {src: `${baseUrl}img/demo-logos/aperture.svg`, alt: 'Aperture'},
+        {label: 'Vercelia'},
+        {src: `${baseUrl}img/demo-logos/boltcore.svg`, alt: 'Boltcore'},
+        {label: 'Acme Corp'},
+        {src: `${baseUrl}img/demo-logos/northloop.svg`, alt: 'Northloop'},
+        {label: 'Umbrella'},
+      ]}
+    />
+  );
+}
+
+render(<LogoCloudDemo />);
+````
+
+Source: `packages/blocks/src/logo-cloud.tsx`.

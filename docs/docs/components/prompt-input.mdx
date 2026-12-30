@@ -1,0 +1,75 @@
+---
+title: Prompt input
+---
+
+The AI chat composer — a growing multiline input with attachment chips and a footer action row.
+Enter submits, Shift+Enter adds a newline. While a response generates, the send button becomes
+a stop button.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {PromptInput} from '@dovetail/ui';
+
+function Demo() {
+  const [value, setValue] = useState('');
+  const [streaming, setStreaming] = useState(false);
+  return (
+    <PromptInput
+      value={value}
+      onChange={setValue}
+      streaming={streaming}
+      onSubmit={() => { setValue(''); setStreaming(true); setTimeout(() => setStreaming(false), 2000); }}
+      onStop={() => setStreaming(false)}
+    />
+  );
+}
+render(<Demo />);
+````
+
+## With attachments and actions
+
+The `actions` slot on the left takes attach buttons, model pickers, or mode toggles;
+attachments render as chips above the input.
+
+````jsx live noInline
+import {useState} from 'react';
+import {IconButton, PromptInput} from '@dovetail/ui';
+
+function Demo() {
+  const [files, setFiles] = useState([
+    {id: '1', name: 'quarterly-report.pdf'},
+    {id: '2', name: 'chart.png'},
+  ]);
+  return (
+    <PromptInput
+      aria-label="Ask with attachments"
+      attachments={files}
+      onRemoveAttachment={(id) => setFiles(files.filter((f) => f.id !== id))}
+      onSubmit={() => {}}
+      actions={
+        <IconButton aria-label="Attach file" size="sm"><Paperclip size={14} /></IconButton>
+      }
+    />
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value / defaultValue` | `string` | — | Controlled or uncontrolled text |
+| `onSubmit` | `(value: string) => void` | — | Enter without shift submits |
+| `streaming` | `boolean` | false | Send button becomes stop |
+| `onStop` | `() => void` | — | Stop button handler |
+| `attachments` | `PromptAttachment[]` | — | Chips above the input |
+| `onRemoveAttachment` | `(id: string) => void` | — | Shows × on each chip |
+| `actions` | `ReactNode` | — | Leading footer slot |
+| `maxRows` | `number` | 8 | Growth ceiling for the textarea |
+| `disabled` | `boolean` | false | Blocks input and send |
+
+The component never sends anything itself — wire `onSubmit` to your backend, and drive
+`streaming` from the response lifecycle.

@@ -5,7 +5,7 @@ import {cn} from './cn';
 export function Table({className, children, ...rest}: HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={cn('w-full overflow-x-auto rounded-lg border border-border', className)} {...rest}>
-      <table className="w-full border-collapse text-md">{children}</table>
+      <table className="table w-full border-collapse text-md">{children}</table>
     </div>
   );
 }

@@ -1,4 +1,5 @@
-import type {ReactNode} from 'react';
+import type {MouseEventHandler, ReactNode} from 'react';
+import {useEffect, useRef} from 'react';
 import {Avatar, Breadcrumb, cn} from '@dovetail/ui';
 import type {Crumb} from '@dovetail/ui';
 
@@ -6,6 +7,10 @@ export interface AppShellNavItem {
   label: string;
   href: string;
   active?: boolean;
+  /** Leading icon — sized ~16px, inherits the item color. */
+  icon?: ReactNode;
+  /** Click handler — compose with preventDefault for client-side navigation. */
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
 export interface AppShellProps {
@@ -21,12 +26,18 @@ export interface AppShellProps {
   topbarActions?: ReactNode;
   /** Signed-in user shown as the topbar avatar fallback. */
   userName?: string;
+  /** When this value changes, the content column scrolls back to top —
+   *  pass the active page/route key for client-side navigation. */
+  scrollResetKey?: unknown;
   children: ReactNode;
   className?: string;
 }
 
 /** Application shell — sidebar nav, top bar, scrolling content column.
- *  The sidebar hides below `md`; swap in a drawer for mobile. */
+ *  The sidebar hides below `md`; swap in a drawer for mobile.
+ *  Heights: `h-dvh` fills the viewport in a real app; `max-h-full` caps it
+ *  inside fixed-height embeds (docs frames, split panes) so the sidebar
+ *  footer stays reachable. */
 export function AppShell({
   brand = 'Acme',
   brandHref = '/',
@@ -35,11 +46,16 @@ export function AppShell({
   crumbs,
   topbarActions,
   userName = 'Dean Winchester',
+  scrollResetKey,
   children,
   className,
 }: AppShellProps) {
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    mainRef.current?.scrollTo({top: 0});
+  }, [scrollResetKey]);
   return (
-    <div className={cn('flex h-dvh overflow-hidden bg-bg text-fg', className)}>
+    <div className={cn('flex h-dvh max-h-full overflow-hidden bg-bg text-fg', className)}>
       <aside className="hidden w-52 shrink-0 flex-col border-r border-border bg-surface md:flex">
         <a
           href={brandHref}
@@ -51,13 +67,15 @@ export function AppShell({
             <a
               key={item.label}
               href={item.href}
+              onClick={item.onClick}
               aria-current={item.active ? 'page' : undefined}
               className={cn(
-                'rounded-md px-3 py-2 text-md transition',
+                'flex items-center gap-2.5 rounded-md px-3 py-2 text-md transition',
                 item.active
                   ? 'bg-accent-soft font-medium text-accent-text'
                   : 'text-fg-muted hover:bg-subtle hover:text-fg',
               )}>
+              {item.icon && <span aria-hidden="true" className="flex size-4 items-center justify-center">{item.icon}</span>}
               {item.label}
             </a>
           ))}
@@ -73,7 +91,7 @@ export function AppShell({
             <Avatar size="sm" name={userName} />
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto">{children}</main>
+        <main ref={mainRef} className="flex-1 overflow-y-auto">{children}</main>
       </div>
     </div>
   );

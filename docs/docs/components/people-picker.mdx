@@ -1,0 +1,54 @@
+---
+title: People picker
+---
+
+Assignees, invitees, watchers — an avatar-bearing multi combobox built on
+[Multi select](./multi-select). Rows show the person with their email underneath;
+chips collapse to just the name so the trigger stays compact.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {PeoplePicker} from '@dovetail/ui';
+
+const people = [
+  {id: 'dean', name: 'Dean Winchester', email: 'dean@example.com'},
+  {id: 'sam', name: 'Sam Winchester', email: 'sam@example.com'},
+  {id: 'cas', name: 'Castiel', email: 'cas@example.com'},
+  {id: 'bobby', name: 'Bobby Singer', email: 'bobby@example.com'},
+  {id: 'charlie', name: 'Charlie Bradbury', email: 'charlie@example.com'},
+];
+
+function Demo() {
+  const [assigned, setAssigned] = useState(['charlie']);
+  return (
+    <div className="flex flex-col gap-3">
+      <PeoplePicker className="w-full max-w-sm" people={people} value={assigned} onChange={setAssigned} />
+      <span className="text-sm text-fg-muted">
+        Assigned: {assigned.map((id) => people.find((p) => p.id === id)?.name).join(', ') || 'nobody'}
+      </span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+Type an email or a name — both are search keywords. People with `src` get their
+photo; everyone else gets deterministic initials.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `people` | `Person[]` | — | `{id, name, email?, src?, disabled?}` |
+| `value` | `string[]` | — | Controlled ids |
+| `defaultValue` | `string[]` | — | Uncontrolled initial ids |
+| `onChange` | `(ids: string[]) => void` | — | |
+| `placeholder` | `string` | Add people… | Empty trigger copy |
+| `emptyMessage` | `ReactNode` | No matches. | Zero-results copy |
+| `maxChips` | `number` | `3` | Chips before `+N more` |
+| `disabled` | `boolean` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/people-picker.tsx`.

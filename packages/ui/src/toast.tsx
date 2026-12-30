@@ -1,5 +1,5 @@
-import {createContext, useCallback, useContext, useEffect, useMemo, useState} from 'react';
-import type {HTMLAttributes, ReactNode, Ref} from 'react';
+import {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
+import type {HTMLAttributes, PointerEvent as ReactPointerEvent, ReactNode, Ref} from 'react';
 import {cn} from './cn';
 
 type ToastTone = 'default' | 'success' | 'warning' | 'danger' | 'info';
@@ -67,26 +67,65 @@ const toneClass: Record<ToastTone, string> = {
 export interface ToastProps extends HTMLAttributes<HTMLDivElement> {
   toast: ToastData;
   onDismiss?: () => void;
+  /** Horizontal swipe-to-dismiss — which edge direction counts as dismissal.
+   *  null disables the gesture. */
+  swipeDirection?: 'left' | 'right' | 'either' | null;
   ref?: Ref<HTMLDivElement>;
 }
 
-/** Single toast card — usually rendered by <ToastProvider>, but usable standalone. */
-export function Toast({toast, onDismiss, className, ref, ...rest}: ToastProps) {
+/** Single toast card — usually rendered by <ToastProvider>, but usable standalone.
+ *  Drag horizontally toward the edge to flick it away. */
+export function Toast({toast, onDismiss, swipeDirection = null, className, ref, ...rest}: ToastProps) {
   const tone = toast.tone ?? 'default';
+  const [dragX, setDragX] = useState(0);
+  const startX = useRef(0);
   useEffect(() => {
     if (!toast.duration) return;
     const t = setTimeout(() => onDismiss?.(), toast.duration);
     return () => clearTimeout(t);
   }, [toast.duration, onDismiss]);
 
+  const allowed = (dx: number): boolean => {
+    if (!swipeDirection) return false;
+    if (swipeDirection === 'either') return true;
+    return swipeDirection === 'left' ? dx < 0 : dx > 0;
+  };
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!swipeDirection || (e.target as HTMLElement).closest('button, a, input')) return;
+    startX.current = e.clientX;
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    setDragX(0);
+  };
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (dragX === 0 && Math.abs(e.clientX - startX.current) < 4) return;
+    if (startX.current === 0) return;
+    const dx = e.clientX - startX.current;
+    if (allowed(dx)) setDragX(dx);
+    else setDragX(0);
+  };
+  const onPointerUp = () => {
+    if (!swipeDirection) return;
+    if (Math.abs(dragX) > 72) onDismiss?.();
+    else setDragX(0);
+    startX.current = 0;
+  };
+
   return (
     <div
       ref={ref}
       role="status"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
       className={cn(
         'pointer-events-auto flex w-80 items-start gap-3 rounded-lg bg-surface p-4 shadow-overlay',
+        swipeDirection && 'touch-pan-y',
+        dragX === 0 && 'motion-safe:transition-transform motion-safe:duration-150',
         className,
       )}
+      style={dragX !== 0 ? {transform: `translateX(${dragX}px)`, opacity: Math.max(0.3, 1 - Math.abs(dragX) / 160)} : undefined}
       {...rest}>
       {tone !== 'default' && <span className={cn('flex h-5 shrink-0 items-center', toneClass[tone])}>{toneIcon[tone]}</span>}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -108,15 +147,36 @@ export function Toast({toast, onDismiss, className, ref, ...rest}: ToastProps) {
   );
 }
 
+export type ToastPosition =
+  | 'top-left' | 'top-center' | 'top-right'
+  | 'bottom-left' | 'bottom-center' | 'bottom-right';
+
 export interface ToastProviderProps {
   /** Max visible toasts — older ones dismiss. */
   limit?: number;
+  /** Where the stack anchors — default bottom-right. */
+  position?: ToastPosition;
   children: ReactNode;
 }
 
-/** Toast stack manager — fixed bottom-right, screen-reader polite region.
+const positionClasses: Record<ToastPosition, string> = {
+  'top-left': 'top-4 left-4 items-start',
+  'top-center': 'top-4 left-1/2 -translate-x-1/2 items-center',
+  'top-right': 'top-4 right-4 items-end',
+  'bottom-left': 'bottom-4 left-4 items-start',
+  'bottom-center': 'bottom-4 left-1/2 -translate-x-1/2 items-center',
+  'bottom-right': 'bottom-4 right-4 items-end',
+};
+
+function swipeFor(position: ToastPosition): ToastProps['swipeDirection'] {
+  if (position.endsWith('left')) return 'left';
+  if (position.endsWith('right')) return 'right';
+  return 'either';
+}
+
+/** Toast stack manager — positional, swipe-to-dismiss, screen-reader polite region.
  *  Wrap the app, then call useToast().toast({title: 'Saved'}). */
-export function ToastProvider({limit = 4, children}: ToastProviderProps) {
+export function ToastProvider({limit = 4, position = 'bottom-right', children}: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastData[]>([]);
 
   const dismiss = useCallback((id: string | number) => {
@@ -136,9 +196,9 @@ export function ToastProvider({limit = 4, children}: ToastProviderProps) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed bottom-4 right-4 z-toast flex flex-col items-end gap-2">
+        className={cn('pointer-events-none fixed z-toast flex flex-col gap-2', positionClasses[position])}>
         {toasts.map((t) => (
-          <Toast key={t.id} toast={t} onDismiss={() => dismiss(t.id)} />
+          <Toast key={t.id} toast={t} onDismiss={() => dismiss(t.id)} swipeDirection={swipeFor(position)} />
         ))}
       </div>
     </ToastContext.Provider>

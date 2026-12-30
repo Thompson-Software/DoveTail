@@ -1,0 +1,63 @@
+---
+title: Agent inbox
+---
+
+Everything blocked on a person — urgency-ordered, answerable in the row. Each item's
+`actions` slot carries its own controls: approve buttons, a reply field, a link. Sort
+order is the consumer's job; pass items most-urgent first.
+
+## Usage
+
+````jsx live
+import {AgentInbox, Button} from '@dovetail/ui';
+
+<AgentInbox
+  title="3 runs need you"
+  items={[
+    {
+      id: '1',
+      title: 'Approve production key rotation',
+      detail: 'deploy-pipeline wants to rotate 3 API keys — zero-downtime rolling',
+      agent: 'deploy-pipeline',
+      urgency: 'critical',
+      time: '2m ago',
+      actions: (
+        <>
+          <Button size="sm" variant="secondary">Deny</Button>
+          <Button size="sm">Approve</Button>
+        </>
+      ),
+    },
+    {
+      id: '2',
+      title: 'Choose cache consistency',
+      detail: 'refactor-bot paused at a checkpoint — strict reads or 5s TTL?',
+      agent: 'refactor-bot',
+      urgency: 'high',
+      time: '18m ago',
+      actions: <Button size="sm" variant="secondary">Answer</Button>,
+    },
+    {
+      id: '3',
+      title: 'Review generated changelog entry',
+      detail: 'release-notes drafted for v2.14 — approve before publish',
+      agent: 'docs-scribe',
+      urgency: 'normal',
+      time: '1h ago',
+      actions: <Button size="sm" variant="ghost">Review</Button>,
+    },
+  ]}
+/>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `InboxItem[]` | — | `{id, title, detail?, agent?, urgency?, time?, actions?}` |
+| `title` | `ReactNode` | — | Heading — a live count works well |
+| `emptyTitle` / `emptyDescription` | `ReactNode` | sensible defaults | Empty state copy |
+| `className` | `string` | — | Merged last — overrides win |
+
+`InboxUrgency` is `'low' | 'normal' | 'high' | 'critical'`. Source:
+`packages/ui/src/agent-inbox.tsx`.

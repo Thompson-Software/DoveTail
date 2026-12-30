@@ -1,0 +1,47 @@
+---
+title: Pricing
+position: 6
+---
+
+import {Pricing} from '@dovetail/blocks';
+
+The marketing page kit — navigation, hero, logo cloud, feature grid, testimonials, pricing, CTA band, and footer composed from `@dovetail/blocks`. Each block is a single owned file; the playgrounds below render the real components.
+
+Tier cards with a highlighted "popular" treatment — accent border, deeper shadow, and a
+slight lift on desktop. CTAs render as links when `href` is set.
+
+````jsx live
+import {Pricing} from '@dovetail/blocks';
+
+<Pricing
+  title="Simple pricing"
+  tiers={[
+    {
+      name: 'Starter',
+      price: '$0',
+      period: '/mo',
+      description: 'For side projects and learning.',
+      features: ['All components', 'Community support', 'MIT license'],
+      cta: {label: 'Start free', href: '#'},
+    },
+    {
+      name: 'Team',
+      price: '$12',
+      period: '/seat/mo',
+      description: 'For product teams shipping daily.',
+      features: ['Everything in Starter', 'Priority support', 'Private Discord'],
+      cta: {label: 'Start trial', href: '#'},
+      highlighted: true,
+    },
+    {
+      name: 'Enterprise',
+      price: 'Custom',
+      description: 'For organizations at scale.',
+      features: ['SSO & audit logs', 'Dedicated support', 'Custom tokens'],
+      cta: {label: 'Contact sales', href: '#'},
+    },
+  ]}
+/>
+````
+
+Source: `packages/blocks/src/pricing.tsx`.

@@ -1,0 +1,25 @@
+---
+title: Metrics report
+sidebar_position: 19
+---
+
+import {MetricsReportPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+Chart-heavy analytics — KPI stat row, signup trends, plan composition, usage intensity heatmap. Every number is dummy data shaped like real telemetry.
+
+<TemplateFrame url="acme.test/reports/december">
+  <MetricsReportPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `StatCard`, `AreaChart`, `BarChart`, `DonutChart`, `ActivityHeatmap`
+
+## Source
+
+`packages/templates/src/metrics-report.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/metrics-report.tsx).
+
+Props: `className`. Charts share the categorical series palette — the token
+contract doing its job across four chart types.

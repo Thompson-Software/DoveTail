@@ -1,0 +1,56 @@
+---
+title: Card input
+---
+
+Payment card entry — number, expiry, CVC in one composite control. Brand detection
+from leading digits (Visa, Mastercard, Amex, Discover, UnionPay) drives formatting:
+Amex gets its 4-6-5 grouping and a 4-digit CVC, everyone else groups in fours.
+Formatting UI only — this component never touches a payment API.
+
+## Usage
+
+````jsx live
+import {CardInput} from '@dovetail/ui';
+
+<CardInput label="Payment method" className="w-full max-w-sm" />
+````
+
+Try `4242…` for Visa, `5555…` for Mastercard, `3782…` for Amex — the brand chip
+updates as you type, and focus auto-advances number → expiry → CVC when each segment
+is full.
+
+## Controlled
+
+````jsx live noInline
+import {useState} from 'react';
+import {CardInput} from '@dovetail/ui';
+
+function Demo() {
+  const [card, setCard] = useState({number: '', expiry: '', cvc: ''});
+  const [brand, setBrand] = useState(null);
+  return (
+    <div className="flex flex-col gap-3">
+      <CardInput className="w-full max-w-sm" value={card} onChange={setCard} onBrand={setBrand} />
+      <span className="text-sm text-fg-muted">
+        Brand: {brand ?? 'unknown'} · last digits: {card.number.slice(-4) || '—'}
+      </span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `CardValue` | — | Controlled `{number, expiry, cvc}` — digits only |
+| `defaultValue` | `CardValue` | — | Uncontrolled initial value |
+| `onChange` | `(value: CardValue) => void` | — | |
+| `onBrand` | `(brand: CardBrand \| null) => void` | — | Fires only when detection changes |
+| `label` | `ReactNode` | — | Field label above the control |
+| `disabled` | `boolean` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+`detectCardBrand(digits)` is exported standalone if you need detection without the
+UI. Source: `packages/ui/src/card-input.tsx`.

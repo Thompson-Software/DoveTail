@@ -1,0 +1,40 @@
+---
+title: Human checkpoint
+---
+
+The paused-run card — what happened so far, the one decision needed, a choice input,
+and resume. Blocks the run until a person answers; option cards make the choice
+explicit instead of a free-text reply.
+
+## Usage
+
+````jsx live
+import {HumanCheckpoint} from '@dovetail/ui';
+
+<HumanCheckpoint
+  summary="The agent refactored 4 files and all checks pass. One judgment call remains before it continues."
+  question="The new cache layer changes read-after-write behavior. Proceed?"
+  options={[
+    {value: 'strict', label: 'Keep strict consistency', description: 'Reads always see writes — slower, safer'},
+    {value: 'ttl', label: 'Allow 5s TTL', description: 'Faster reads, brief staleness window'},
+  ]}
+/>
+````
+
+Pick an option and hit **Resume run** — both are live in the demo. `onResume` receives
+the selected value (or `undefined` when no options are given). Source:
+`packages/ui/src/human-checkpoint.tsx`.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | Paused — needs you | Heading |
+| `summary` | `ReactNode` | — | What happened so far |
+| `question` | `ReactNode` | — | The decision needed |
+| `options` | `CheckpointOption[]` | — | `{value, label, description?}` choice cards |
+| `resumeLabel` | `ReactNode` | Resume run | Button copy |
+| `pending` | `boolean` | `false` | Spins resume, disables choices |
+| `onSelect` | `(value: string) => void` | — | Fired on option pick |
+| `onResume` | `(value?: string) => void` | — | Receives the selection |
+| `className` | `string` | — | Merged last — overrides win |

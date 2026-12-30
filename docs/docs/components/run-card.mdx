@@ -1,0 +1,69 @@
+---
+title: Run card
+---
+
+One agent run end to end — status, duration, cost, step count — expanding into its
+tool calls. Compose `ToolCall` rows (or anything) as children for the expanded body.
+
+## Usage
+
+````jsx live noInline
+import {RunCard, ToolCall} from '@dovetail/ui';
+import {Search, Zap, Check} from 'lucide-react';
+
+function Demo() {
+  return (
+    <RunCard
+      title="Audit auth middleware for race conditions"
+      agent="sentinel-2"
+      status="done"
+      duration="1m 24s"
+      cost="$0.12"
+      steps={3}
+      defaultOpen
+    >
+      <ToolCall
+        icon={<Search size={16} />}
+        name="search_code"
+        summary={'"session" in src/middleware'}
+        status="done"
+        duration="0.4s"
+        input={'{"pattern": "session", "path": "src/middleware"}'}
+        output={'{"files": ["session.ts", "guard.tsx"]}'}
+      />
+      <ToolCall
+        icon={<Zap size={16} />}
+        name="read_file"
+        summary="src/middleware/session.ts"
+        status="done"
+        duration="0.2s"
+      />
+      <ToolCall
+        icon={<Check size={16} />}
+        name="report_finding"
+        summary="1 race condition, severity: medium"
+        status="done"
+        duration="0.6s"
+      />
+    </RunCard>
+  );
+}
+
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Run title — task or prompt summary |
+| `status` | `'queued' \| 'running' \| 'done' \| 'error' \| 'cancelled'` | done | Run state |
+| `agent` | `ReactNode` | — | Which agent or pipeline |
+| `duration` / `cost` | `ReactNode` | — | Wall-clock and spend |
+| `steps` | `number` | — | Tool calls / steps taken |
+| `children` | `ReactNode` | — | Expanded body — `ToolCall` rows fit naturally |
+| `defaultOpen` | `boolean` | `false` | Initially expanded |
+| `onToggle` | `(open: boolean) => void` | — | Fired on expand/collapse |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/run-card.tsx`.

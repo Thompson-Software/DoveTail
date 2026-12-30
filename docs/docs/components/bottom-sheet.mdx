@@ -1,0 +1,91 @@
+---
+title: Bottom sheet
+---
+
+The mobile-first action surface — anchors to the bottom edge, locks the body scroll,
+dismisses on Escape, backdrop tap, or a flick of the drag handle. The handle follows
+your finger and commits the dismissal past 40% of the sheet's height; anything less
+springs back.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {BottomSheet, Button} from '@dovetail/ui';
+
+function Demo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <Button size="sm" onClick={() => setOpen(true)}>Open sheet</Button>
+      <BottomSheet open={open} onOpenChange={setOpen} title="Move to…" height={0.5}>
+        <ul className="flex flex-col divide-y divide-border-soft">
+          {['Inbox', 'Projects', 'Someday', 'Archive'].map((dest) => (
+            <li key={dest}>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="w-full cursor-pointer px-1 py-3 text-left text-md text-fg transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                {dest}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </BottomSheet>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+Grab the pill at the top and pull down — or tap the dimmed backdrop. On desktop the
+sheet is fully usable with keyboard: Escape closes.
+
+## With a footer
+
+````jsx live noInline
+import {useState} from 'react';
+import {BottomSheet, Button} from '@dovetail/ui';
+
+function Demo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <Button size="sm" variant="danger" onClick={() => setOpen(true)}>Delete…</Button>
+      <BottomSheet
+        open={open}
+        onOpenChange={setOpen}
+        swipeDismiss={false}
+        title="Delete this notebook?"
+        height={0.38}
+        footer={
+          <div className="flex justify-end gap-2">
+            <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="danger" size="sm" onClick={() => setOpen(false)}>Delete</Button>
+          </div>
+        }>
+        <p className="text-sm text-fg-muted">
+          42 notes inside will move to trash. This one is swipe-proof — destructive
+          surfaces should not fall away under a stray finger.
+        </p>
+      </BottomSheet>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Controlled visibility |
+| `onOpenChange` | `(open: boolean) => void` | — | Escape, backdrop, and swipe all funnel here |
+| `title` | `ReactNode` | — | Header row above the content |
+| `height` | `number` | `0.5` | Viewport-height fraction, clamped 0.25–0.92 |
+| `swipeDismiss` | `boolean` | `true` | Disable for destructively interactive content |
+| `footer` | `ReactNode` | — | Pinned bottom row |
+| `className` | `string` | — | Merged last — overrides win |
+
+For side-anchored panels and larger surfaces, see Drawer. Source:
+`packages/ui/src/bottom-sheet.tsx`.

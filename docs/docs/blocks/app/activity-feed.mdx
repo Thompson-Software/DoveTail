@@ -1,0 +1,37 @@
+---
+title: ActivityFeed
+position: 4
+---
+
+import {ActivityFeed} from '@dovetail/blocks';
+
+The application-screen kit — page headers, dashboard stats, empty states, and the table to fill them with. These blocks assume an app shell (sidebar/topbar) you provide.
+
+Actor/verb/object rows grouped under time dividers — people-centric history.
+For linear status timelines use `Timeline` instead.
+
+````jsx live
+import {ActivityFeed} from '@dovetail/blocks';
+
+<ActivityFeed
+  groups={[
+    {
+      label: 'Today',
+      items: [
+        {id: '1', actor: 'Charlie Bradbury', action: 'merged', target: 'Onboarding experiment', time: '12m ago'},
+        {id: '2', actor: 'Sam Winchester', action: 'invited 3 teammates to', target: 'Acme', time: '1h ago'},
+        {id: '3', actor: 'Dean Winchester', action: 'published', target: 'Website redesign', time: '3h ago'},
+      ],
+    },
+    {
+      label: 'Yesterday',
+      items: [
+        {id: '4', actor: 'Bobby Singer', action: 'moved', target: 'Billing migration', time: '4:12 PM'},
+        {id: '5', actor: 'Castiel', action: 'commented on', target: 'Docs refresh', time: '11:40 AM'},
+      ],
+    },
+  ]}
+/>
+````
+
+Source: `packages/blocks/src/activity-feed.tsx`.

@@ -1,0 +1,30 @@
+---
+title: Thinking indicator
+---
+
+The working-state affordance for an assistant that is busy — bouncing dots or a breathing
+label, with optional elapsed time. Reduced motion calms it to a static label.
+
+## Usage
+
+````jsx live
+import {ThinkingIndicator} from '@dovetail/ui';
+
+<div className="flex flex-col gap-4">
+  <ThinkingIndicator />
+  <ThinkingIndicator elapsed={38} />
+  <ThinkingIndicator variant="shimmer" label="Reasoning" />
+  <ThinkingIndicator variant="shimmer" label="Searching the web" elapsed={74} />
+</div>
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'dots' \| 'shimmer'` | dots | Bouncing dots or breathing label |
+| `label` | `ReactNode` | Thinking | Pass null for dots-only |
+| `elapsed` | `number` | — | Seconds, rendered as m:ss |
+
+`elapsed` is plain data — advance it from the app on whatever cadence the run uses. The
+component renders state; it does not count on its own.

@@ -1,5 +1,6 @@
 import {useId, type Ref, type TextareaHTMLAttributes} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus} from './input-styles';
 
 // `size` is omitted for the same reason as Input: native attributes win.
 export interface TextareaProps
@@ -45,11 +46,10 @@ export function Textarea({
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          'w-full resize-y rounded-md border bg-surface px-4 py-2.5 text-md text-fg',
-          'placeholder:text-fg-subtle transition motion-reduce:transition-none',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-          'disabled:cursor-not-allowed disabled:opacity-60',
-          error ? 'border-danger' : 'border-border',
+          inputBase,
+          inputFocus,
+          'w-full resize-y px-4 py-2.5 text-md',
+          error && 'border-danger',
         )}
         {...rest}
       />

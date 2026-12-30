@@ -1,0 +1,38 @@
+---
+title: MfaSetupForm
+position: 7
+---
+
+import {MfaSetupForm} from '@dovetail/blocks';
+
+Two-factor enrollment — QR/manual-secret panel plus an OTP confirmation, ending
+in a backup-codes state. `qr`, `secret`, and `backupCodes` are slots because all
+three are server-generated. Presentational: `onVerify` wires your enroll API.
+
+````jsx live noInline
+import {AuthCard, MfaSetupForm} from '@dovetail/blocks';
+
+function Demo() {
+  return (
+    <AuthCard
+      brand="Dovetail"
+      title="Security"
+      subtitle="Add a second layer to your account"
+    >
+      <MfaSetupForm
+        secret="JBSWY3DPEHPK3PXP"
+        backupCodes={['x7k2-9m4p', 'q3rt-8w2z', 'm5nv-1c6d', 'p9lx-4f8h', 't2bk-7j5s', 'r8qw-3n9v', 'h4md-6p2x', 'z5cv-8k1l']}
+        onVerify={(code) => console.log('enroll code:', code)}
+      />
+    </AuthCard>
+  );
+}
+
+render(<Demo />);
+````
+
+The demo is live — confirm with any 6 digits and it lands on the backup-codes
+state. The QR slot renders a placeholder glyph; consumers pass a real QR element
+via `qr`. The secret renders through `CopyField` with its copy button.
+
+Source: `packages/blocks/src/mfa-setup-form.tsx`.

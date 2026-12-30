@@ -1,0 +1,42 @@
+---
+title: Scroll anchor
+---
+
+The floating jump-to-latest pill for chat threads — appears when the user has scrolled away
+from the bottom, with an optional unread count. Positioning is yours: place it absolute
+bottom-center over the thread.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {ScrollAnchor} from '@dovetail/ui';
+
+function Demo() {
+  const [visible, setVisible] = useState(true);
+  return (
+    <div className="relative flex h-24 items-center justify-center rounded-lg border border-border bg-canvas">
+      {visible && (
+        <ScrollAnchor
+          unread={3}
+          onClick={() => setVisible(false)}
+          className="absolute bottom-3 left-1/2 -translate-x-1/2"
+        />
+      )}
+      {!visible && <span className="text-sm text-fg-subtle">Jumped to latest — the pill hides.</span>}
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `visible` | `boolean` | true | Hidden pills render nothing |
+| `unread` | `number` | — | New-message badge, caps at 99+ |
+| `onClick` | `() => void` | — | Jump to the latest message |
+
+Scroll position is the app's knowledge — IntersectionObserver on the tail of the thread is
+the usual wiring. The component renders what it is told.

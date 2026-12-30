@@ -1,0 +1,25 @@
+---
+title: Onboarding flow
+sidebar_position: 11
+---
+
+import {OnboardingFlowPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+Multi-step product setup — welcome, workspace, preferences — landing on a checklist home state. The wizard gates each step; the checklist is where onboarding continues.
+
+<TemplateFrame url="acme.test/welcome">
+  <OnboardingFlowPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `FormWizard`, `OnboardingChecklist`, `Input`, `Select`, `SegmentedControl`, `Checkbox`, `Button`
+
+## Source
+
+`packages/templates/src/onboarding-flow.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/onboarding-flow.tsx).
+
+Props: `className`. The workspace-name validation is the pattern to copy —
+a `validate` that returns the message to show.

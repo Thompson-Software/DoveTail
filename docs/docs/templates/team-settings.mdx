@@ -1,0 +1,25 @@
+---
+title: Team settings
+sidebar_position: 12
+---
+
+import {TeamSettingsPage} from '@dovetail/templates';
+import TemplateFrame from '@site/src/components/TemplateFrame';
+
+Members table with in-place role editing, pending invites that actually revoke, and a copyable invite link.
+
+<TemplateFrame url="acme.test/settings/team">
+  <TeamSettingsPage />
+</TemplateFrame>
+
+## Anatomy
+
+- **Components:** `Table`, `Avatar`, `Badge`, `Select`, `InviteLink`, `Button`
+
+## Source
+
+`packages/templates/src/team-settings.tsx` —
+[view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/team-settings.tsx).
+
+Props: `className`. Roles edit through the row select — owners are
+immune, as owners tend to be.

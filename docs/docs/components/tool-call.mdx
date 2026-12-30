@@ -1,0 +1,61 @@
+---
+title: Tool call
+---
+
+One tool invocation inside an agent run — name, a one-line summary of its input, live
+status, and duration. Rows with payloads expand to reveal input and output. Status is a
+prop: the app reports `queued`/`running`/`done`/`error`; the component renders it.
+
+## Usage
+
+````jsx live
+import {ToolCall} from '@dovetail/ui';
+import {Search, Zap, Trash2} from 'lucide-react';
+
+<div className="flex flex-col gap-2">
+  <ToolCall
+    icon={<Search size={16} />}
+    name="search_docs"
+    summary={'"rate limiting" · 3 hits'}
+    status="done"
+    duration="0.8s"
+    input={'{"query": "rate limiting", "top_k": 5}'}
+    output={'{"hits": ["docs/rate-limits", "guides/throttle", "api/quotas"]}'}
+  />
+  <ToolCall
+    icon={<Zap size={16} />}
+    name="apply_patch"
+    summary="src/auth/rate-limit.ts · +24 −6"
+    status="running"
+    defaultOpen
+    input={'+  const limiter = createLimiter({window: "1m", max: 60});\n+  router.use("/api/*", limiter);'}
+  />
+  <ToolCall
+    icon={<Trash2 size={16} />}
+    name="delete_file"
+    summary="tmp/old-notes.md"
+    status="error"
+    duration="0.1s"
+    output={'Error: permission denied — path outside workspace'}
+  />
+</div>
+````
+
+String payloads render in a mono block automatically; pass JSX for richer output. Rows
+without `input`/`output` render as static summaries.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `ReactNode` | — | Tool name |
+| `icon` | `ReactNode` | — | Leading glyph |
+| `summary` | `ReactNode` | — | One-line input summary |
+| `status` | `'queued' \| 'running' \| 'done' \| 'error'` | done | Rendered state |
+| `duration` | `ReactNode` | — | Elapsed time |
+| `input` / `output` | `ReactNode` | — | Payloads shown when expanded |
+| `defaultOpen` | `boolean` | `false` | Initially expanded |
+| `onToggle` | `(open: boolean) => void` | — | Fired on expand/collapse |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/tool-call.tsx`.

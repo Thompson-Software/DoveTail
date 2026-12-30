@@ -1,0 +1,53 @@
+---
+title: Tool catalog
+---
+
+The grouped catalog of tools an agent can use — enable switches and permission notes.
+Controlled: `enabled` comes from the consumer and `onToggle` reports changes, so the
+app decides what a flip actually does (persist it, hot-reload the agent, audit it).
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {ToolCatalog} from '@dovetail/ui';
+
+const initial = [
+  {id: 'fs-read', name: 'read_file', description: 'Read a file inside the workspace', permission: 'read', enabled: true},
+  {id: 'fs-write', name: 'write_file', description: 'Create or overwrite a workspace file', permission: 'write', enabled: true},
+  {id: 'fs-delete', name: 'delete_file', description: 'Remove a workspace file', permission: 'write', enabled: false},
+  {id: 'net-fetch', name: 'fetch_url', description: 'GET a public URL', permission: 'network', enabled: true},
+  {id: 'net-post', name: 'post_webhook', description: 'Send a payload to an approved endpoint', permission: 'network', enabled: false},
+  {id: 'shell', name: 'run_command', description: 'Execute a shell command in the sandbox', permission: 'exec', enabled: false},
+];
+
+function Demo() {
+  const [tools, setTools] = useState(initial);
+  const toggle = (id, enabled) =>
+    setTools((prev) => prev.map((t) => (t.id === id ? {...t, enabled} : t)));
+
+  const groups = [
+    {label: 'Filesystem', tools: tools.filter((t) => t.id.startsWith('fs-'))},
+    {label: 'Network', tools: tools.filter((t) => t.id.startsWith('net-'))},
+    {label: 'Execution', tools: tools.filter((t) => t.id === 'shell')},
+  ];
+
+  return <ToolCatalog groups={groups} onToggle={toggle} />;
+}
+
+render(<Demo />);
+````
+
+The switches are live — flip `run_command` on and watch the permission badge stay put
+while the state changes.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `groups` | `CatalogGroup[]` | — | `{label?, tools}` — omit `label` for a flat list |
+| `tools` | `CatalogTool[]` | — | `{id, name, description?, enabled?, permission?}` |
+| `onToggle` | `(toolId, enabled) => void` | — | Reports each flip |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/tool-catalog.tsx`.

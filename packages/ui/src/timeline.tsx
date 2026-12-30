@@ -21,7 +21,7 @@ const tones: Record<NonNullable<TimelineItem['tone']>, string> = {
   success: 'border-success bg-success',
   warning: 'border-warning bg-warning',
   danger: 'border-danger bg-danger',
-  neutral: 'border-border-strong bg-border',
+  neutral: 'border-border bg-border',
 };
 
 /** Vertical activity history — connected nodes with times. */

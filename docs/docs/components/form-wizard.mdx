@@ -1,0 +1,58 @@
+---
+title: Form wizard
+---
+
+A multi-step form shell — [Stepper](./stepper) progress up top, one child per step,
+per-step validation gating the Continue button. Validation is sync by design: async
+checks belong in your submit handler, not in navigation.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {FormWizard, Input} from '@dovetail/ui';
+
+function Demo() {
+  const [name, setName] = useState('');
+  const [done, setDone] = useState(false);
+  if (done) return <p className="text-sm text-success-text">Workspace created for {name}.</p>;
+  return (
+    <FormWizard
+      className="w-full max-w-lg"
+      steps={[
+        {
+          id: 'name',
+          label: 'Name it',
+          validate: () => (name.trim() ? true : 'The workspace needs a name.'),
+        },
+        {id: 'region', label: 'Pick a region'},
+        {id: 'review', label: 'Review'},
+      ]}
+      onComplete={() => setDone(true)}>
+      <Input label="Workspace name" value={name} onChange={(e) => setName(e.target.value)} placeholder="acme" />
+      <p className="text-sm text-fg-muted">Region picker goes here — any content is fine.</p>
+      <p className="text-sm text-fg">Creating <strong>{name || '…'}</strong>. Everything look right?</p>
+    </FormWizard>
+  );
+}
+render(<Demo />);
+````
+
+Try continuing with an empty name — validation blocks with a message. Completed
+steps are clickable in the Stepper; future ones are not, because skipping past
+unvalidated state is how wizards lose trust.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `steps` | `WizardStepMeta[]` | — | `{id, label, description?, validate?}` — validate returns `true`/`false`/message |
+| `children` | `ReactNode` | — | One child per step, index-aligned |
+| `initialStep` | `number` | `0` | |
+| `onComplete` | `() => void` | — | Final-step Continue, after validation passes |
+| `completeLabel` | `ReactNode` | Complete | Final action label |
+| `continueLabel` | `ReactNode` | Continue | |
+| `backLabel` | `ReactNode` | Back | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/form-wizard.tsx`.

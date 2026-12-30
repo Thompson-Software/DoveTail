@@ -6,24 +6,77 @@ sidebar_position: 3
 import {Dashboard} from '@dovetail/templates';
 import TemplateFrame from '@site/src/components/TemplateFrame';
 
-An app dashboard — sidebar navigation, top bar with breadcrumb, page header,
-stat cards, and a project table. Scroll the frame; the sidebar and top bar
-stay pinned inside it.
+A complete multi-page workspace app — five real pages behind one sidebar,
+navigated entirely client-side. **Click the sidebar items**: Overview,
+Projects, Team, Billing, and Settings are all live compositions with working
+interactions, not screenshots. Scroll the frame; the sidebar and top bar stay
+pinned inside it.
 
 <TemplateFrame url="app.acme.test">
   <Dashboard />
 </TemplateFrame>
 
-## Anatomy
+## The five pages
 
-- **Blocks:** `AppShell` (sidebar + top bar), `PageHeader`, `StatsRow`
-- **Components:** `Avatar`, `Badge`, `Breadcrumb` (via `AppShell`), `Button`,
-  `Card`, `Table`/`THead`/`TBody`/`TR`/`TH`/`TD`
+- **Overview** — KPI cards with sparklines, a period-switched revenue chart
+  (try 7D/30D/90D), recent projects, activity and usage rail
+- **Projects** — client-side search + status filter chips with counts,
+  progress column, pagination, and a real empty state (search for something
+  that doesn't exist)
+- **Team** — member roster with role badges, a copyable invite link, and
+  pending invites you can actually revoke
+- **Billing** — current plan card, usage meters, payment method, invoice
+  history with copyable invoice ids
+- **Settings** — workspace identity forms, access switches, async save
+  feedback, and a hold-to-confirm danger zone
+
+## Multi-page architecture
+
+`dashboard.tsx` is thin: it owns the active-page state and hands each page to
+the shell. Navigation is a `useState` switch — nav items carry an `onClick`
+that prevents the default anchor behavior and updates state:
+
+```tsx
+const navItems = PAGES.map((p) => ({
+  ...p,
+  active: p.id === page,
+  onClick: (e) => {
+    e.preventDefault();
+    setPage(p.id);
+  },
+}));
+```
+
+The pages themselves — `DashboardOverview`, `DashboardProjects`,
+`DashboardTeam`, `DashboardBilling`, `DashboardSettings` — are separate
+exported components with zero knowledge of the navigation. That's the point:
+**swap the `useState` switch for your router and nothing else changes.** Each
+page file is self-contained (its own dummy data, its own local state), so you
+can copy a single page or the whole app.
+
+Two shell behaviors make client-side navigation feel real:
+
+- **`scrollResetKey`** — pass the active page id and the content column
+  scrolls back to top on every switch, like a real navigation
+- **`aria-current="page"`** — the active sidebar item is exposed to assistive
+  technology, not just styled differently
+
+## Layout behavior
+
+Each page root is a `@container`, so grids respond to the space they render
+in rather than the browser viewport: stat cards go 2-up then 4-up, and the
+table/rail rows split at `@4xl`. That's what makes the pages survive
+embedding — narrow frames, split panes, resizable layouts — without
+media-query lies. Charts use a fixed viewBox with `className="h-auto w-full"`
+so they scale fluidly at any width.
 
 ## Source
 
-`packages/templates/src/dashboard.tsx` (+ `app-shell.tsx`) —
+`packages/templates/src/dashboard.tsx` is the wiring; the pages live in
+`dashboard-overview.tsx`, `dashboard-projects.tsx`, `dashboard-team.tsx`,
+`dashboard-billing.tsx`, and `dashboard-settings.tsx` —
 [view on GitHub](https://github.com/Thompson-Software/dovetail/blob/main/packages/templates/src/dashboard.tsx).
 
-Props: `className`. The shell's `navItems`, `crumbs`, and `topbarActions` are
-where you wire your own routes and actions.
+The shell's `navItems`, `crumbs`, `topbarActions`, and `sidebarFooter` are
+where you wire your own brand and actions. Nav items take an optional `icon`
+and `onClick`.

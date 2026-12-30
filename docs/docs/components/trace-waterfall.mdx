@@ -1,0 +1,42 @@
+---
+title: Trace waterfall
+---
+
+Nested spans on a shared time axis — the trace view for an agent run. Running spans
+shimmer, finished ones settle, failures go red. Click a row to inspect it in the detail
+panel below. Pass a flattened span tree with `depth` for nesting.
+
+## Usage
+
+````jsx live
+import {TraceWaterfall} from '@dovetail/ui';
+
+<TraceWaterfall
+  spans={[
+    {id: '1', label: 'run: audit auth middleware', start: 0, duration: 8400, status: 'done', detail: '4 files read · 1 finding reported'},
+    {id: '2', label: 'plan', start: 0, duration: 900, depth: 1, status: 'done'},
+    {id: '3', label: 'search_code ×3', start: 900, duration: 1600, depth: 1, status: 'done'},
+    {id: '4', label: 'read_file session.ts', start: 2500, duration: 400, depth: 2, status: 'done'},
+    {id: '5', label: 'read_file guard.tsx', start: 2900, duration: 500, depth: 2, status: 'done'},
+    {id: '6', label: 'analyze race conditions', start: 3400, duration: 3800, depth: 1, status: 'running', detail: 'model: sentinel-2 · 12k tokens so far'},
+    {id: '7', label: 'report_finding', start: 7200, duration: 600, depth: 1, status: 'done'},
+    {id: '8', label: 'notify_slack', start: 7800, duration: 300, depth: 1, status: 'error', detail: 'Error: webhook returned 410 — channel archived'},
+  ]}
+/>
+````
+
+Click any row — the detail panel shows its status, timing, and `detail` content. The
+running span shimmers until its status prop changes.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `spans` | `TraceSpan[]` | — | `{id, label, start, duration, depth?, status?, detail?}` in ms |
+| `totalDuration` | `number` | latest span end | Time axis length in ms |
+| `selectedId` | `string` | — | Controlled selection |
+| `onSelect` | `(span \| null) => void` | — | Fired on row click |
+| `className` | `string` | — | Merged last — overrides win |
+
+`SpanStatus` is `'running' | 'done' | 'error'`. Source:
+`packages/ui/src/trace-waterfall.tsx`.

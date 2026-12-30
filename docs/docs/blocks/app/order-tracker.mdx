@@ -1,0 +1,31 @@
+---
+title: OrderTracker
+position: 6
+---
+
+import {OrderTracker} from '@dovetail/blocks';
+
+The application-screen kit — page headers, dashboard stats, empty states, and the table to fill them with. These blocks assume an app shell (sidebar/topbar) you provide.
+
+Fulfilment stepper over a carrier-event timeline — composes `Stepper` and
+`Timeline` with order meta in the header.
+
+````jsx live
+import {OrderTracker} from '@dovetail/blocks';
+
+<OrderTracker
+  orderId="#1042"
+  placed="Placed Dec 18"
+  total="$128.50"
+  current={3}
+  estimate="Arrives Thursday"
+  events={[
+    {id: '1', title: 'Out for delivery — Lebanon, KS', time: '8:14 AM', tone: 'accent'},
+    {id: '2', title: 'Arrived at regional facility', time: 'Yesterday', tone: 'neutral'},
+    {id: '3', title: 'Picked up by carrier', time: 'Dec 19', tone: 'neutral'},
+    {id: '4', title: 'Order confirmed', time: 'Dec 18', tone: 'success'},
+  ]}
+/>
+````
+
+Source: `packages/blocks/src/order-tracker.tsx`.

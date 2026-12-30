@@ -137,7 +137,7 @@
     "out": "badge",
     "classes": {
       "dt-badge": {
-        "tokens": "inline-flex items-center gap-1.5 rounded-full font-medium"
+        "tokens": "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-medium"
       },
       "dt-badge--sm": {
         "tokens": "px-1.5 py-0 text-xs"
@@ -166,7 +166,7 @@
     },
     "edits": [
       {
-        "find": "'inline-flex items-center gap-1.5 rounded-full font-medium'",
+        "find": "'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-medium'",
         "replace": "'dt-badge'"
       },
       {
@@ -242,6 +242,14 @@
     },
     "edits": [
       {
+        "find": "import {inputBase, inputFocus, inputSizes} from './input-styles';\n",
+        "replace": ""
+      },
+      {
+        "find": "export function Input({",
+        "replace": "const sizes: Record<NonNullable<InputProps['size']>, string> = {\n  sm: 'dt-input--sm',\n  md: 'dt-input--md',\n  lg: 'dt-input--lg',\n};\n\nexport function Input({"
+      },
+      {
         "find": "'flex flex-col gap-2'",
         "replace": "'dt-input-wrapper'"
       },
@@ -258,27 +266,19 @@
         "replace": "className=\"dt-input-icon\""
       },
       {
-        "find": "sm: 'h-8 px-3 text-sm'",
-        "replace": "sm: 'dt-input--sm'"
-      },
-      {
-        "find": "md: 'h-10 px-4 text-md'",
-        "replace": "md: 'dt-input--md'"
-      },
-      {
-        "find": "lg: 'h-12 px-5 text-lg'",
-        "replace": "lg: 'dt-input--lg'"
-      },
-      {
-        "find": "'w-full rounded-md border bg-surface text-fg',\n            'placeholder:text-fg-subtle transition motion-reduce:transition-none',\n            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',\n            'disabled:cursor-not-allowed disabled:opacity-60',",
+        "find": "inputBase,\n            inputFocus,\n            'w-full',",
         "replace": "'dt-input',"
+      },
+      {
+        "find": "inputSizes[size]",
+        "replace": "sizes[size]"
       },
       {
         "find": "icon && 'pl-9'",
         "replace": "icon && 'dt-input--with-icon'"
       },
       {
-        "find": "error ? 'border-danger' : 'border-border'",
+        "find": "error && 'border-danger'",
         "replace": "error && 'dt-input--error'"
       },
       {

@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {CSSProperties, ReactElement} from 'react';
 import * as icons from '@dovetail/icons';
-import {Button, Dialog} from '@dovetail/ui';
+import {Button, ColorPicker, Dialog, Slider} from '@dovetail/ui';
 
 type IconComponent = (props: {
   size?: number;
@@ -159,61 +159,33 @@ export default function IconGallery() {
                 <span className="flex justify-between">
                   Size <span className="tabular-nums text-fg-muted">{size}px</span>
                 </span>
-                <input
-                  type="range"
-                  min={12}
-                  max={96}
-                  step={1}
-                  value={size}
-                  onChange={(e) => setSize(Number(e.target.value))}
-                  className="accent-[var(--dt-accent)]"
-                />
+                <Slider aria-label="Size" min={12} max={96} step={1} value={size} onChange={setSize} />
               </label>
               <label className="flex flex-col gap-1.5 text-sm text-fg">
                 <span className="flex justify-between">
                   Stroke <span className="tabular-nums text-fg-muted">{strokeWidth}</span>
                 </span>
-                <input
-                  type="range"
-                  min={1}
-                  max={3}
-                  step={0.25}
-                  value={strokeWidth}
-                  onChange={(e) => setStrokeWidth(Number(e.target.value))}
-                  className="accent-[var(--dt-accent)]"
-                />
+                <Slider aria-label="Stroke width" min={1} max={3} step={0.25} value={strokeWidth} onChange={setStrokeWidth} />
               </label>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-fg">Color</span>
-              {PRESETS.map((preset) => {
-                const active =
-                  preset.value === 'inherit' ? color.kind === 'inherit' : color.kind === 'hex' && color.value === preset.value;
-                return (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() =>
-                      setColor(preset.value === 'inherit' ? {kind: 'inherit'} : {kind: 'hex', value: preset.value as string})
-                    }
-                    className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                      active ? 'border-accent bg-accent-soft text-accent-text' : 'border-border bg-surface text-fg-muted hover:bg-subtle'
-                    }`}>
-                    <span
-                      className="inline-block size-3 rounded-full border border-border"
-                      style={{background: preset.value === 'inherit' ? 'transparent' : (preset.value as string)}}
-                    />
-                    {preset.label}
-                  </button>
-                );
-              })}
-              <input
-                type="color"
-                aria-label="Custom color"
-                value={color.kind === 'hex' ? color.value : '#1c1917'}
-                onChange={(e) => setColor({kind: 'hex', value: e.target.value})}
-                className="h-7 w-9 cursor-pointer rounded border border-border bg-surface p-0.5"
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm text-fg">Color</span>
+                <button
+                  type="button"
+                  onClick={() => setColor({kind: 'inherit'})}
+                  className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    color.kind === 'inherit' ? 'border-accent bg-accent-soft text-accent-text' : 'border-border bg-surface text-fg-muted hover:bg-subtle'
+                  }`}>
+                  <span className="inline-block size-3 rounded-full border border-border" />
+                  Inherit
+                </button>
+              </div>
+              <ColorPicker
+                colors={PRESETS.filter((p) => p.value !== 'inherit').map((p) => p.value as string)}
+                value={color.kind === 'hex' ? color.value : ''}
+                onChange={(hex) => setColor({kind: 'hex', value: hex})}
               />
             </div>
 

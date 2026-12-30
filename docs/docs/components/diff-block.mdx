@@ -1,0 +1,54 @@
+---
+title: Diff block
+---
+
+Before/after diff with per-hunk accept and reject — the review surface for
+agent-proposed changes. Decisions are local state; `onDecision` reports each one so the
+app can collect them into a review.
+
+## Usage
+
+````jsx live
+import {DiffBlock} from '@dovetail/ui';
+
+<DiffBlock
+  title="proposed changes"
+  hunks={[
+    {
+      id: 'rate-limit',
+      label: 'src/auth/rate-limit.ts',
+      lines: [
+        {type: 'ctx', text: 'export function createLimiter(opts: LimiterOptions) {'},
+        {type: 'del', text: '  return legacyLimiter(opts);'},
+        {type: 'add', text: '  const store = opts.store ?? new MemoryStore();'},
+        {type: 'add', text: '  return new SlidingWindowLimiter(store, opts);'},
+        {type: 'ctx', text: '}'},
+      ],
+    },
+    {
+      id: 'docs',
+      label: 'docs/rate-limits.md',
+      lines: [
+        {type: 'del', text: 'Requests are unlimited on the free tier.'},
+        {type: 'add', text: 'Free tier: 60 requests per minute per key.'},
+      ],
+    },
+  ]}
+/>
+````
+
+Accept and Reject are live in the demo — try them. Rejected hunks dim; accepted and
+rejected rows show their badge.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `hunks` | `DiffHunk[]` | — | `{id, label?, lines, decision?}` |
+| `lines` | `DiffLine[]` | — | `{type: 'add' \| 'del' \| 'ctx', text}` |
+| `decision` | `'pending' \| 'accepted' \| 'rejected'` | pending | Initial per-hunk state |
+| `onDecision` | `(hunkId, decision) => void` | — | Fired on accept/reject |
+| `title` | `ReactNode` | — | Header bar text |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/diff-block.tsx`.

@@ -1,0 +1,43 @@
+---
+title: Uptime bars
+---
+
+A service-status strip — one bar per day across ~90 days, color-coded up/degraded/
+down/unknown with an optional legend and month markers. Values arrive as props;
+nothing polls.
+
+## Usage
+
+````jsx live noInline
+import {UptimeBars} from '@dovetail/ui';
+
+// deterministic demo — mostly green with a rough patch in week 7
+const days = Array.from({length: 90}, (_, i) => {
+  const rough = i >= 48 && i < 55;
+  const blip = i === 22 || i === 71;
+  const status = rough ? (i % 3 === 0 ? 'down' : 'degraded') : blip ? 'degraded' : 'up';
+  return {status, label: `Day ${i + 1} — ${status}`};
+});
+
+const markers = [
+  {index: 0, label: 'Aug'}, {index: 30, label: 'Sep'}, {index: 61, label: 'Oct'},
+];
+
+function Demo() {
+  return <UptimeBars days={days} markers={markers} />;
+}
+
+render(<Demo />);
+````
+
+Hover the strip for per-day status. `UptimeStatus` is `'up' | 'degraded' | 'down' |
+'unknown'`. Source: `packages/ui/src/uptime-bars.tsx`.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `days` | `UptimeDay[]` | — | `{status, label?}` — one per day |
+| `markers` | `{index, label}[]` | — | Month/version ticks under the strip |
+| `legend` | `boolean` | `true` | Status legend |
+| `className` | `string` | — | Merged last — overrides win |

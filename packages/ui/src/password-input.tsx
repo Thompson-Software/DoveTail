@@ -1,16 +1,17 @@
 import {useState} from 'react';
 import type {InputHTMLAttributes, Ref} from 'react';
 import {cn} from './cn';
+import {inputBase, inputFocus, inputSizes} from './input-styles';
 
 export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
   size?: 'sm' | 'md' | 'lg';
   ref?: Ref<HTMLInputElement>;
 }
 
-const sizes = {
-  sm: 'h-8 px-3 pr-9 text-sm',
-  md: 'h-10 px-3 pr-10 text-md',
-  lg: 'h-12 px-4 pr-11 text-lg',
+const togglePad = {
+  sm: 'pr-9',
+  md: 'pr-10',
+  lg: 'pr-11',
 };
 
 /** Password field with a show/hide eye toggle. */
@@ -24,10 +25,11 @@ export function PasswordInput({size = 'md', className, ref, ...rest}: PasswordIn
         type={show ? 'text' : 'password'}
         autoComplete="current-password"
         className={cn(
-          'w-full rounded-md border border-border bg-surface text-fg outline-none transition-colors',
-          'placeholder:text-fg-subtle focus-visible:ring-2 focus-visible:ring-accent',
-          'disabled:cursor-not-allowed disabled:opacity-60',
-          sizes[size],
+          inputBase,
+          inputFocus,
+          'w-full',
+          inputSizes[size],
+          togglePad[size],
         )}
         {...rest}
       />

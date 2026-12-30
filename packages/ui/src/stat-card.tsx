@@ -32,7 +32,7 @@ export function StatCard({label, value, delta, trend, invertTrend = false, icon,
         <span className="text-sm font-medium text-fg-muted">{label}</span>
         {icon && <span aria-hidden="true" className="text-fg-subtle">{icon}</span>}
       </div>
-      <div className="flex items-baseline gap-2">
+      <div className="flex flex-wrap items-baseline gap-x-2">
         <span className="text-2xl font-semibold tabular-nums text-fg">{value}</span>
         {delta && (
           <span className={cn('flex items-center gap-0.5 text-sm font-medium tabular-nums', deltaClass)}>

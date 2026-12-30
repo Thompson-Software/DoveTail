@@ -1,0 +1,74 @@
+---
+title: Save status
+---
+
+The quiet promise that work is safe — a saving/saved indicator for editor-style
+screens, with relative timestamps that refresh themselves. States arrive as props;
+the component never writes anything on its own.
+
+## Usage
+
+````jsx live
+import {SaveStatus} from '@dovetail/ui';
+
+<div className="flex items-center gap-4">
+  <SaveStatus state="saving" />
+  <SaveStatus state="saved" savedAt={Date.now() - 42000} />
+  <SaveStatus state="unsaved" />
+  <SaveStatus state="error" />
+</div>
+````
+
+## Live editing loop
+
+````jsx live noInline
+import {useEffect, useState} from 'react';
+import {SaveStatus} from '@dovetail/ui';
+
+function Demo() {
+  const [text, setText] = useState('Ship it.');
+  const [state, setState] = useState('saved');
+  const [savedAt, setSavedAt] = useState(Date.now());
+  useEffect(() => {
+    setState('unsaved');
+    const t = setTimeout(() => {
+      setState('saving');
+      setTimeout(() => {
+        setState('saved');
+        setSavedAt(Date.now());
+      }, 600);
+    }, 800);
+    return () => clearTimeout(t);
+  }, [text]);
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-2">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-medium text-fg">Draft</span>
+        <SaveStatus state={state} savedAt={savedAt} />
+      </div>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={3}
+        className="w-full rounded-md border border-border bg-surface px-3 py-2 text-md text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      />
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+Type in the box — the indicator cycles unsaved → saving → saved, exactly the loop
+your autosave will drive.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `SaveState` | `saved` | `saved \| saving \| unsaved \| error` |
+| `savedAt` | `Date \| number` | — | Timestamp — renders as relative time |
+| `labels` | `Partial<Record<SaveState, ReactNode>>` | — | Per-state copy overrides |
+| `action` | `ReactNode` | — | Extra slot — a Retry button on error, say |
+| `className` | `string` | — | Merged last — overrides win |
+
+Source: `packages/ui/src/save-status.tsx`.

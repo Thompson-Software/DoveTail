@@ -1,0 +1,52 @@
+---
+title: Activity heatmap
+---
+
+A year-of-days grid — weeks as columns, days as rows — with intensity from a single
+accent hue. Feed it `number[][]` (weeks × 7 days); values normalize against the max.
+Month markers align to week indexes.
+
+## Usage
+
+````jsx live noInline
+import {ActivityHeatmap} from '@dovetail/ui';
+
+// deterministic demo data — a year of agent runs
+const data = Array.from({length: 52}, (_, w) =>
+  Array.from({length: 7}, (_, d) => {
+    const wave = Math.sin((w / 52) * Math.PI * 4 + d) * 0.5 + 0.5;
+    const noise = ((w * 7 + d * 13) % 17) / 17;
+    return Math.round(wave * 8 + noise * 6 + (d === 5 || d === 6 ? -3 : 0));
+  }).map((v) => Math.max(0, v)),
+);
+
+const months = [
+  {week: 0, label: 'Jan'}, {week: 5, label: 'Feb'}, {week: 9, label: 'Mar'},
+  {week: 14, label: 'Apr'}, {week: 18, label: 'May'}, {week: 22, label: 'Jun'},
+  {week: 27, label: 'Jul'}, {week: 31, label: 'Aug'}, {week: 35, label: 'Sep'},
+  {week: 40, label: 'Oct'}, {week: 44, label: 'Nov'}, {week: 48, label: 'Dec'},
+];
+
+function Demo() {
+  return <ActivityHeatmap data={data} months={months} cellSize={14} />;
+}
+
+render(<Demo />);
+````
+
+Hover any cell for its value. `onHover(week, day, value)` fires as you move — useful
+for syncing a detail panel. Source: `packages/ui/src/activity-heatmap.tsx`.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `number[][]` | — | Weeks × 7 days of intensities |
+| `months` | `{week, label}[]` | — | Month markers by week index |
+| `cellSize` | `number` | `11` | Cell size in px |
+| `dayLabels` | `boolean` | `true` | Mon/Wed/Fri row labels |
+| `legend` | `boolean` | `true` | Less→More scale |
+| `tooltip` | `boolean` | `true` | Hover readout |
+| `formatValue` | `(v) => string` | compact | Value formatter |
+| `onHover` | `(week, day, value) => void` | — | Cell hover callback |
+| `className` | `string` | — | Merged last — overrides win |

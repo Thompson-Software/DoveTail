@@ -219,6 +219,300 @@ html[data-theme='dark'] {
   border-top: 1px solid var(--dt-border-soft);
 }
 
+/* ==========================================================================
+   The rail shell — JulianStorage layout. On desktop the site is a two-column
+   shell: a slim global rail (brand, primary nav, bottom utilities) pinned to
+   the viewport's left edge, and the whole Docusaurus layout — announcement
+   bar, page content, footer — flowing as the main body beside it. The top
+   navbar is desktop-redundant (the rail carries everything it held), so it
+   hides and its height token zeroes out, letting sticky sidebars span the
+   full viewport. Below the sidebar breakpoint the rail disappears and the
+   standard navbar/drawer take over untouched.
+   ========================================================================== */
+
+.dt-rail {
+  display: none;
+}
+
+@media (min-width: 997px) {
+  :root {
+    /* not zero — the card gap. Sticky sidebars/tocs use this var for their
+       top offset, so they park exactly at the card's inner edge rather than
+       sliding up past the rounded corner into the shell zone. */
+    --ifm-navbar-height: var(--dt-space-4);
+    /* the doc-root layout reserves max-width space for a body sidebar that
+       no longer renders — the tree lives in the rail. Zero the reservation
+       or every article leaves a phantom gap on the right. */
+    --doc-sidebar-width: 0px;
+  }
+
+  /* The rail is fixed against the viewport edge — its DOM position inside
+     the provider tree doesn't matter — and the page body pads over to make
+     room. Fixed-position overlays (drawers, dialogs) are unaffected since
+     they resolve against the viewport, not the padded body. */
+  body {
+    padding-left: 16.5rem;
+    /* the shell surface — shows in the card gap and around the rounded corner.
+       Same token as the rail, so frame and sidebar read as one surface. */
+    background: var(--dt-canvas);
+    /* flow-root keeps the card's margin-top inside the body instead of
+       collapsing up to <html> — otherwise the gap strip paints --dt-bg (the
+       page color) rather than the shell surface the rail shares. */
+    display: flow-root;
+  }
+
+  html[data-theme='dark'] body {
+    background: var(--dt-surface);
+  }
+
+  /* The main body is an inset card: it starts below the viewport top —
+     far enough that the 12px corner radius reads as a curve, not a sliver —
+     rounds both top corners into the shell, and carries the content surface.
+     No overflow clipping — that would break the sticky sidebars inside, so
+     the rounding is cooperative: the announcement bar rounds its own corners
+     to match rather than being clipped. */
+  /* The content card is always the brighter surface against the frame:
+     surface in light (white card on the gray shell — the reference shell's
+     relationship), bg in dark (the deepest surface in a lighter frame) —
+     the ladder inverts between themes, so the assignment is per-theme. */
+  #__docusaurus {
+    background: var(--dt-surface);
+    margin-top: var(--dt-space-4);
+    border-top: 1px solid var(--dt-border-soft);
+    border-top-left-radius: var(--dt-radius-xl);
+    border-top-right-radius: var(--dt-radius-xl);
+    min-height: calc(100dvh - var(--dt-space-4));
+  }
+
+  html[data-theme='dark'] #__docusaurus {
+    background: var(--dt-bg);
+  }
+
+  [class*='announcementBar'] {
+    border-top-left-radius: var(--dt-radius-xl);
+    border-top-right-radius: var(--dt-radius-xl);
+  }
+
+  /* theme-layout-navbar and navbar are the same element in v3 — no descendant
+     selector will ever match. */
+  .theme-layout-navbar.navbar {
+    display: none;
+  }
+
+  .dt-rail {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 16.5rem;
+    background: var(--dt-canvas);
+    /* no border-right — the frame/card surface contrast is the separator;
+       a hairline on top of it read as a hard edge, not a shell */
+    padding: var(--dt-space-4) var(--dt-space-3) var(--dt-space-3);
+    z-index: var(--dt-z-sticky);
+  }
+
+  html[data-theme='dark'] .dt-rail {
+    background: var(--dt-surface);
+  }
+
+  /* The middle zone scrolls independently — the docs tree is far taller
+     than any viewport, while brand and utilities stay pinned. min-height is
+     the flex-child requirement for overflow to engage at all. */
+  .dt-rail-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0 calc(var(--dt-space-3) * -1);
+    padding: 0 var(--dt-space-3);
+  }
+
+  .dt-rail-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--dt-space-2);
+    padding: var(--dt-space-1) var(--dt-space-2);
+    margin-bottom: var(--dt-space-4);
+    text-decoration: none;
+  }
+
+  .dt-rail-brand:hover {
+    text-decoration: none;
+  }
+
+  .dt-rail-logo {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--dt-radius-md);
+  }
+
+  .dt-rail-wordmark {
+    font-size: var(--dt-text-md);
+    font-weight: 600;
+    color: var(--dt-fg);
+  }
+
+  .dt-rail-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dt-rail-link,
+  .dt-rail-utility {
+    display: flex;
+    align-items: center;
+    gap: var(--dt-space-2);
+    min-height: 2rem;
+    padding: var(--dt-space-1) var(--dt-space-2);
+    border-radius: var(--dt-radius-md);
+    font-size: var(--dt-text-sm);
+    color: var(--dt-fg-muted);
+    text-decoration: none;
+    transition: background-color var(--dt-dur-3) var(--dt-ease-standard),
+      color var(--dt-dur-3) var(--dt-ease-standard);
+  }
+
+  .dt-rail-link:hover,
+  .dt-rail-utility:hover {
+    background: var(--dt-subtle);
+    color: var(--dt-fg);
+    text-decoration: none;
+  }
+
+  .dt-rail-link--active,
+  .dt-rail-link--active:hover {
+    background: var(--dt-subtle);
+    color: var(--dt-fg);
+    font-weight: 500;
+  }
+
+  .dt-rail-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--dt-border-soft);
+    padding-top: var(--dt-space-2);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dt-rail-iconrow {
+    display: flex;
+    gap: var(--dt-space-2);
+    padding: var(--dt-space-2) var(--dt-space-2) var(--dt-space-1);
+  }
+
+  .dt-rail-iconbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--dt-radius-md);
+    border: 1px solid var(--dt-border);
+    background: transparent;
+    color: var(--dt-fg-muted);
+    cursor: pointer;
+    transition: background-color var(--dt-dur-3) var(--dt-ease-standard),
+      color var(--dt-dur-3) var(--dt-ease-standard);
+  }
+
+  .dt-rail-iconbtn:hover {
+    background: var(--dt-subtle);
+    color: var(--dt-fg);
+  }
+}
+
+/* ==========================================================================
+   The docs tree inside the rail — the unified sidebar's accordion. The
+   markup is the stock theme's (DocSidebarItems), so behavior is stock:
+   categories expand/collapse independently (multi-accordion), the active
+   trail auto-expands, aria-current tracks the page. What changes here is
+   only the language: quiet muted items that lift on hover and go
+   neutral-strong when active, small-caps section headers, and density
+   tuned for the rail. Scoped to .theme-doc-sidebar-menu — which the mobile
+   drawer's drill-in also carries, harmlessly sharing the same look.
+   ========================================================================== */
+
+:root,
+html[data-theme='dark'] {
+  --ifm-menu-color-active: var(--dt-fg);
+}
+
+.theme-doc-sidebar-menu .menu__link {
+  border-radius: var(--dt-radius-md);
+}
+
+.theme-doc-sidebar-menu .menu__link--active {
+  color: var(--dt-fg);
+  font-weight: 500;
+}
+
+/* top-level sections — GENERAL/SECURITY small-caps headers. Leaf pages at
+   the top level (Introduction) stay normal items; only collapsible section
+   controls get the treatment. */
+.theme-doc-sidebar-menu > li.theme-doc-sidebar-item-category > .menu__list-item-collapsible > .menu__link--sublist {
+  text-transform: uppercase;
+  font-size: var(--dt-text-xs);
+  font-weight: 600;
+  color: var(--dt-fg-subtle);
+}
+
+/* In-rail tuning. The stock menu styles assume a padded body column; the
+   rail is denser and flush, and its items read better at body weight with
+   only the active one earning emphasis. */
+@media (min-width: 997px) {
+  .dt-rail-tree {
+    font-weight: 400;
+    height: auto;
+    padding: 0;
+  }
+
+  .dt-rail-tree .menu__list {
+    padding-left: 0;
+  }
+
+  .dt-rail-tree .menu__link {
+    font-size: var(--dt-text-sm);
+    line-height: 1.4;
+    padding: var(--dt-space-1) var(--dt-space-2);
+    min-height: 2rem;
+    display: flex;
+    align-items: center;
+  }
+
+  /* nested levels indent gently — the rail is narrower than the old body
+     column, so deep trees must not spend their width on indent alone */
+  .dt-rail-tree .menu__list .menu__list {
+    padding-left: var(--dt-space-3);
+  }
+
+  /* the collapse caret shrinks into the header row instead of demanding
+     its own hit zone — the whole row already toggles */
+  .dt-rail-tree .menu__caret {
+    padding: var(--dt-space-1);
+  }
+}
+
+/* Fixed chrome repeats on every printed page — the rail bows out of print
+   entirely and the body padding goes with it. */
+@media print {
+  .dt-rail {
+    display: none;
+  }
+
+  body {
+    padding-left: 0;
+  }
+
+  /* the card's screen-only float — no gap or corner radius on paper */
+  #__docusaurus {
+    margin-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
 /* Infima chrome joins the Dovetail z-scale: the navbar is sticky page chrome,
    so drawers/dialogs/menus from the component layer must stack above it.
    (Infima hardcodes z-index 200; the skip-to-content link keeps its topmost

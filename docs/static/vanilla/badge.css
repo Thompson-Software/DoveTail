@@ -5,6 +5,7 @@
   display: inline-flex;
   align-items: center;
   gap: calc(var(--dt-space-1) * 1.5);
+  white-space: nowrap;
   border-radius: var(--dt-radius-full);
   --tw-font-weight: var(--font-weight-medium);
   font-weight: var(--font-weight-medium);

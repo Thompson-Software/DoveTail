@@ -1,0 +1,51 @@
+---
+title: Time zone picker
+---
+
+A timezone combobox with UTC offsets and live current-time hints — "UTC+1 · 14:32"
+right in the row, so picking a zone doesn't require mental math against a wall clock.
+The zone list comes from the runtime's own IANA data via `Intl`, so it's never stale
+and never a dependency.
+
+## Usage
+
+````jsx live
+import {TimeZonePicker} from '@dovetail/ui';
+
+<TimeZonePicker className="w-80" defaultValue="Europe/Lisbon" />
+````
+
+Search works against city names, full IANA ids, and offsets — typing `utc+9` finds
+Tokyo and Seoul.
+
+````jsx live noInline
+import {useState} from 'react';
+import {TimeZonePicker} from '@dovetail/ui';
+
+function Demo() {
+  const [tz, setTz] = useState('America/New_York');
+  const time = new Intl.DateTimeFormat('en', {timeZone: tz, hour: '2-digit', minute: '2-digit'}).format(new Date());
+  return (
+    <div className="flex flex-col gap-3">
+      <TimeZonePicker className="w-80" value={tz} onChange={setTz} />
+      <span className="text-sm text-fg-muted">It is {time} in {tz.split('/').pop().replace(/_/g, ' ')}</span>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Controlled IANA zone |
+| `defaultValue` | `string` | — | Uncontrolled initial zone |
+| `onChange` | `(tz: string) => void` | — | |
+| `placeholder` | `string` | Time zone… | Empty trigger copy |
+| `only` | `string[]` | all runtime zones | Restrict the list |
+| `disabled` | `boolean` | — | |
+| `className` | `string` | — | Merged last — overrides win |
+
+Current-time hints are computed at render time — the component does not poll a clock.
+Source: `packages/ui/src/time-zone-picker.tsx`.

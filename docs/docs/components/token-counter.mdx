@@ -1,0 +1,35 @@
+---
+title: Token counter
+---
+
+Live token and cost readout for composers, responses, and run footers. Numbers roll when
+they change — the app owns the accounting.
+
+## Usage
+
+````jsx live noInline
+import {useState} from 'react';
+import {Button, TokenCounter} from '@dovetail/ui';
+
+function Demo() {
+  const [tokens, setTokens] = useState(1240);
+  return (
+    <div className="flex items-center gap-4">
+      <TokenCounter tokens={tokens} cost={tokens * 0.000002} label="This chat" />
+      <Button size="sm" variant="secondary" onClick={() => setTokens(tokens + 180)}>+ 180 tokens</Button>
+    </div>
+  );
+}
+render(<Demo />);
+````
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tokens` | `number` | — | Count, tweens on change (required) |
+| `cost` | `number` | — | Dollars — small amounts get 4 decimals |
+| `label` | `ReactNode` | Tokens | Leading label |
+
+Costs under a cent render with four decimal places, larger ones with two — model billing is
+small-number territory.
