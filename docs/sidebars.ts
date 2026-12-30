@@ -131,11 +131,14 @@ const componentGroups: [string, Entry[]][] = [
   ]],
 ];
 
-const toSidebarItem = (entry: Entry): unknown =>
+// `as const` on the type literals keeps them narrow — Docusaurus does not
+// re-export SidebarItemConfig from the package root, so inference has to
+// carry the exact literal types for the config to typecheck.
+const toSidebarItem = (entry: Entry) =>
   typeof entry === 'string'
     ? `components/${entry}`
     : {
-        type: 'category',
+        type: 'category' as const,
         label: entry[0],
         collapsible: true,
         collapsed: true,
@@ -163,7 +166,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       link: {type: 'doc', id: 'components/overview'},
       items: componentGroups.map(([label, entries]) => ({
-        type: 'category',
+        type: 'category' as const,
         label,
         collapsible: true,
         collapsed: true,
